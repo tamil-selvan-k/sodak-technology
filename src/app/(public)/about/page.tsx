@@ -68,7 +68,7 @@ export default async function AboutPage() {
       {/* Story + stats */}
       <section className="s-light">
         <div className="container">
-          <div className="two-col" style={{ alignItems: 'start' }}>
+          <div className="who-grid" style={{ alignItems: 'start' }}>
             <div>
               <p className="section-eyebrow">Our Story</p>
               <h2 className="t-h1 c-heading" style={{ marginBottom: 20 }}>
