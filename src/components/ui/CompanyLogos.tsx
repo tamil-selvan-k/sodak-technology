@@ -29,6 +29,7 @@ export default function CompanyLogos({ companies }: CompanyLogosProps) {
                 alt={company.name}
                 width={140}
                 height={60}
+                loading="lazy"
                 style={{ maxWidth: 140, maxHeight: 60, width: 'auto', height: 'auto', objectFit: 'contain' }}
                 onError={(e) => handleImageError(e, company.fallback)}
               />
@@ -41,6 +42,7 @@ export default function CompanyLogos({ companies }: CompanyLogosProps) {
                 alt={company.name}
                 width={140}
                 height={60}
+                loading="lazy"
                 style={{ maxWidth: 140, maxHeight: 60, width: 'auto', height: 'auto', objectFit: 'contain' }}
                 onError={(e) => handleImageError(e, company.fallback)}
               />
@@ -57,6 +59,7 @@ export default function CompanyLogos({ companies }: CompanyLogosProps) {
                 alt={company.name}
                 width={140}
                 height={60}
+                loading="lazy"
                 style={{ maxWidth: 140, maxHeight: 60, width: 'auto', height: 'auto', objectFit: 'contain' }}
                 onError={(e) => handleImageError(e, company.fallback)}
               />
@@ -69,6 +72,7 @@ export default function CompanyLogos({ companies }: CompanyLogosProps) {
                 alt={company.name}
                 width={140}
                 height={60}
+                loading="lazy"
                 style={{ maxWidth: 140, maxHeight: 60, width: 'auto', height: 'auto', objectFit: 'contain' }}
                 onError={(e) => handleImageError(e, company.fallback)}
               />

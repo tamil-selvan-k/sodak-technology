@@ -53,7 +53,7 @@ export default async function CoursesPage() {
                   <div key={course.id} className="card card-light" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                     {course.coverImageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={course.coverImageUrl} alt={course.title} style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: '10px 10px 0 0', marginBottom: 16 }} />
+                      <img src={course.coverImageUrl} alt={course.title} loading="lazy" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: '10px 10px 0 0', marginBottom: 16 }} />
                     )}
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>

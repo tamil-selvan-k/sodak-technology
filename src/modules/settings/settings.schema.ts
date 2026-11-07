@@ -5,6 +5,7 @@ export const updateSettingsSchema = z.object({
   heroSubhead:       z.string().max(400).optional(),
   heroImageUrl:      z.string().url().optional().or(z.literal('')),
   aboutImageUrl:     z.string().url().optional().or(z.literal('')),
+  aboutImages:       z.array(z.string().url().or(z.literal(''))).max(5).optional(),
   notificationEmail: z.string().email().optional(),
   stats:             z.record(z.number()).optional(),
   socialLinks:       z.record(z.string()).optional(),

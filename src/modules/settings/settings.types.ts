@@ -7,6 +7,7 @@ export interface UpdateSettingsInput {
   heroSubhead?: string
   heroImageUrl?: string
   aboutImageUrl?: string
+  aboutImages?: string[]
   notificationEmail?: string
   stats?: Record<string, number>
   socialLinks?: Record<string, string>

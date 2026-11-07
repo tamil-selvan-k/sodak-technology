@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { listTrainers } from '@/modules/trainers/trainers.service'
+import { getSettings } from '@/modules/settings/settings.service'
+import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 
 export const revalidate = 60
 
@@ -32,8 +34,19 @@ const VALUES = [
 ]
 
 export default async function AboutPage() {
-  const trainersResult = await listTrainers({ isPublished: true, perPage: 8 }).catch(() => ({ data: [] }))
+  const [trainersResult, settings] = await Promise.all([
+    listTrainers({ isPublished: true, perPage: 8 }).catch(() => ({ data: [] })),
+    getSettings().catch(() => null),
+  ])
   const trainers = trainersResult.data ?? []
+
+  const rawImages = (settings as (typeof settings & { aboutImages?: unknown }) | null)?.aboutImages
+  const carouselImages: string[] = (
+    Array.isArray(rawImages) ? rawImages : []
+  ).filter((u): u is string => typeof u === 'string' && u.length > 0)
+  if (!carouselImages.length && settings?.aboutImageUrl) carouselImages.push(settings.aboutImageUrl)
+  const ABOUT_FALLBACK = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800'
+  if (!carouselImages.length) carouselImages.push(ABOUT_FALLBACK)
 
   return (
     <>
@@ -71,8 +84,8 @@ export default async function AboutPage() {
                 Today we have a roster of working engineers as trainers — every one of them currently employed at the same companies your students aspire to join.
               </p>
             </div>
-            {/* Stats counters hidden */}
-            <div />
+            {/* Spotlight carousel */}
+            <SpotlightCarousel images={carouselImages} />
           </div>
         </div>
       </section>

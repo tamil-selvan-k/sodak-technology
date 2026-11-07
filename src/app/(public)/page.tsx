@@ -12,6 +12,7 @@ import type { StackCyclerItem } from '@/components/ui/StackCycler'
 import { ScrollReveal, StaggerContainer } from '@/components/ui/ScrollReveal'
 import CompanyLogos from '@/components/ui/CompanyLogos'
 import StatCounter from '@/components/ui/StatCounter'
+import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 
 export const metadata: Metadata = {
   title: 'Campus Placement Training in Chennai | SODAK Technology',
@@ -57,6 +58,16 @@ export default async function HomePage() {
 
   const mentors = mentorsResult.data ?? []
   const stacks   = Array.isArray(stacksResult) ? stacksResult : []
+
+  const rawAboutImages = (settings as (typeof settings & { aboutImages?: unknown }) | null)?.aboutImages
+  const aboutCarouselImages: string[] = (
+    Array.isArray(rawAboutImages) ? rawAboutImages : []
+  ).filter((u): u is string => typeof u === 'string' && u.length > 0)
+  if (!aboutCarouselImages.length && settings?.aboutImageUrl) {
+    aboutCarouselImages.push(settings.aboutImageUrl)
+  }
+  const ABOUT_FALLBACK = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800'
+  if (!aboutCarouselImages.length) aboutCarouselImages.push(ABOUT_FALLBACK)
 
   return (
     <>
@@ -174,15 +185,8 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              {/* Right column — team image */}
-              <div className="who-image">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={settings?.aboutImageUrl ?? 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800'}
-                  alt="SODAK Technology training team collaborating"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
+              {/* Right column — spotlight carousel */}
+              <SpotlightCarousel images={aboutCarouselImages} />
             </div>
           </ScrollReveal>
         </div>

@@ -193,6 +193,7 @@ export default function ImageUpload({
             <img
               src={value}
               alt="Uploaded preview"
+              loading="lazy"
               style={{
                 display: 'block',
                 maxWidth: 160,
@@ -406,6 +407,7 @@ export default function ImageUpload({
                       <img
                         src={f.url}
                         alt={f.originalName}
+                        loading="lazy"
                         style={{
                           width: '100%',
                           height: 100,

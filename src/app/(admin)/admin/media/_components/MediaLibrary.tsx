@@ -187,6 +187,7 @@ export default function MediaLibrary({ files, total, page, pages }: Props) {
               <img
                 src={f.url}
                 alt={f.originalName}
+                loading="lazy"
                 style={{ width: '100%', height: 160, objectFit: 'cover', display: 'block', background: '#ffffff', cursor: 'pointer' }}
                 onClick={() => window.open(f.url, '_blank')}
               />

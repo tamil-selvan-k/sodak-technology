@@ -64,6 +64,10 @@ export default function SettingsForm({ settings }: { settings: SiteSetting }) {
   const [heroHeadline, setHeroHeadline] = useState(settings.heroHeadline ?? '')
   const [heroSubhead, setHeroSubhead] = useState(settings.heroSubhead ?? '')
   const [aboutImageUrl, setAboutImageUrl] = useState((settings as SiteSetting & { aboutImageUrl?: string | null }).aboutImageUrl ?? '')
+  const rawAboutImages = (settings as SiteSetting & { aboutImages?: string[] | null }).aboutImages ?? []
+  const [aboutImages, setAboutImages] = useState<string[]>(
+    Array.from({ length: 5 }, (_, i) => rawAboutImages[i] ?? '')
+  )
   const [notificationEmail, setNotificationEmail] = useState(settings.notificationEmail ?? '')
 
   const [stacks, setStacks] = useState(String(stats.stacks ?? ''))
@@ -87,6 +91,7 @@ export default function SettingsForm({ settings }: { settings: SiteSetting }) {
         heroHeadline: heroHeadline || undefined,
         heroSubhead: heroSubhead || undefined,
         aboutImageUrl: aboutImageUrl || undefined,
+        aboutImages: aboutImages.some(u => u.trim()) ? aboutImages.map(u => u.trim()) : undefined,
         notificationEmail: notificationEmail || undefined,
         stats: {
           ...(stacks ? { stacks: Number(stacks) } : {}),
@@ -147,22 +152,39 @@ export default function SettingsForm({ settings }: { settings: SiteSetting }) {
 
       {/* About Section */}
       <div style={cardStyle}>
-        <p style={sectionHeadStyle}>About Section (Homepage)</p>
-        <div>
-          <label style={labelStyle}>About Image URL</label>
+        <p style={sectionHeadStyle}>About Page — Spotlight Carousel (5 images)</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {aboutImages.map((url, i) => (
+            <div key={i}>
+              <label style={labelStyle}>Image {i + 1} URL{i === 0 ? ' (required — shown first)' : ' (optional)'}</label>
+              <input
+                style={inputStyle}
+                value={url}
+                onChange={e => {
+                  const next = [...aboutImages]
+                  next[i] = e.target.value
+                  setAboutImages(next)
+                }}
+                placeholder="https://… (paste URL from Media panel)"
+              />
+              {url && (
+                <div style={{ marginTop: 8, borderRadius: 8, overflow: 'hidden', maxWidth: 200, border: '1px solid #DBEAFE' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={url} alt={`About carousel image ${i + 1}`} loading="lazy" style={{ width: '100%', height: 110, objectFit: 'cover', display: 'block' }} />
+                </div>
+              )}
+            </div>
+          ))}
+          <p style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>Upload images via the Media panel, copy their URLs, and paste here. Images rotate automatically in the spotlight carousel on the About page.</p>
+        </div>
+        <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid #DBEAFE' }}>
+          <label style={{ ...labelStyle, color: '#94a3b8' }}>Legacy single image URL (fallback)</label>
           <input
-            style={inputStyle}
+            style={{ ...inputStyle, opacity: 0.7 }}
             value={aboutImageUrl}
             onChange={e => setAboutImageUrl(e.target.value)}
-            placeholder="https://… (paste URL from Media panel)"
+            placeholder="https://… (used if carousel images are not set)"
           />
-          {aboutImageUrl && (
-            <div style={{ marginTop: 10, borderRadius: 8, overflow: 'hidden', maxWidth: 320, border: '1px solid #DBEAFE' }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={aboutImageUrl} alt="About section preview" style={{ width: '100%', height: 180, objectFit: 'cover', display: 'block' }} />
-            </div>
-          )}
-          <p style={{ fontSize: 11, color: '#94a3b8', marginTop: 6 }}>Upload an image via the Media panel, copy its URL, and paste here.</p>
         </div>
       </div>
 

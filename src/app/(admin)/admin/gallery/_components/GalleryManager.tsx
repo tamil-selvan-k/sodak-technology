@@ -322,7 +322,7 @@ export default function GalleryManager({ photos: initialPhotos, institutions, to
                 </td>
                 <td style={{ padding: '11px 14px' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.url} alt={p.altText ?? ''} style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 5, display: 'block', background: '#DBEAFE' }} />
+                  <img src={p.url} alt={p.altText ?? ''} loading="lazy" style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 5, display: 'block', background: '#DBEAFE' }} />
                 </td>
                 <td style={{ padding: '11px 14px', minWidth: 200 }}>
                   {editAlt[p.id] !== undefined ? (
