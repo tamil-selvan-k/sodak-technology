@@ -71,7 +71,7 @@ export default async function AboutPage() {
             <div>
               <p className="section-eyebrow">Our Story</p>
               <h2 className="t-h1 c-heading" style={{ marginBottom: 20 }}>
-                Building Careers Since 2016
+                Building Careers Since 2024
               </h2>
               <p className="t-lg c-muted" style={{ marginBottom: 16 }}>
                 SODAK Technology was founded in Chennai with a single mission: give college students the practical, industry-level training that coursework alone can never provide.
