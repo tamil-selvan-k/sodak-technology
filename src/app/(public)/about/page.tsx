@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 
 const TIMELINE = [
   { year: '2016', title: 'SODAK Founded', desc: 'Started as a small placement coaching unit serving 3 colleges in Chennai.' },
-  { year: '2018', title: 'Expanded College Network', desc: 'Grew our network of partner institutions across Tamil Nadu.' },
   { year: '2020', title: 'Launched CTF Platform', desc: 'Built SODAK CTF — a gamified cybersecurity practice platform for students.' },
   { year: '2022', title: '5000+ Placements', desc: 'Crossed the milestone of 5,000 students placed at top MNCs.' },
   { year: '2024', title: 'Pan-India Expansion', desc: 'Opened operations in Bengaluru, Coimbatore, and Hyderabad.' },
@@ -110,7 +109,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Team */}
-      {trainers.length > 0 && (
+      {/* {trainers.length > 0 && (
         <section className="s-light">
           <div className="container">
             <div className="section-header text-center">
@@ -136,10 +135,10 @@ export default async function AboutPage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {/* Timeline */}
-      <section className="s-light">
+      {/* <section className="s-light">
         <div className="container">
           <div className="section-header text-center">
             <p className="section-eyebrow">Our Journey</p>
@@ -161,7 +160,7 @@ export default async function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA */}
       <div className="cta-gold">
