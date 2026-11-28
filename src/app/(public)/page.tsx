@@ -350,8 +350,8 @@ export default async function HomePage() {
           <p className="section-eyebrow">Student Reviews</p>
           <h2 className="t-h2 c-heading" style={{ marginBottom: 32 }}>What Students Say</h2>
         </div>
-        <div className="marquee-wrap" style={{ marginBottom: 12 }}>
-          <div className="marquee-track">
+        <div className="marquee-wrap">
+          <div className="marquee-track mt-2">
             {[...REVIEWS, ...REVIEWS].map((r, i) => (
               <div key={i} className="review-card">
                 <div className="review-stars">{'★'.repeat(r.stars)}</div>
@@ -363,7 +363,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="marquee-wrap">
-          <div className="marquee-track-reverse">
+          <div className="marquee-track-reverse mt-5">
             {[...REVIEWS.slice().reverse(), ...REVIEWS.slice().reverse()].map((r, i) => (
               <div key={i} className="review-card">
                 <div className="review-stars">{'★'.repeat(r.stars)}</div>
