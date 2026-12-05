@@ -154,7 +154,7 @@ export default async function HomePage() {
                   color: '#334155',
                   margin: '0 0 4px',
                 }}>
-                  Founded in 2016 by engineers who had been through the campus placement grind, SODAK Technology trains with working engineers as trainers — every one of them currently employed at the companies your students aspire to join.
+                  Founded in 2024 by engineers who had been through the campus placement grind, SODAK Technology trains with working engineers as trainers — every one of them currently employed at the companies your students aspire to join.
                 </p>
 
                 {/* Stats */}
