@@ -11,6 +11,10 @@ export default function CoverflowCarousel({ images, interval = 3500 }: Coverflow
   const valid = images.filter(Boolean)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    setActive(prev => Math.min(prev, Math.max(valid.length - 1, 0)))
+  }, [valid.length])
   const [stageW, setStageW] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
   const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null)

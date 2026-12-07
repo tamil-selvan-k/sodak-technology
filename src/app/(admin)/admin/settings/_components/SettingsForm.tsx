@@ -64,9 +64,10 @@ export default function SettingsForm({ settings }: { settings: SiteSetting }) {
   const [heroHeadline, setHeroHeadline] = useState(settings.heroHeadline ?? '')
   const [heroSubhead, setHeroSubhead] = useState(settings.heroSubhead ?? '')
   const [aboutImageUrl, setAboutImageUrl] = useState((settings as SiteSetting & { aboutImageUrl?: string | null }).aboutImageUrl ?? '')
-  const rawAboutImages = (settings as SiteSetting & { aboutImages?: string[] | null }).aboutImages ?? []
+  const rawAboutImages = (settings as SiteSetting & { aboutImages?: unknown }).aboutImages
+  const safeAboutImages = Array.isArray(rawAboutImages) ? rawAboutImages : []
   const [aboutImages, setAboutImages] = useState<string[]>(
-    Array.from({ length: 5 }, (_, i) => rawAboutImages[i] ?? '')
+    Array.from({ length: 5 }, (_, i) => (typeof safeAboutImages[i] === 'string' ? safeAboutImages[i] : '') ?? '')
   )
   const [notificationEmail, setNotificationEmail] = useState(settings.notificationEmail ?? '')
 

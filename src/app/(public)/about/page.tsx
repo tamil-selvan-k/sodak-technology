@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { listTrainers } from '@/modules/trainers/trainers.service'
 import { getSettings } from '@/modules/settings/settings.service'
 import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 
@@ -8,7 +7,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about SODAK Technology — founded in 2016, helping students land their dream jobs with expert-led campus placement training across Tamil Nadu.',
+  description: 'Learn about SODAK Technology — founded in 2024, helping students land their dream jobs with expert-led campus placement training across Tamil Nadu.',
   openGraph: {
     title: 'About SODAK Technology',
     description: 'Our story, our values, and the team behind India\'s fastest-growing campus placement training company.',
@@ -20,10 +19,9 @@ export const metadata: Metadata = {
 }
 
 const TIMELINE = [
-  { year: '2016', title: 'SODAK Founded', desc: 'Started as a small placement coaching unit serving 3 colleges in Chennai.' },
-  { year: '2020', title: 'Launched CTF Platform', desc: 'Built SODAK CTF — a gamified cybersecurity practice platform for students.' },
-  { year: '2022', title: '5000+ Placements', desc: 'Crossed the milestone of 5,000 students placed at top MNCs.' },
-  { year: '2024', title: 'Pan-India Expansion', desc: 'Opened operations in Bengaluru, Coimbatore, and Hyderabad.' },
+  { year: '2024', title: 'SODAK Founded', desc: 'Started as a campus placement training unit in Chennai, built by engineers for engineers.' },
+  { year: '2025', title: 'Launched CTF Platform', desc: 'Built SODAK CTF — a gamified cybersecurity practice platform for students.' },
+  { year: '2026', title: 'Growing Across Tamil Nadu', desc: 'Expanding placement training partnerships with colleges across the state.' },
 ]
 
 const VALUES = [
@@ -33,11 +31,7 @@ const VALUES = [
 ]
 
 export default async function AboutPage() {
-  const [trainersResult, settings] = await Promise.all([
-    listTrainers({ isPublished: true, perPage: 8 }).catch(() => ({ data: [] })),
-    getSettings().catch(() => null),
-  ])
-  const trainers = trainersResult.data ?? []
+  const settings = await getSettings().catch(() => null)
 
   const rawImages = (settings as (typeof settings & { aboutImages?: unknown }) | null)?.aboutImages
   const carouselImages: string[] = (
@@ -167,7 +161,7 @@ export default async function AboutPage() {
         <div className="container">
           <div>
             <h2>Partner With SODAK Technology</h2>
-            <p>Bring world-class placement training to your campus — backed by 8+ years of results.</p>
+            <p>Bring world-class placement training to your campus — backed by industry-experienced trainers and proven results.</p>
           </div>
           <Link href="/contact" className="btn-cta arrow-link">Start a Conversation <span className="arrow-icon">→</span></Link>
         </div>

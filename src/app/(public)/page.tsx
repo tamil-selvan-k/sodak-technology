@@ -160,8 +160,10 @@ export default async function HomePage() {
                 {/* Stats */}
                 {(() => {
                   const stats = settings?.stats as Record<string, unknown> | null
-                  const trainers = Number(stats?.trainers) || 30
-                  const studentsTrained = Number(stats?.studentsTrained) || 3000
+                  const rawTrainers = Number(stats?.trainers)
+                  const trainers = Number.isFinite(rawTrainers) ? rawTrainers : 30
+                  const rawStudents = Number(stats?.studentsTrained)
+                  const studentsTrained = Number.isFinite(rawStudents) ? rawStudents : 3000
                   return (
                 <div className="who-stats-row">
                   {[
