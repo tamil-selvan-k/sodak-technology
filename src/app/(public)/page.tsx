@@ -87,9 +87,9 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'The hands-on labs made all the difference during the placement drive.',
-    name: 'Rahul G.',
-    context: 'KCG College',
+      'The Java bootcamp was intense — exactly what you need to crack product company interviews.',
+    name: 'Karthik R.',
+    context: 'SRM Institute',
   },
   {
     quote:
@@ -164,7 +164,7 @@ export default async function HomePage() {
             </div>
             <div className="sodak-hero-assurances" aria-label="Program highlights">
               <span><i aria-hidden="true">✓</i> Free demo class</span>
-              <span><i aria-hidden="true">✓</i> Campus-focused delivery</span>
+              <span><i aria-hidden="true">✓</i> No registration fee</span>
               <span><i aria-hidden="true">✓</i> Practical learning</span>
             </div>
             <div className="sodak-hero-stats">
