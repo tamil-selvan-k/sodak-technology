@@ -18,7 +18,7 @@ The public experience therefore follows a sequence:
 5. Show evidence only when it exists in published CMS data.
 6. Make the next step available in context through the shared enquiry panel.
 
-The reference inspiration is Intellea's use of varied interaction patterns: course discovery, staged learning journeys, reversibly explored cards, codebox/product demonstrations, visual proof, a compact contact guide, a focused enquiry panel and a structured footer. SODAK adapts those patterns to a campus-first ecosystem instead of reproducing its course catalogue, prices, urgency messages or placement claims.
+The reference inspiration is Intellea's pacing and variety: course discovery, staged learning journeys, reversibly explored cards, a codebox/product demonstration, visual proof, a focused enquiry panel and a structured footer. SODAK translates those ideas into its own campus-first visual language; it does not reproduce the reference site's styling, layout or sales language.
 
 ## Visual tokens
 
@@ -26,8 +26,8 @@ Public styles are scoped under `.sodak-site` in `src/app/globals.css`. Keep new 
 
 | Token family | Purpose |
 |---|---|
-| Navy / deep navy | High-trust surfaces, navigation, footer and platform sections |
-| Blue 950–800 | Primary brand depth and emphasis |
+| Mist / sky / open white | The primary public surfaces; alternate gently to create pace without heavy colour blocks |
+| Ink and muted slate | Readable headings and body copy, without near-black blue panels |
 | Blue 700–500 | Actions, links, selected states and interactive accents |
 | Blue 300–050 | Soft surfaces, focus support, tags and calm section backgrounds |
 | Ink / muted / line | Body hierarchy, secondary copy and boundaries |
@@ -43,7 +43,7 @@ Use contrast and surface shifts for hierarchy before adding more borders, gradie
 |---|---|---|
 | `PublicExperienceProvider` | Owns the public enquiry panel state | Wraps the public layout once; manages focus, Escape, body scroll and focus restoration |
 | `EnquiryAction` | Opens the shared enquiry panel | Use for contextual enquiry CTAs; set an appropriate contact role |
-| `SodakGuide` | Persistent contact guide | Opens the same enquiry panel; it is a contact affordance, not an AI/chatbot claim |
+| `FloatButtons` | Direct call and WhatsApp access | Keep these actions compact; the floating robot/contact guide is intentionally hidden for now |
 | `SodakHeroCarousel` | CMS-backed hero photography | Manual controls, pause on focus/hover, reduced-motion support |
 | `SpotlightCarousel` | Existing image/coverflow carousel | Reused for gallery and institution imagery; pauses on interaction |
 | `FlipPrinciples` | Four reversible explanation cards | Back content must add useful information; only the active face is exposed to assistive technology |
@@ -65,7 +65,7 @@ Prefer one meaningful interaction per section. Avoid automatic motion when a vis
 - Dialogs must provide an accessible name, an Escape exit, focus containment/restoration and background scroll management.
 - Decorative SVGs should be `aria-hidden`; meaningful images need useful alternative text.
 - Keep motion short and intentional. Do not animate layout dimensions continuously or create competing simultaneous effects.
-- Keep the floating guide and quick actions clear of key content and mobile safe-area insets.
+- Keep direct call/WhatsApp actions clear of key content and mobile safe-area insets. Do not reintroduce the floating guide unless it is requested.
 
 ## Content and data boundaries
 
@@ -105,3 +105,13 @@ When adding or modifying public UX:
 - Check narrow mobile widths for overflow, sticky-header offsets, modal height and floating controls.
 - Run `pnpm lint`, `pnpm tsc --noEmit` and `pnpm build`.
 - Use a deployed preview for real browser interaction and visual viewport checks before merge; CI compilation alone is not a substitute for that manual pass.
+
+
+## Gentle visual rhythm update
+
+- Display typography uses Manrope; interface and body copy use DM Sans.
+- The page uses one shared container width, a consistent section rhythm and coordinated card gaps, padding, radius and shadow values.
+- The dominant palette is open white, mist and soft sky blue. Medium blue is reserved for primary actions and links; deep navy is not used as a default section background.
+- Mentor discovery appears directly after the hero proof and industry-perspective strip, keeping people visible near the start of the journey.
+- Carousel motion is slower and decelerated. Scroll reveals use a shorter travel distance and respect reduced-motion preferences.
+- The floating robot/contact guide is hidden. The direct phone and WhatsApp actions remain available.

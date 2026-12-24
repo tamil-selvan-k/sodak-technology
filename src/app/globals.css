@@ -3121,3 +3121,421 @@ section.s-lg { padding: 88px 0; }
   .sodak-institution-next-step { padding: 19px; }
   .sodak-institution-gallery { padding: 8px; }
 }
+
+
+/* ==========================================================================
+   SODAK PUBLIC EXPERIENCE — GENTLE RHYTHM
+   Soft surfaces, shared spacing, lighter typography and quieter motion.
+   Scoped to the public shell; admin screens are intentionally untouched.
+   ========================================================================== */
+.sodak-site {
+  --sodak-ink:#2d4059; --sodak-ink-soft:#50647e; --sodak-navy:#49698d;
+  --sodak-navy-2:#5b7da2; --sodak-blue-950:#5278a3; --sodak-blue-900:#5e87b2;
+  --sodak-blue-800:#6a96c1; --sodak-blue-700:#78a5ce; --sodak-blue-600:#8eb8da;
+  --sodak-blue-500:#a9cae5; --sodak-blue-300:#d0e3f3; --sodak-blue-200:#e0edf8;
+  --sodak-blue-100:#edf5fb; --sodak-blue-050:#f8fbfe; --sodak-paper:#fff;
+  --sodak-muted:#7a8ca2; --sodak-line:#e4ecf4; --sodak-line-strong:#d3e1ef;
+  --sodak-shadow:0 12px 34px rgba(54,82,116,.075);
+  --sodak-shadow-hover:0 18px 42px rgba(54,82,116,.12);
+  --sodak-radius-sm:12px; --sodak-radius-md:18px; --sodak-radius-lg:24px;
+  --sodak-radius-xl:30px; --sodak-motion-fast:220ms; --sodak-motion:520ms;
+  --sodak-motion-slow:780ms; --sodak-ease:cubic-bezier(.22,1,.36,1);
+  color:var(--sodak-ink); background:#fff; font-family:var(--font-inter),sans-serif;
+}
+.sodak-site .container{width:min(calc(100% - 64px),1200px);max-width:1200px}
+.sodak-site h1,.sodak-site h2,.sodak-site h3,.sodak-site h4{font-family:var(--font-plus-jakarta),sans-serif;letter-spacing:-.035em}
+.sodak-site p{text-wrap:pretty}
+.sodak-site section{scroll-margin-top:108px}
+.sodak-site .sodak-section{padding:82px 0;background:#fff}
+.sodak-site .sodak-section-soft{background:#f7faff}
+.sodak-site .sodak-section-bluewash{background:linear-gradient(180deg,#f2f7fc,#f9fbfe)}
+.sodak-site .sodak-section-heading{margin:0 0 38px}
+.sodak-site .sodak-section-heading h2{max-width:720px;margin:12px 0 0;color:#344a65;font:720 clamp(2rem,3.35vw,2.75rem)/1.16 var(--font-plus-jakarta),sans-serif;letter-spacing:-.045em}
+.sodak-site .sodak-section-heading>p,.sodak-site .sodak-section-heading-center>p{max-width:470px;margin:12px 0 0;color:#73859b;font:400 14px/1.8 var(--font-inter),sans-serif}
+.sodak-site .sodak-section-heading-split{align-items:flex-end;gap:34px}
+.sodak-site .sodak-section-heading-center{margin-bottom:42px}
+.sodak-site .sodak-section-heading-center>p{margin-inline:auto}
+.sodak-site .sodak-eyebrow{color:#668bb3;font:700 10px/1.45 var(--font-inter),sans-serif;letter-spacing:.13em}
+.sodak-site .sodak-eyebrow-light{color:#6f91b8}
+.sodak-site .sodak-kicker{color:#6687ae;font-weight:700;letter-spacing:.12em}
+.sodak-site .sodak-kicker i{background:#9dc2e7;box-shadow:0 0 0 5px rgba(157,194,231,.18)}
+.sodak-site .sodak-button{min-height:46px;padding:0 21px;border-radius:999px;font:650 12px/1 var(--font-inter),sans-serif;transition:transform 420ms var(--sodak-ease),background 420ms ease,box-shadow 420ms ease,border-color 420ms ease}
+.sodak-site .sodak-button-primary{color:#fff;background:linear-gradient(115deg,#6b99c8,#5c89b7);box-shadow:0 8px 20px rgba(86,133,186,.17)}
+.sodak-site .sodak-button-primary:hover{background:linear-gradient(115deg,#5f8dbd,#527eae);box-shadow:0 11px 25px rgba(86,133,186,.22);transform:translateY(-2px)}
+.sodak-site .sodak-button-secondary{color:#5d7fa5;border:1px solid #cfdeec;background:rgba(255,255,255,.82)}
+.sodak-site .sodak-button-secondary:hover{color:#496f98;border-color:#b5cde4;background:#fff;transform:translateY(-2px)}
+.sodak-site .sodak-button-white{color:#fff;background:#678fb8;box-shadow:0 8px 20px rgba(84,126,174,.15)}
+.sodak-site .sodak-button-white:hover{background:#577fa9;transform:translateY(-2px)}
+.sodak-site .sodak-text-link,.sodak-site .sodak-light-link{color:#668bb5;font:700 11px/1.5 var(--font-inter),sans-serif}
+.sodak-site .sodak-text-link:hover,.sodak-site .sodak-light-link:hover{color:#496f98}
+
+/* Navigation */
+.sodak-site .sodak-topline{color:#71839a;background:#f6f9fc;border-bottom:1px solid #edf2f7}
+.sodak-site .sodak-topline-inner a{color:#6e87a6}
+.sodak-site .sodak-navbar,.sodak-site .sodak-header.is-scrolled .sodak-navbar{background:rgba(255,255,255,.97);box-shadow:0 5px 22px rgba(48,75,109,.045)}
+.sodak-site .sodak-nav-trigger,.sodak-site .sodak-nav-item>a{color:#5d7089;font-weight:600}
+.sodak-site .sodak-nav-trigger:hover,.sodak-site .sodak-nav-item>a:hover,.sodak-site .sodak-nav-trigger.is-active{color:#527da9}
+.sodak-site .sodak-nav-cta,.sodak-site .sodak-mobile-cta{color:#fff;background:#678fb8;box-shadow:0 6px 16px rgba(92,137,188,.16)}
+.sodak-site .sodak-nav-cta:hover,.sodak-site .sodak-mobile-cta:hover{background:#577fa9;box-shadow:0 9px 20px rgba(92,137,188,.2)}
+.sodak-site .sodak-nav-dropdown{border-color:#e5edf6;box-shadow:0 18px 42px rgba(45,71,105,.1)}
+.sodak-site .sodak-nav-dropdown a:hover,.sodak-site .sodak-nav-dropdown a.is-active{color:#527eae;background:#f1f6fc}
+
+/* Hero */
+.sodak-site .sodak-hero{padding-top:68px;background:radial-gradient(ellipse at 10% 4%,rgba(157,195,231,.16),transparent 40%),linear-gradient(118deg,#f8fbff,#fff 55%,#f1f7fd)}
+.sodak-hero-bg-lines{opacity:.1;background-size:86px 86px}
+.sodak-site .sodak-hero::before{border-color:rgba(95,139,188,.09);box-shadow:0 0 0 44px rgba(95,139,188,.018),0 0 0 88px rgba(95,139,188,.012)}
+.sodak-hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(400px,.98fr);gap:clamp(38px,5.2vw,70px);padding-bottom:60px}
+.sodak-hero-copy{max-width:650px}
+.sodak-site .sodak-hero h1{color:#30445f;font-weight:730;line-height:1.08;letter-spacing:-.052em}
+.sodak-site .sodak-hero-description{max-width:560px;margin-top:21px;color:#6d8097;font-size:clamp(14px,1.2vw,15.5px);line-height:1.85}
+.sodak-hero-actions{gap:13px;margin-top:28px}
+.sodak-hero-assurances{gap:12px 18px;margin-top:25px}
+.sodak-hero-assurances span{color:#74869b;font-size:10.5px;font-weight:550}
+.sodak-hero-assurances span i{color:#638fbe;background:#e9f2fa}
+.sodak-hero-media-wrap{padding:0 0 13px 13px}
+.sodak-hero-media-wrap::before{left:-3px;border-color:#dbe7f3;border-radius:28px}
+.sodak-hero-visual{min-height:490px;border:5px solid rgba(255,255,255,.94);border-radius:28px;background:#dce9f6;box-shadow:0 22px 50px rgba(60,88,124,.13)}
+.sodak-hero-slide{transition:opacity 1100ms ease,transform 9s linear}
+.sodak-hero-image-shade{background:linear-gradient(180deg,rgba(26,47,75,.015) 10%,rgba(26,47,75,.06) 42%,rgba(26,47,75,.66) 100%)}
+.sodak-hero-float-card{border-color:rgba(255,255,255,.84);border-radius:15px;box-shadow:0 10px 25px rgba(38,62,91,.11)}
+.sodak-hero-float-icon{background:#78a1cc}
+.sodak-hero-caption-kicker{color:#d5e5f4}
+.sodak-hero-media-stamp{color:#56789e;border-color:#d9e6f4;background:rgba(255,255,255,.95)}
+.sodak-hero-media-stamp span{color:#7899bd}
+.sodak-hero-media-stamp i{background:#aac2de}
+.sodak-hero-bottomline{border-color:#e9eff6;background:rgba(255,255,255,.82)}
+.sodak-hero-bottomline .container{color:#78899e}
+.sodak-hero-bottomline a{color:#6389b4}
+.sodak-site .sodak-hero-visual-empty{background:radial-gradient(circle at 70% 20%,#e1edf8 0%,transparent 38%),linear-gradient(145deg,#eff5fb,#e6eff8)}
+.sodak-site .sodak-hero-empty-grid{opacity:.08;background-image:linear-gradient(rgba(101,143,185,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(101,143,185,.2) 1px,transparent 1px)}
+.sodak-site .sodak-hero-empty-orbit{border-color:rgba(101,143,185,.22)}
+.sodak-site .sodak-hero-empty-card{border-color:#d8e5f2;background:rgba(255,255,255,.76);box-shadow:0 12px 28px rgba(55,83,116,.07)}
+.sodak-site .sodak-hero-empty-card strong{color:#405873}
+.sodak-site .sodak-hero-empty-card>span:last-child{color:#7a8da3}
+
+/* Proof and industry strip */
+.sodak-site .sodak-proof-band{padding:22px 0;color:#40536d;background:#f2f7fc;border-block:1px solid #e9f0f7}
+.sodak-proof-intro strong{color:#435770;font:650 14px/1.45 var(--font-plus-jakarta),sans-serif}
+.sodak-proof-stat{border-left-color:#dce7f2}
+.sodak-proof-stat strong{color:#638bb7;font-size:25px;font-weight:720}
+.sodak-proof-stat span{color:#8191a5}
+.sodak-site .sodak-logo-section{padding:30px 0 33px;border-bottom-color:#edf2f7}
+.sodak-logo-heading p{color:#8594a7;font-size:11px;font-weight:500}
+
+/* Shared card geometry */
+.sodak-audience-grid,.sodak-program-grid,.sodak-stack-grid,.sodak-institution-grid{align-items:stretch}
+.sodak-audience-grid{gap:22px}
+.sodak-audience-card{display:flex;flex-direction:column;height:100%;min-height:330px;padding:30px 32px;border-color:#e1eaf4;border-radius:23px;color:#40566f;background:linear-gradient(140deg,#fff,#f4f8fc);box-shadow:0 8px 24px rgba(56,83,117,.045);transition:transform 520ms var(--sodak-ease),box-shadow 520ms ease,border-color 520ms ease}
+.sodak-audience-card::after{border-color:rgba(112,157,204,.11);box-shadow:0 0 0 32px rgba(112,157,204,.02),0 0 0 64px rgba(112,157,204,.014)}
+.sodak-audience-card:hover{transform:translateY(-3px);border-color:#c8dced;box-shadow:0 15px 34px rgba(56,83,117,.09)}
+.sodak-audience-institutions,.sodak-audience-learners{color:#40566f;border-color:#e1eaf4;background:linear-gradient(140deg,#fff,#eef5fb)}
+.sodak-audience-index,.sodak-audience-index span,.sodak-audience-learners .sodak-audience-index,.sodak-audience-learners .sodak-audience-index span{color:#7a91ac}
+.sodak-audience-icon,.sodak-audience-learners .sodak-audience-icon{color:#5f86b3;border:1px solid #dce8f5;background:#eaf2fa}
+.sodak-audience-card h3,.sodak-audience-learners h3{color:#3a5069;font-size:clamp(19px,2vw,22px);font-weight:700;line-height:1.28}
+.sodak-audience-card p,.sodak-audience-learners p{color:#71839a;font-size:12.5px;line-height:1.8}
+.sodak-audience-learners .sodak-text-link{color:#5d83b0}
+.sodak-program-grid{gap:19px}
+.sodak-program-card{display:flex;flex-direction:column;height:100%;min-height:258px;padding:25px 25px 22px;border-color:#e3ebf4;border-radius:21px;box-shadow:0 7px 22px rgba(54,82,117,.04);transition:transform 520ms var(--sodak-ease),border-color 520ms ease,box-shadow 520ms ease}
+.sodak-program-card:hover{transform:translateY(-3px);border-color:#c8dced;box-shadow:0 15px 35px rgba(54,82,117,.085)}
+.sodak-program-card h3{margin-top:24px;color:#3a5069;font-size:18px;font-weight:700;line-height:1.3}
+.sodak-program-card p{color:#74859b;font-size:12px;line-height:1.8}
+.sodak-program-meta span{color:#7085a0;border-color:#e3ebf4;background:#f7faff}
+.sodak-program-link{color:#6488b1;border-color:#edf2f7}
+.sodak-stack-grid{gap:15px}
+.sodak-stack-card{height:100%;min-height:96px;padding:20px;border-color:#e3ebf4;border-radius:18px;box-shadow:0 5px 17px rgba(54,82,117,.035)}
+.sodak-stack-card:hover{transform:translateY(-3px);border-color:#c9dced;box-shadow:0 12px 27px rgba(54,82,117,.075)}
+.sodak-stack-icon{border-color:#e0eaf4;color:#638bb8;background:#eef5fb}
+.sodak-stack-copy strong{color:#435870;font-weight:700}
+.sodak-stack-copy small{color:#7d8da2;line-height:1.7}
+.sodak-site .sodak-card-lift:hover{transform:translateY(-3px)}
+
+/* Reversible cards */
+.sodak-flip-grid{gap:17px}
+.sodak-flip-card{min-height:260px}
+.sodak-flip-face{padding:24px;border-radius:21px;box-shadow:0 8px 24px rgba(55,83,118,.06)}
+.sodak-flip-front{border:1px solid #e2eaf4;color:#3e536e;background:linear-gradient(145deg,#fff,#f2f7fc)}
+.sodak-flip-top small{color:#8798ac}
+.sodak-flip-top b{color:#7c9dc0}
+.sodak-flip-icon{color:#648bb7;background:#eaf2fa}
+.sodak-flip-front>strong{color:#3d526d;font-size:18px;font-weight:700}
+.sodak-flip-prompt{color:#7c91a9}
+.sodak-flip-back{border:1px solid #d5e3f0;color:#506780;background:linear-gradient(145deg,#edf5fc,#e5eff9)}
+.sodak-flip-back-number{color:#819dbb}
+.sodak-flip-back>strong{color:#3e5876;font-size:18px;font-weight:700}
+.sodak-flip-back>span:not(.sodak-flip-back-number){color:#647b96}
+
+/* Learning workbench: a light product canvas. */
+.sodak-site .sodak-learning-experience{padding:82px 0 86px;color:#344961;background:radial-gradient(ellipse at 12% 0%,rgba(153,190,225,.18),transparent 38%),linear-gradient(120deg,#f0f6fc,#eaf3fb 54%,#f6f9fd)}
+.sodak-learning-experience::before{opacity:.14;background-image:linear-gradient(rgba(119,155,193,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(119,155,193,.12) 1px,transparent 1px)}
+.sodak-learning-copy h2{color:#3c536e;font-size:clamp(2rem,3.3vw,2.7rem);font-weight:720;line-height:1.16}
+.sodak-learning-copy>p{color:#71839a;font-size:13px;line-height:1.85}
+.sodak-learning-points>div>span{color:#628ab7;border-color:#d7e5f2;background:rgba(255,255,255,.7)}
+.sodak-learning-points strong{color:#4c627d}
+.sodak-learning-points small{color:#8494a8}
+.sodak-workbench{border:1px solid #dce7f2;border-radius:22px;background:#fff;box-shadow:0 22px 48px rgba(60,87,121,.12)}
+.sodak-workbench-topbar{min-height:48px;border-color:#e8eef5;background:#f7fafe}
+.sodak-workbench-window-dots i{background:#c5d3e3}
+.sodak-workbench-window-dots i:first-child{background:#8eb5d7}
+.sodak-workbench-context{color:#7b8da4}
+.sodak-workbench-state{color:#648db7}
+.sodak-workbench-state i{background:#83b89d}
+.sodak-workbench-main{background:#fff}
+.sodak-workbench-sidebar{border-color:#e9eff5;background:#f6f9fd}
+.sodak-workbench-sidebar-label{color:#8b9bb0}
+.sodak-workbench-sidebar>button{color:#76879d}
+.sodak-workbench-sidebar>button>span{color:#9aabbe}
+.sodak-workbench-sidebar>button>i{color:#7394b5}
+.sodak-workbench-sidebar>button:hover,.sodak-workbench-sidebar>button.is-active{color:#42678f;background:#eaf2fa}
+.sodak-workbench-sidebar>button.is-active>span{color:#638ab4}
+.sodak-workbench-sidebar-foot{border-color:#e5edf5}
+.sodak-workbench-mini-mark{color:#5c84af;background:#e5eff8}
+.sodak-workbench-sidebar-foot small{color:#8a9bb0}
+.sodak-workbench-sidebar-foot strong{color:#627991}
+.sodak-workbench-editor{background:#fff}
+.sodak-workbench-filebar{border-color:#edf1f6;color:#7d8da1}
+.sodak-workbench-file-icon{color:#668bb3;background:#eaf2fa}
+.sodak-workbench-file-tag{color:#93a2b4}
+.sodak-code-line>span{color:#a0adbc}
+.sodak-code-line code{color:#465d76}
+.sodak-code-line code.tone-keyword{color:#557fae}
+.sodak-code-line code.tone-string{color:#568b75}
+.sodak-code-line code.tone-comment{color:#8b9eaf}
+.sodak-code-line code.tone-value{color:#8a78aa}
+.sodak-code-cursor{background:#79a5cf}
+.sodak-workbench-status{color:#7b94ad}
+.sodak-workbench-status i{background:#7db89c}
+.sodak-workbench-status span{color:#8b9bae}
+.sodak-workbench-output{border-color:#e5edf4;background:linear-gradient(105deg,#f2f7fc,#eaf2fa)}
+.sodak-workbench-output-heading{color:#7f95ad}
+.sodak-workbench-output-badge{color:#628bb4}
+.sodak-workbench-output-copy strong{color:#4a617c}
+.sodak-workbench-output-copy p{color:#8595a9}
+.sodak-workbench-progress{background:#dce7f1}
+.sodak-workbench-progress span{background:linear-gradient(90deg,#86afd5,#b4d0e8)}
+.sodak-workbench-output-result{color:#68849e}
+.sodak-workbench-output-result span{color:#5d9277;background:#e0f0e8}
+.sodak-workbench-disclaimer{color:#8a9aab}
+
+/* Journey and platform */
+.sodak-journey-node{color:#638bb7;border-color:#dce8f4;background:#f0f6fc;box-shadow:0 5px 15px rgba(67,101,139,.06)}
+.sodak-journey-step h3{color:#405771;font-weight:700}
+.sodak-journey-step p{color:#7a8ba0;line-height:1.8}
+.sodak-site .sodak-platform-section{padding:80px 0;color:#344961;background:radial-gradient(ellipse at 88% 0%,rgba(158,193,226,.16),transparent 35%),linear-gradient(120deg,#f4f8fc,#eaf2fa)}
+.sodak-platform-section::before{border-color:rgba(112,153,193,.12);box-shadow:0 0 0 45px rgba(112,153,193,.018),0 0 0 90px rgba(112,153,193,.012)}
+.sodak-platform-copy h2{color:#3c536e;font-size:clamp(2rem,3.35vw,2.75rem);font-weight:720}
+.sodak-platform-copy p{color:#73849a;font-size:13px}
+.sodak-platform-tools{gap:12px}
+.sodak-platform-tool{min-height:96px;padding:17px 20px;border-color:#dce6f1;border-radius:19px;color:#405671;background:rgba(255,255,255,.86);box-shadow:0 7px 21px rgba(57,84,119,.045);backdrop-filter:blur(12px)}
+.sodak-platform-tool:hover{transform:translateX(3px);border-color:#bed2e7;background:#fff;box-shadow:0 13px 28px rgba(57,84,119,.075)}
+.sodak-platform-tool-number{color:#8ba1ba}
+.sodak-platform-tool-copy strong{color:#405671}
+.sodak-platform-tool-copy small{color:#7b8da2}
+.sodak-platform-tool-copy em{color:#6d92ba}
+.sodak-platform-tool-arrow{color:#7395b8}
+
+/* Campus moments, stories and mentor section */
+.sodak-moments-layout{gap:clamp(35px,5vw,66px)}
+.sodak-moments-copy h2{color:#3c536e;font-weight:720}
+.sodak-moments-copy p{color:#77899f;font-size:13px;line-height:1.85}
+.sodak-moments-carousel{border-color:#e0eaf4;border-radius:23px;background:rgba(255,255,255,.9);box-shadow:0 13px 32px rgba(55,82,116,.08)}
+.sodak-site .sodak-mentor-section{padding:73px 0 79px;overflow:hidden;color:#405671;background:linear-gradient(145deg,#f7faff,#eff5fb);border-block:1px solid #e9f0f7}
+.sodak-mentor-section .sodak-section-heading{width:min(100% - 64px,1200px);margin:0 auto 31px}
+.sodak-mentor-section .sodak-section-heading h2{color:#3c536e;font-weight:720}
+.sodak-mentor-section .sodak-section-heading>p{color:#77899f}
+.sodak-mentor-section .sodak-light-link{color:#678cb6}
+.sodak-site .mentor-card{height:100%;border:1px solid #e2eaf3;border-radius:22px;background:#fff;box-shadow:0 8px 23px rgba(54,82,117,.06);transition:transform 520ms var(--sodak-ease),box-shadow 520ms ease,border-color 520ms ease}
+.sodak-site .mentor-card:hover{transform:translateY(-4px);border-color:#cbddec;box-shadow:0 17px 38px rgba(54,82,117,.11)}
+.sodak-site .mentor-card>div:first-child{background:linear-gradient(140deg,#e8f1fa,#d9e7f4)}
+.sodak-site .mentor-card h2{color:#344961;font-family:var(--font-plus-jakarta),sans-serif;font-size:18px;font-weight:720}
+.sodak-site .mentor-card p{color:#78899d}
+.sodak-site .mentor-card .border-t{border-color:#edf2f7}
+.sodak-site .mentor-card a{color:#668bb5}
+.sodak-site .mentor-card a:hover{color:#4e77a4}
+.sodak-mentor-section [role="region"]{outline-offset:5px}
+.sodak-story-carousel{border-color:#e2eaf3;border-radius:22px;box-shadow:0 10px 28px rgba(54,82,117,.06)}
+.sodak-story-content>p{color:#455a73;font-weight:620}
+.sodak-story-source-mark{color:#688bb2;background:#f0f6fc;border-color:#e2eaf3}
+.sodak-story-controls{border-color:#edf2f7}
+.sodak-story-controls button{color:#678bb3;border-color:#dfe8f2;background:#f7faff}
+.sodak-site .sodak-institution-card{border-color:#e2eaf3;border-radius:18px;box-shadow:0 6px 18px rgba(54,82,117,.04)}
+.sodak-site .sodak-institution-card:hover{border-color:#c7dced;box-shadow:0 12px 26px rgba(54,82,117,.08)}
+.sodak-site .sodak-institution-mark{color:#668bb5;background:#eff5fb}
+.sodak-site .sodak-institution-copy strong{color:#455b75;font-weight:700}
+.sodak-site .sodak-institution-copy small{color:#8392a6}
+.sodak-testimonial-section{background:#f7faff}
+.sodak-testimonial-intro h2,.sodak-faq-intro h2{color:#3c536e;font-weight:720}
+.sodak-testimonial-intro p,.sodak-faq-intro p{color:#7b8da1;font-size:13px}
+
+/* Final CTA and footer */
+.sodak-final-cta{padding:62px 0;color:#405671;background:linear-gradient(115deg,#edf5fc,#f5f9fd 55%,#eaf2fa);border-top:1px solid #e4edf6}
+.sodak-final-cta::after{border-color:rgba(110,151,193,.12);box-shadow:0 0 0 42px rgba(110,151,193,.018),0 0 0 84px rgba(110,151,193,.012)}
+.sodak-final-cta h2{color:#3c536e;font-size:clamp(1.9rem,3.2vw,2.65rem);font-weight:720}
+.sodak-final-cta p{color:#77899e;font-size:13px}
+.sodak-final-cta .sodak-eyebrow-light{color:#6b8db4}
+.sodak-site .sodak-footer{padding-top:45px;color:#4a5f79;background:#f5f8fc;border-top:1px solid #e7eef6}
+.sodak-footer::before{border-color:rgba(118,158,198,.11);box-shadow:0 0 0 44px rgba(118,158,198,.016),0 0 0 88px rgba(118,158,198,.01)}
+.sodak-footer-cta{border-color:#dce7f2;border-radius:22px;background:linear-gradient(112deg,#eaf3fb,#f4f8fc);box-shadow:0 10px 28px rgba(54,82,117,.06)}
+.sodak-footer-cta-mark{color:#fff;border-color:#d7e5f2;background:linear-gradient(145deg,#8ab2d7,#628fb9);box-shadow:0 7px 17px rgba(76,113,151,.12)}
+.sodak-footer-cta-orbit{border-color:#c8dbea}
+.sodak-footer-cta-copy h2{color:#405671;font-size:19px;font-weight:700}
+.sodak-footer-cta-copy p,.sodak-footer-brand>p{color:#7c8da2;font-size:11px}
+.sodak-footer-logo .sodak-brand-wordmark strong{color:#405671}
+.sodak-footer-logo .sodak-brand-wordmark small{color:#7893b2}
+.sodak-footer-links h4,.sodak-footer-contact strong{color:#506780}
+.sodak-footer-links a,.sodak-footer-contact span,.sodak-footer-contact a{color:#8191a5}
+.sodak-footer-links a:hover{color:#5f85b1}
+.sodak-footer-social a{color:#6d8fb5;border-color:#dce6f0;background:#fff}
+.sodak-footer-social a:hover{color:#4f79a7;background:#edf4fa;border-color:#ccdeed}
+.sodak-footer-bottom{border-color:#e2eaf2;color:#8998aa}
+.sodak-footer-bottom a{color:#748ca8}
+
+/* Older public pages use the same lighter page and card surfaces. */
+.sodak-site .page-hero{padding:68px 0 53px;color:#405671;background:linear-gradient(125deg,#eff5fb,#f8fbfe 62%,#eaf2fa);border-bottom:1px solid #e5edf5}
+.sodak-site .page-hero h1,.sodak-site .page-hero h2,.sodak-site .page-hero .c-heading,.sodak-site .page-hero .c-dark{color:#405671!important}
+.sodak-site .page-hero p,.sodak-site .page-hero .c-body,.sodak-site .page-hero .c-muted{color:#71839a!important}
+.sodak-site .page-hero .breadcrumb span{color:#8b9aab}
+.sodak-site .page-hero .breadcrumb span.active{color:#547da9}
+.sodak-site .s-dark,.sodak-site .s-darker{color:#405671;background:linear-gradient(130deg,#f0f6fc,#f8fbfe)!important}
+.sodak-site .s-dark h1,.sodak-site .s-dark h2,.sodak-site .s-dark h3,.sodak-site .s-darker h1,.sodak-site .s-darker h2,.sodak-site .s-darker h3,.sodak-site .s-dark .c-white,.sodak-site .s-darker .c-white{color:#405671!important}
+.sodak-site .s-dark p,.sodak-site .s-darker p,.sodak-site .s-dark .c-body,.sodak-site .s-darker .c-body,.sodak-site .s-dark .c-muted,.sodak-site .s-darker .c-muted{color:#76889d!important}
+.sodak-site .card-dark{color:#435a75;border-color:#dfe9f3;background:#edf4fa}
+.sodak-site .card-dark .c-heading,.sodak-site .card-dark .c-dark,.sodak-site .card-dark .c-white{color:#435a75!important}
+.sodak-site .card-dark .c-body,.sodak-site .card-dark .c-muted{color:#788ba1!important}
+.sodak-site .btn-dark{color:#fff;background:#688fb8;border-color:#688fb8}
+.sodak-site .badge-dark{color:#6887aa;background:#eff5fb;border-color:#dfe9f3}
+
+/* Hide floating robot; direct contact shortcuts remain. */
+.sodak-site .sodak-guide-button,.sodak-site .sodak-guide-hint{display:none!important}
+.sodak-quick-actions{gap:9px}
+.sodak-quick-action{width:43px;height:43px;color:#638bb6;background:rgba(255,255,255,.96);border:1px solid #dce7f2;box-shadow:0 8px 22px rgba(54,82,117,.11);transition:transform 420ms var(--sodak-ease),box-shadow 420ms ease}
+.sodak-quick-action:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(54,82,117,.15)}
+.sodak-scroll-top{color:#638bb6;border-color:#dce7f2;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(54,82,117,.1)}
+
+/* Responsive rhythm */
+@media(max-width:1120px){
+ .sodak-site .container{width:min(calc(100% - 48px),1200px)}
+ .sodak-hero-grid{grid-template-columns:minmax(0,1fr) minmax(360px,.95fr);gap:28px}
+ .sodak-site .sodak-hero h1{font-size:clamp(2.55rem,4.6vw,3.8rem)}
+ .sodak-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:920px){
+ .sodak-site .container{width:min(calc(100% - 44px),1200px)}
+ .sodak-hero-grid{grid-template-columns:1fr;gap:34px;padding-bottom:48px}
+ .sodak-hero-copy{max-width:760px}
+ .sodak-hero-visual{min-height:440px}
+ .sodak-learning-layout,.sodak-platform-layout,.sodak-moments-layout,.sodak-testimonial-layout{grid-template-columns:1fr;gap:32px}
+ .sodak-learning-copy,.sodak-platform-copy,.sodak-moments-copy,.sodak-testimonial-intro{max-width:700px}
+ .sodak-site .sodak-mentor-section{padding:64px 0 68px}
+ .sodak-mentor-section .sodak-section-heading{width:min(calc(100% - 44px),1200px)}
+ .sodak-footer-main{gap:44px}
+}
+@media(max-width:640px){
+ .sodak-site .container{width:min(calc(100% - 36px),1200px)}
+ .sodak-site .sodak-section,.sodak-site .sodak-learning-experience,.sodak-site .sodak-platform-section{padding:54px 0}
+ .sodak-site .sodak-section-heading{margin-bottom:27px}
+ .sodak-site .sodak-section-heading h2,.sodak-site .sodak-learning-copy h2,.sodak-site .sodak-platform-copy h2,.sodak-site .sodak-moments-copy h2,.sodak-site .sodak-testimonial-intro h2,.sodak-site .sodak-faq-intro h2{font-size:clamp(1.75rem,7vw,2.15rem);line-height:1.16}
+ .sodak-site .sodak-section-heading>p,.sodak-site .sodak-section-heading-center>p{font-size:12px;line-height:1.8}
+ .sodak-site .sodak-hero{padding-top:43px}
+ .sodak-site .sodak-hero h1{font-size:clamp(2.25rem,9.5vw,3.1rem);line-height:1.08}
+ .sodak-site .sodak-hero-description{font-size:13px;line-height:1.8}
+ .sodak-hero-grid{gap:27px;padding-bottom:37px}
+ .sodak-hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:23px}
+ .sodak-site .sodak-button{width:100%;min-height:47px}
+ .sodak-hero-assurances{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:19px}
+ .sodak-hero-assurances span{font-size:10px}
+ .sodak-hero-media-wrap{padding-left:5px}
+ .sodak-hero-visual{min-height:365px;border-width:4px;border-radius:22px}
+ .sodak-hero-caption{left:15px;right:15px;bottom:33px}
+ .sodak-hero-caption strong{font-size:16px}
+ .sodak-hero-caption small{font-size:10px}
+ .sodak-hero-controls button{width:31px;height:31px}
+ .sodak-hero-progress{left:15px;right:15px;bottom:14px}
+ .sodak-hero-bottomline .container{min-height:58px;align-items:flex-start;flex-direction:column;justify-content:center;gap:5px;padding-block:9px}
+ .sodak-hero-bottomline span,.sodak-hero-bottomline a{font-size:9px}
+ .sodak-proof-grid{gap:17px 13px}
+ .sodak-proof-intro{grid-column:1/-1}
+ .sodak-proof-intro strong{font-size:13px}
+ .sodak-proof-stat{min-width:0;padding-left:11px}
+ .sodak-proof-stat strong{font-size:21px}
+ .sodak-proof-stat span{font-size:9px}
+ .sodak-site .sodak-logo-section{padding:26px 0 28px}
+ .sodak-logo-heading{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:15px}
+ .sodak-logo-heading p{font-size:10px}
+ .sodak-audience-grid,.sodak-program-grid,.sodak-stack-grid{grid-template-columns:1fr;gap:13px}
+ .sodak-audience-card{min-height:286px;padding:23px;border-radius:19px}
+ .sodak-audience-card h3{font-size:19px}
+ .sodak-audience-card p{font-size:12px}
+ .sodak-program-card{min-height:228px;padding:22px}
+ .sodak-program-card h3{margin-top:22px;font-size:17px}
+ .sodak-program-card p{font-size:11.5px}
+ .sodak-stack-card{padding:17px}
+ .sodak-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .sodak-flip-card{min-height:235px}
+ .sodak-flip-face{padding:17px;border-radius:17px}
+ .sodak-flip-icon{width:40px;height:40px;margin:24px 0 13px}
+ .sodak-flip-front>strong,.sodak-flip-back>strong{font-size:15px}
+ .sodak-flip-back>span:not(.sodak-flip-back-number){font-size:10.5px;line-height:1.65}
+ .sodak-flip-top small{max-width:100px;font-size:7px}
+ .sodak-flip-prompt{font-size:8px}
+ .sodak-learning-copy h2,.sodak-platform-copy h2{font-size:1.9rem}
+ .sodak-learning-copy>p,.sodak-platform-copy p{font-size:12px}
+ .sodak-learning-layout,.sodak-platform-layout,.sodak-moments-layout,.sodak-testimonial-layout{gap:24px}
+ .sodak-workbench{border-radius:17px}
+ .sodak-workbench-topbar{min-height:42px;padding-inline:12px}
+ .sodak-workbench-context,.sodak-workbench-state{font-size:7px}
+ .sodak-workbench-main{grid-template-columns:112px minmax(0,1fr);min-height:245px}
+ .sodak-workbench-sidebar{padding:13px 8px 10px}
+ .sodak-workbench-sidebar-label{padding-inline:5px;font-size:7px}
+ .sodak-workbench-sidebar>button{gap:5px;padding:9px 6px;font-size:9px}
+ .sodak-workbench-sidebar>button>span{font-size:7px}
+ .sodak-workbench-filebar{min-height:38px;padding-inline:10px;font-size:8px}
+ .sodak-code-lines{padding:14px 9px}
+ .sodak-code-line{gap:9px;min-height:25px}
+ .sodak-code-line>span{flex-basis:14px;font-size:8px}
+ .sodak-code-line code{font-size:9px}
+ .sodak-workbench-status{margin-inline:10px;font-size:7px}
+ .sodak-workbench-status span{font-size:7px}
+ .sodak-workbench-output{padding:13px}
+ .sodak-workbench-output-heading{font-size:7px}
+ .sodak-workbench-output-copy{align-items:flex-start;flex-direction:column;gap:9px}
+ .sodak-workbench-output-copy strong{font-size:11px}
+ .sodak-workbench-progress{flex-basis:5px;width:100%}
+ .sodak-workbench-output-result{font-size:8px}
+ .sodak-workbench-disclaimer{font-size:7px}
+ .sodak-journey-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}
+ .sodak-journey-step h3{font-size:12px}
+ .sodak-journey-step p{font-size:10px}
+ .sodak-platform-tool{min-height:86px;padding:14px;gap:12px}
+ .sodak-platform-tool-copy small{font-size:10px}
+ .sodak-moments-copy p{font-size:12px}
+ .sodak-moments-carousel{padding:8px;border-radius:17px}
+ .sodak-story-carousel{min-height:250px;padding:29px 20px 18px}
+ .sodak-story-content>p{min-height:115px;font-size:14px}
+ .sodak-site .sodak-mentor-section{padding:52px 0 56px}
+ .sodak-mentor-section .sodak-section-heading{width:min(calc(100% - 36px),1200px);margin-bottom:22px}
+ .sodak-mentor-section .sodak-section-heading h2{font-size:1.85rem}
+ .sodak-site .sodak-final-cta{padding:48px 0}
+ .sodak-final-cta-inner{align-items:flex-start;flex-direction:column;gap:20px}
+ .sodak-site .sodak-footer{padding-top:34px}
+ .sodak-footer-cta{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:18px}
+ .sodak-footer-cta-mark{width:44px;height:44px;border-radius:14px;font-size:17px}
+ .sodak-footer-cta-copy h2{font-size:15px}
+ .sodak-footer-cta-copy p{font-size:10px}
+ .sodak-footer-cta>.sodak-button{grid-column:1/-1}
+ .sodak-footer-main{grid-template-columns:1fr;gap:28px;padding:34px 0 25px}
+ .sodak-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
+ .sodak-footer-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}
+ .sodak-footer-bottom{align-items:flex-start;flex-direction:column;gap:12px;font-size:9px}
+ .sodak-quick-actions{right:max(14px,env(safe-area-inset-right));bottom:max(13px,calc(env(safe-area-inset-bottom) + 8px));gap:7px}
+ .sodak-quick-action{width:39px;height:39px}
+ .sodak-scroll-top{left:max(13px,env(safe-area-inset-left));bottom:max(15px,calc(env(safe-area-inset-bottom) + 9px));width:40px;height:40px}
+ .sodak-enquiry-panel{border-radius:22px 22px 0 0}
+ .sodak-site .page-hero{padding:47px 0 39px}
+ .sodak-site .page-hero h1{font-size:clamp(1.9rem,7.7vw,2.5rem);line-height:1.14}
+}
+@media(prefers-reduced-motion:reduce){
+ .sodak-site *, .sodak-site *::before, .sodak-site *::after {
+  animation-duration:.01ms!important; animation-iteration-count:1!important;
+  transition-duration:.01ms!important; scroll-behavior:auto!important;
+ }
+}
