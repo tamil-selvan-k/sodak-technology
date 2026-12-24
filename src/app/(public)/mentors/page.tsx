@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { listTrainers } from '@/modules/trainers/trainers.service'
 import FaqAccordion from '@/components/ui/FaqAccordion'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Mentors — SODAK Technology', description: 'Book a 1-on-1 session with an industry mentor.' }
 
 const HOW_IT_WORKS = [
@@ -110,7 +110,7 @@ export default async function MentorsPage() {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20, marginTop: 40 }}>
               {mentors.map(m => (
-                <Link key={m.id} href={`/mentors/${m.slug}`} style={{ textDecoration: 'none' }}>
+                <Link key={m.id} href={`/mentors/${encodeURIComponent(m.slug.trim())}`} style={{ textDecoration: 'none' }}>
                   <div className="card card-light sodak-content-card sodak-mentor-card" style={{ height: '100%' }}>
                     <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 14 }}>
                       <div className="sodak-mentor-photo">
