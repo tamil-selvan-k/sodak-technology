@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
 
 const ROLES = [
   { value: 'TPO',       label: 'Training & Placement Officer' },
@@ -9,10 +9,12 @@ const ROLES = [
   { value: 'Other',     label: 'Other' },
 ] as const
 
-type Role = typeof ROLES[number]['value']
+export type ContactRole = typeof ROLES[number]['value']
+type Role = ContactRole
 
-export default function EnquiryForm() {
-  const [role, setRole]       = useState<Role>('TPO')
+export default function EnquiryForm({ initialRole = 'TPO' }: { initialRole?: ContactRole }) {
+  const [role, setRole]       = useState<Role>(initialRole)
+  const formId = useId().replace(/:/g, '')
   const [loading, setLoading] = useState(false)
   const [status, setStatus]   = useState<'idle' | 'success' | 'error'>('idle')
   const [errMsg, setErrMsg]   = useState('')
@@ -31,6 +33,7 @@ export default function EnquiryForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!e.currentTarget.reportValidity()) return
     setLoading(true)
     setErrMsg('')
 
@@ -68,7 +71,7 @@ export default function EnquiryForm() {
   if (status === 'success') {
     return (
       <div className="form-card text-center" style={{ padding: '60px 36px' }}>
-        <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+        <div className="sodak-form-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6" /></svg></div>
         <h3 className="t-h3 c-heading" style={{ marginBottom: 8 }}>Message sent!</h3>
         <p className="t-sm c-body">We&apos;ll get back to you within 24 hours on working days. Check your inbox for a confirmation.</p>
       </div>
@@ -76,9 +79,9 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form className="form-card" onSubmit={handleSubmit} noValidate>
+    <form className="form-card" onSubmit={handleSubmit}>
       {/* Honeypot — hidden from real users */}
-      <input type="text" name="website_url" aria-hidden="true" tabIndex={-1} style={{ display: 'none' }} />
+      <input type="text" name="website_url" aria-hidden="true" tabIndex={-1} style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }} />
 
       {/* Role selector */}
       <div className="form-group">
@@ -90,7 +93,17 @@ export default function EnquiryForm() {
                 type="radio" name="contact_type" value={r.value}
                 checked={role === r.value}
                 onChange={() => setRole(r.value)}
-                style={{ display: 'none' }}
+                style={{
+                  position: 'absolute',
+                  width: 1,
+                  height: 1,
+                  padding: 0,
+                  margin: -1,
+                  overflow: 'hidden',
+                  clip: 'rect(0, 0, 0, 0)',
+                  whiteSpace: 'nowrap',
+                  border: 0,
+                }}
               />
               <span className="radio-box" style={{
                 display: 'flex', alignItems: 'center', gap: 10,
@@ -111,44 +124,44 @@ export default function EnquiryForm() {
 
       {/* Name */}
       <div className="form-group">
-        <label className="form-label" htmlFor="enq-name">
+        <label className="form-label" htmlFor={`enq-name-${formId}`}>
           Name <span style={{ color: '#e05252' }}>*</span>
         </label>
         <input
-          id="enq-name" name="name" type="text" required
+          id={`enq-name-${formId}`} name="name" type="text" required
           className="form-input" placeholder="Dr. Ramesh Kumar"
         />
       </div>
 
       {/* Email */}
       <div className="form-group">
-        <label className="form-label" htmlFor="enq-email">
+        <label className="form-label" htmlFor={`enq-email-${formId}`}>
           Email <span style={{ color: '#e05252' }}>*</span>
         </label>
         <input
-          id="enq-email" name="email" type="email" required
+          id={`enq-email-${formId}`} name="email" type="email" required
           className="form-input" placeholder="you@college.ac.in"
         />
       </div>
 
       {/* Mobile Number */}
       <div className="form-group">
-        <label className="form-label" htmlFor="enq-phone">
+        <label className="form-label" htmlFor={`enq-phone-${formId}`}>
           Mobile Number
         </label>
         <input
-          id="enq-phone" name="phone" type="tel"
+          id={`enq-phone-${formId}`} name="phone" type="tel"
           className="form-input" placeholder="+91 98765 43210"
         />
       </div>
 
       {/* Message */}
       <div className="form-group">
-        <label className="form-label" htmlFor="enq-message">
+        <label className="form-label" htmlFor={`enq-message-${formId}`}>
           Message <span style={{ color: '#e05252' }}>*</span>
         </label>
         <textarea
-          id="enq-message" name="message" rows={5} required
+          id={`enq-message-${formId}`} name="message" rows={5} required
           className="form-input"
           style={{ resize: 'vertical', minHeight: 120 }}
           placeholder="Tell us what you need — program, batch size, timeline, or anything else…"
@@ -156,7 +169,7 @@ export default function EnquiryForm() {
       </div>
 
       {errMsg && (
-        <p style={{ color: '#ef4444', fontSize: 13, marginTop: 4 }}>{errMsg}</p>
+        <p role="alert" style={{ color: '#ef4444', fontSize: 13, marginTop: 4 }}>{errMsg}</p>
       )}
 
       <button

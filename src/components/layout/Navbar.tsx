@@ -1,318 +1,220 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { usePublicExperience } from '@/components/layout/PublicExperience'
 
-const NAV_ITEMS = [
-  { label: 'About',        href: '/about' },
-  { label: 'Trainers',     href: '/trainers' },
+type NavChild = { label: string; href: string }
+type NavItem = { key: string; label: string; href: string; children?: NavChild[] }
+
+const NAV_ITEMS: NavItem[] = [
+  { key: 'about', label: 'About', href: '/about' },
   {
-    label: 'Learn', href: '/courses',
-    dropdown: [
-      { label: 'Courses',           href: '/courses' },
-      { label: 'Campus Programs',   href: '/programs' },
-      { label: 'Training Stacks',   href: '/training' },
-      { label: 'Mentors (1-on-1)',  href: '/mentors' },
-      { label: 'Webinars',          href: '/webinars' },
-      { label: 'Internships',       href: '/internships' },
+    key: 'programmes',
+    label: 'Programmes',
+    href: '/programs',
+    children: [
+      { label: 'Campus programmes', href: '/programs' },
+      { label: 'Courses', href: '/courses' },
+      { label: 'Training stacks', href: '/training' },
+      { label: 'Corporate training', href: '/corporate' },
     ],
   },
-  { label: 'Institutions', href: '/institutions' },
+  { key: 'institutions', label: 'Institutions', href: '/institutions' },
   {
-    label: 'Platform', href: '/platform',
-    dropdown: [
-      { label: 'Platform Overview',   href: '/platform' },
-      { label: 'SODAK LMS ↗',         href: '#', external: true },
-      { label: 'SODAK CTF ↗',         href: '#', external: true },
-      { label: 'Assessment Engine ↗', href: '#', external: true },
+    key: 'people',
+    label: 'People',
+    href: '/trainers',
+    children: [
+      { label: 'Our trainers', href: '/trainers' },
+      { label: 'Industry mentors', href: '/mentors' },
+      { label: 'Webinars', href: '/webinars' },
+      { label: 'Internships', href: '/internships' },
     ],
   },
   {
-    label: 'Careers', href: '/careers',
-    dropdown: [
-      { label: 'Work at SODAK', href: '/careers' },
-      { label: 'Internships',   href: '/internships' },
+    key: 'platform',
+    label: 'Platform',
+    href: '/platform',
+    children: [
+      { label: 'Platform overview', href: '/platform' },
+      { label: 'SODAK LMS', href: '/platform/lms' },
+      { label: 'SODAK CTF', href: '/platform/ctf' },
+      { label: 'Assessment engine', href: '/platform/assessments' },
     ],
   },
-  { label: 'Contact', href: '/contact' },
-] as const
+  { key: 'insights', label: 'Insights', href: '/insights' },
+]
 
 export default function Navbar() {
   const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const { openEnquiry } = usePublicExperience()
   const navRef = useRef<HTMLElement>(null)
-  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
-
-  // Clear any pending close timeout
-  const clearCloseTimeout = () => {
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current)
-      closeTimeoutRef.current = null
-    }
-  }
-
-  // Open dropdown immediately on hover
-  const handleDropdownEnter = (href: string) => {
-    clearCloseTimeout()
-    setActiveDropdown(href)
-  }
-
-  // Close dropdown with small delay to allow cursor movement
-  const handleDropdownLeave = () => {
-    clearCloseTimeout()
-    closeTimeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null)
-    }, 150)
-  }
-
-  // Toggle on click (for touch devices and preference)
-  const handleDropdownClick = (href: string, isOpen: boolean) => {
-    clearCloseTimeout()
-    setActiveDropdown(isOpen ? null : href)
-  }
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const close = () => {
-      if (window.innerWidth > 960) {
-        setOpen(false) // Close mobile menu on desktop
-      } else {
-        setActiveDropdown(null) // Close desktop dropdowns on mobile
+    setOpenMenu(null)
+    setMobileOpen(false)
+    setMobileGroup(null)
+  }, [pathname])
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenMenu(null)
+        setMobileOpen(false)
+        setMobileGroup(null)
       }
     }
-    window.addEventListener('resize', close)
-    return () => window.removeEventListener('resize', close)
-  }, [])
-
-  // Close dropdown on click outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        if (closeTimeoutRef.current) {
-          clearTimeout(closeTimeoutRef.current)
-          closeTimeoutRef.current = null
-        }
-        setActiveDropdown(null)
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpenMenu(null)
+        setMobileOpen(false)
+        setMobileGroup(null)
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  // Close dropdown on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (closeTimeoutRef.current) {
-          clearTimeout(closeTimeoutRef.current)
-          closeTimeoutRef.current = null
-        }
-        setActiveDropdown(null)
-      }
+    function onScroll() {
+      setScrolled(window.scrollY > 16)
     }
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
-  }, [])
+    function onResize() {
+      if (window.innerWidth > 920) {
+        setMobileOpen(false)
+        setMobileGroup(null)
+      }
+      setOpenMenu(null)
+    }
 
-  // Cleanup timeout on unmount
-  useEffect(() => {
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    onScroll()
+
     return () => {
-      if (closeTimeoutRef.current) {
-        clearTimeout(closeTimeoutRef.current)
-        closeTimeoutRef.current = null
-      }
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
     }
   }, [])
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
 
   return (
-    <nav ref={navRef} style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      background: '#ffffff',
-      borderBottom: '1px solid #dbeafe',
-      height: 64,
-      display: 'flex',
-      alignItems: 'center',
-    }}>
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-        {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <Image
-            src="/images/logo.png"
-            alt="SODAK Technology logo"
-            width={36}
-            height={36}
-            priority
-            style={{ objectFit: 'contain' }}
-          />
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-            <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 20, color: '#172554', letterSpacing: '-0.01em' }}>SODAK</span>
-            <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 18, color: '#2563eb' }}>Technology</span>
+    <header className={'sodak-header' + (scrolled ? ' is-scrolled' : '')}>
+      <div className="sodak-topline">
+        <div className="container sodak-topline-inner">
+          <span><i aria-hidden="true" /> Campus-first technology training across Tamil Nadu</span>
+          <div>
+            <a href="tel:+918939366259">+91 89393 66259</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:sodakedutech@gmail.com">sodakedutech@gmail.com</a>
           </div>
-        </Link>
+        </div>
+      </div>
+      <nav ref={navRef} className="sodak-navbar" aria-label="Main navigation">
+        <div className="container sodak-navbar-inner">
+          <Link href="/" className="sodak-brand" aria-label="SODAK Technology home">
+            <Image src="/images/logo.png" alt="" width={44} height={44} priority />
+            <span className="sodak-brand-wordmark"><strong>SODAK</strong><small>Technology</small></span>
+          </Link>
 
-        {/* Desktop nav */}
-        <ul style={{ alignItems: 'center', gap: 4, listStyle: 'none', margin: 0, padding: 0 }} className="nav-desktop-links">
-          {NAV_ITEMS.map(item => {
-            const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
-            const hasDropdown = 'dropdown' in item
-            const isDropdownOpen = hasDropdown && activeDropdown === item.href
-            return (
-              <li key={item.href} style={{ position: 'relative' }}>
-                {hasDropdown ? (
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault()
-                      handleDropdownClick(item.href, isDropdownOpen)
-                    }}
-                    onMouseEnter={() => handleDropdownEnter(item.href)}
-                    onMouseLeave={handleDropdownLeave}
-                    aria-haspopup="true"
-                    aria-expanded={isDropdownOpen}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 4,
-                      padding: '6px 12px', borderRadius: '2rem',
-                      fontFamily: 'var(--font-inter), sans-serif',
-                      fontSize: 14, fontWeight: isActive ? 600 : 500,
-                      color: isActive ? '#2563eb' : '#334155',
-                      background: isActive || isDropdownOpen ? '#eff6ff' : 'transparent',
-                      textDecoration: 'none',
-                      transition: 'all 0.15s',
-                      border: 'none',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {item.label}
-                    <span style={{ fontSize: 10, opacity: 0.6 }}>▾</span>
-                  </button>
+          <ul className="sodak-nav-links">
+            {NAV_ITEMS.map(item => (
+              <li className="sodak-nav-item" key={item.key}>
+                {item.children ? (
+                  <>
+                    <button
+                      type="button"
+                      className={'sodak-nav-trigger' + (isActive(item.href) || openMenu === item.key ? ' is-active' : '')}
+                      aria-haspopup="true"
+                      aria-expanded={openMenu === item.key}
+                      aria-controls={'sodak-nav-menu-' + item.key}
+                      onClick={() => setOpenMenu(current => current === item.key ? null : item.key)}
+                      onMouseEnter={() => setOpenMenu(item.key)}
+                    >
+                      {item.label}<span className="sodak-nav-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    {openMenu === item.key && (
+                      <div className="sodak-nav-dropdown" id={'sodak-nav-menu-' + item.key} onMouseLeave={() => setOpenMenu(null)}>
+                        <Link href={item.href} className="sodak-nav-dropdown-feature" onClick={() => setOpenMenu(null)}>
+                          <span>Explore {item.label}</span><b aria-hidden="true">↗</b>
+                        </Link>
+                        {item.children.map(child => (
+                          <Link href={child.href} key={child.href} className={isActive(child.href) ? 'is-active' : ''} onClick={() => setOpenMenu(null)}>
+                            {child.label}<span aria-hidden="true">→</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 ) : (
-                  <Link
-                    href={item.href}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 4,
-                      padding: '6px 12px', borderRadius: '2rem',
-                      fontFamily: 'var(--font-inter), sans-serif',
-                      fontSize: 14, fontWeight: isActive ? 600 : 500,
-                      color: isActive ? '#2563eb' : '#334155',
-                      background: isActive ? '#eff6ff' : 'transparent',
-                      textDecoration: 'none',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-                {hasDropdown && isDropdownOpen && (
-                  <div
-                    onMouseEnter={clearCloseTimeout}
-                    onMouseLeave={handleDropdownLeave}
-                    style={{
-                      position: 'absolute', top: '100%', left: 0,
-                      background: '#ffffff', border: '1px solid #dbeafe',
-                      borderRadius: 12, minWidth: 200,
-                      padding: '8px 0', zIndex: 200,
-                      marginTop: 2,
-                      boxShadow: '0 8px 24px rgba(37,99,235,0.10)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      animation: 'dropdownIn 0.15s ease forwards',
-                    }}>
-                    {item.dropdown.map(d => (
-                      <Link key={d.href} href={d.href} style={{
-                        display: 'block', padding: '10px 16px',
-                        fontFamily: 'var(--font-inter), sans-serif',
-                        fontSize: 14, color: '#334155', textDecoration: 'none',
-                        transition: 'color 0.15s, background 0.15s',
-                      }}
-                      onClick={() => {
-                        clearCloseTimeout()
-                        setActiveDropdown(null)
-                      }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#2563eb'; (e.currentTarget as HTMLElement).style.background = '#eff6ff'; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = '#334155'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}>
-                        {d.label}
-                      </Link>
-                    ))}
-                  </div>
+                  <Link href={item.href} className={isActive(item.href) ? 'is-active' : ''}>{item.label}</Link>
                 )}
               </li>
-            )
-          })}
-        </ul>
+            ))}
+          </ul>
 
-        <div className="nav-desktop-links" style={{ alignItems: 'center', gap: 12 }}>
-          <Link href="/contact" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            padding: '8px 20px', borderRadius: '2.5rem',
-            background: '#2563eb', color: '#ffffff',
-            fontFamily: 'var(--font-inter), sans-serif',
-            fontSize: 13, fontWeight: 600, textDecoration: 'none',
-            transition: 'all 0.15s',
-            boxShadow: '0 2px 8px rgba(37,99,235,0.25)',
-          }}
-          className="arrow-link"
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#1d4ed8'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#2563eb'; }}>
-            Book a Program <span className="arrow-icon">→</span>
-          </Link>
+          <button type="button" className="sodak-nav-cta" onClick={() => openEnquiry('TPO')}>
+            Plan a programme <span aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            type="button"
+            className={'sodak-mobile-toggle' + (mobileOpen ? ' is-open' : '')}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="sodak-mobile-navigation"
+            onClick={() => {
+              setMobileOpen(current => !current)
+              setMobileGroup(null)
+              setOpenMenu(null)
+            }}
+          >
+            <span /><span /><span />
+          </button>
         </div>
 
-        {/* Hamburger */}
-        <button
-          className="nav-hamburger-btn"
-          style={{ padding: 8, background: 'none', border: 'none', cursor: 'pointer' }}
-          onClick={() => setOpen(o => !o)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          {open ? (
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <line x1="4" y1="4" x2="18" y2="18" stroke="#172554" strokeWidth="2" strokeLinecap="round"/>
-              <line x1="18" y1="4" x2="4" y2="18" stroke="#172554" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-          ) : (
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="2" y1="5.5" x2="20" y2="5.5" stroke="#172554" strokeWidth="2" strokeLinecap="round"/>
-              <line x1="2" y1="11" x2="20" y2="11" stroke="#172554" strokeWidth="2" strokeLinecap="round"/>
-              <line x1="2" y1="16.5" x2="20" y2="16.5" stroke="#172554" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-          )}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="nav-mobile-menu" style={{
-          position: 'absolute', top: 64, left: 0, right: 0,
-          background: '#ffffff', borderBottom: '1px solid #dbeafe',
-          padding: '16px 24px', flexDirection: 'column', gap: 4, zIndex: 200,
-          boxShadow: '0 10px 25px rgba(37,99,235,0.08)',
-          animation: 'mobileMenuIn 0.2s ease',
-        }}>
-          {NAV_ITEMS.map(item => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
-            return (
-              <Link key={item.href} href={item.href} style={{
-                padding: '10px 0', fontFamily: 'var(--font-inter), sans-serif',
-                fontSize: 14, fontWeight: active ? 700 : 500,
-                color: active ? '#2563eb' : '#172554', textDecoration: 'none',
-                borderBottom: '1px solid #eff6ff',
-              }} onClick={() => setOpen(false)}>
-                {item.label}
-              </Link>
-            )
-          })}
-          <Link href="/contact" style={{
-            marginTop: 8, textAlign: 'center', padding: '10px 20px',
-            borderRadius: '2.5rem', background: '#2563eb', color: '#ffffff',
-            fontFamily: 'var(--font-inter), sans-serif',
-            fontSize: 13, fontWeight: 600, textDecoration: 'none',
-          }} className="arrow-link" onClick={() => setOpen(false)}>
-            Book a Program <span className="arrow-icon">→</span>
-          </Link>
-        </div>
-      )}
-    </nav>
+        {mobileOpen && (
+          <div className="sodak-mobile-navigation" id="sodak-mobile-navigation">
+            <div className="container sodak-mobile-navigation-inner">
+              {NAV_ITEMS.map(item => (
+                <div className="sodak-mobile-nav-group" key={item.key}>
+                  <div className="sodak-mobile-nav-row">
+                    <Link href={item.href} onClick={() => setMobileOpen(false)} className={isActive(item.href) ? 'is-active' : ''}>{item.label}</Link>
+                    {item.children && (
+                      <button
+                        type="button"
+                        aria-label={'Show ' + item.label + ' links'}
+                        aria-expanded={mobileGroup === item.key}
+                        aria-controls={'sodak-mobile-group-' + item.key}
+                        onClick={() => setMobileGroup(current => current === item.key ? null : item.key)}
+                      >{mobileGroup === item.key ? '−' : '+'}</button>
+                    )}
+                  </div>
+                  {item.children && mobileGroup === item.key && (
+                    <div className="sodak-mobile-subnav" id={'sodak-mobile-group-' + item.key}>
+                      {item.children.map(child => (
+                        <Link href={child.href} key={child.href} onClick={() => setMobileOpen(false)}>
+                          {child.label}<span aria-hidden="true">↗</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <button type="button" className="sodak-mobile-cta" onClick={() => { setMobileOpen(false); openEnquiry('TPO') }}>
+                Plan a campus programme <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   )
 }

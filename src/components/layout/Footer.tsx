@@ -1,147 +1,90 @@
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 
-const COLUMNS = [
+const FOOTER_GROUPS = [
   {
-    title: 'Programs',
+    title: 'Explore',
     links: [
-      { label: 'All Campus Programs',  href: '/programs' },
-      { label: 'Placement Prep',       href: '/programs' },
-      { label: 'Cloud & DevOps',       href: '/programs' },
-      { label: 'Generative AI',        href: '/programs' },
-      { label: 'Cybersecurity',        href: '/programs' },
-      { label: 'Corporate & FDP',      href: '/corporate' },
+      { label: 'Campus programmes', href: '/programs' },
+      { label: 'Courses', href: '/courses' },
+      { label: 'Training stacks', href: '/training' },
+      { label: 'Institutions', href: '/institutions' },
     ],
   },
   {
-    title: 'Learn',
+    title: 'People & learning',
     links: [
-      { label: 'Courses',         href: '/courses' },
-      { label: 'Training Stacks', href: '/training' },
-      { label: '1-on-1 Mentors',  href: '/mentors' },
-      { label: 'Webinars',        href: '/webinars' },
-      { label: 'Internships',     href: '/internships' },
+      { label: 'Industry mentors', href: '/mentors' },
+      { label: 'Our trainers', href: '/trainers' },
+      { label: 'Internships', href: '/internships' },
+      { label: 'Webinars', href: '/webinars' },
     ],
   },
   {
-    title: 'Platform',
+    title: 'SODAK',
     links: [
-      { label: 'Platform Overview',   href: '/platform' },
-      { label: 'SODAK LMS ↗',         href: '#' },
-      { label: 'SODAK CTF ↗',         href: '#' },
-      { label: 'Assessment Engine ↗', href: '#' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About SODAK',     href: '/about' },
-      { label: 'Our Trainers',    href: '/trainers' },
-      { label: 'Institutions',    href: '/institutions' },
-      { label: 'Blog & Insights', href: '/insights' },
-      { label: 'Careers',         href: '/careers' },
-      { label: 'Gallery',         href: '/gallery' },
-    ],
-  },
-  {
-    title: 'Location',
-    links: [
-      { label: 'Chennai, Tamil Nadu 600 001', href: '#' },
-      { label: '+91 89393 66259',             href: 'tel:+918939366259' },
-      { label: '+91 63814 74648',             href: 'tel:+916381474648' },
-      { label: 'sodakedutech@gmail.com',      href: 'mailto:sodakedutech@gmail.com' },
-      { label: 'Chat on WhatsApp',            href: 'https://wa.me/918939366259' },
+      { label: 'About us', href: '/about' },
+      { label: 'Platform', href: '/platform' },
+      { label: 'Insights', href: '/insights' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Gallery', href: '/gallery' },
     ],
   },
 ]
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#1e40af', borderTop: '1px solid rgba(255,255,255,0.12)', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
-      <div className="container" style={{ paddingTop: 56, position: 'relative', zIndex: 1 }}>
-        {/* Top strip */}
-        <div style={{
-          display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-          gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,255,255,0.12)',
-          flexWrap: 'wrap',
-        }} className="footer-top-strip">
-          <div style={{ maxWidth: 320 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <div style={{ width: 38, height: 38, background: '#fff', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-                <Image
-                  src="/images/logo.png"
-                  alt="SODAK Technology logo"
-                  width={34}
-                  height={34}
-                  style={{ objectFit: 'contain' }}
-                />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-                <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 22, color: '#ffffff' }}>SODAK</span>
-                <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 20, color: '#bfdbfe' }}>Technology</span>
-              </div>
-            </div>
-            <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 14, color: '#bfdbfe', lineHeight: 1.75, margin: 0 }}>
-              Campus training by engineers who cleared the interviews your students are preparing for.
-              Placement-first. Practice-led. Industry-backed.
-            </p>
+    <footer className="sodak-footer">
+      <div className="container">
+        <div className="sodak-footer-cta">
+          <div className="sodak-footer-cta-mark" aria-hidden="true">
+            <span className="sodak-footer-cta-orbit" />
+            <span>S</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }} className="footer-cta-group">
-            <div style={{ textAlign: 'right' }} className="footer-cta-text">
-              <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: '#bfdbfe', marginBottom: 4 }}>Ready to upskill your campus?</p>
-              <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: '#ffffff', fontWeight: 600 }}>+91 89393 66259 · +91 63814 74648 · sodakedutech@gmail.com</p>
-            </div>
-            <Link href="/contact" className="arrow-link" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              padding: '10px 22px', borderRadius: '2.5rem',
-              background: '#2563eb', color: '#ffffff',
-              fontFamily: 'var(--font-inter), sans-serif',
-              fontSize: 13, fontWeight: 600, textDecoration: 'none',
-              whiteSpace: 'nowrap', transition: 'all 0.15s',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
-            }}>
-              Book a Program <span className="arrow-icon">→</span>
+          <div className="sodak-footer-cta-copy">
+            <span className="sodak-eyebrow sodak-eyebrow-light">A better next step starts here</span>
+            <h2>Build a stronger learning experience for your campus.</h2>
+            <p>Tell us about your cohort, goals and academic calendar. We’ll take it from there.</p>
+          </div>
+          <EnquiryAction className="sodak-button sodak-button-white" role="TPO">
+            Plan a campus programme <span aria-hidden="true">↗</span>
+          </EnquiryAction>
+        </div>
+
+        <div className="sodak-footer-main">
+          <div className="sodak-footer-brand">
+            <Link href="/" className="sodak-brand sodak-footer-logo">
+              <Image src="/images/logo.png" alt="" width={44} height={44} />
+              <span className="sodak-brand-wordmark"><strong>SODAK</strong><small>Technology</small></span>
             </Link>
-          </div>
-        </div>
-
-        {/* Link columns */}
-        <div className="footer-grid">
-          {COLUMNS.map(col => (
-            <div key={col.title}>
-              <p style={{
-                fontFamily: 'var(--font-inter), sans-serif',
-                fontSize: 11, fontWeight: 700,
-                color: '#bfdbfe', textTransform: 'uppercase',
-                letterSpacing: '0.1em', marginBottom: 16,
-              }}>{col.title}</p>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {col.links.map(link => (
-                  <li key={link.href + link.label}>
-                    <Link href={link.href} className="footer-link">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <p>Campus-first technology training, practical learning pathways and industry-informed guidance for students and institutions.</p>
+            <div className="sodak-footer-social">
+              <a href="https://linkedin.com/company/sodakedutech" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://youtube.com/@sodakedutech" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
             </div>
-          ))}
+          </div>
+
+          <div className="sodak-footer-links">
+            {FOOTER_GROUPS.map(group => (
+              <div className="sodak-footer-column" key={group.title}>
+                <h3>{group.title}</h3>
+                {group.links.map(link => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.12)',
-          padding: '20px 0', display: 'flex',
-          alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
-        }}>
-          <span style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.75)' }}>
-            &copy; 2026 SODAK Technology Pvt. Ltd. All rights reserved.
-          </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <Link href="/privacy" style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.75)', textDecoration: 'none', transition: 'color 0.15s' }}>Privacy Policy</Link>
-            <Link href="/terms"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.75)', textDecoration: 'none', transition: 'color 0.15s' }}>Terms of Service</Link>
-            <Link href="/admin"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: '#93c5fd', fontWeight: 600, textDecoration: 'none', transition: 'color 0.15s' }}>Admin ↗</Link>
-          </div>
+        <div className="sodak-footer-contact">
+          <div><span>Talk to the team</span><a href="tel:+918939366259">+91 89393 66259</a><a href="tel:+916381474648">+91 63814 74648</a></div>
+          <div><span>Email</span><a href="mailto:sodakedutech@gmail.com">sodakedutech@gmail.com</a></div>
+          <div><span>Based in</span><p>Chennai, Tamil Nadu</p></div>
+          <div><span>Quick links</span><Link href="/contact">Contact page</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+        </div>
+
+        <div className="sodak-footer-bottom">
+          <span>© {new Date().getFullYear()} SODAK Technology Pvt. Ltd. All rights reserved.</span>
+          <div><Link href="/admin">Admin ↗</Link><span>Designed for campus learning</span></div>
         </div>
       </div>
     </footer>

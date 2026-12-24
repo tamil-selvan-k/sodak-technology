@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 
 export const metadata: Metadata = {
   title: 'SODAK CTF — Cybersecurity Platform',
@@ -53,7 +54,7 @@ export default function CTFPage() {
               <p className="t-body c-muted" style={{ marginBottom: 24 }}>
                 SODAK CTF is currently in private beta. Get early access by registering your interest.
               </p>
-              <Link href="/contact" className="btn btn-gold btn-lg arrow-link">Get Early Access <span className="arrow-icon">→</span></Link>
+              <EnquiryAction role="TPO" className="btn btn-gold btn-lg arrow-link">Get Early Access <span className="arrow-icon">→</span></EnquiryAction>
             </div>
           </div>
         </div>

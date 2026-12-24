@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import Image from 'next/image'
 import { listInstitutions } from '@/modules/institutions/institutions.service'
 
@@ -72,7 +73,7 @@ export default async function InstitutionsPage() {
             <h2>Is Your College Not Listed?</h2>
             <p>Reach out to become a SODAK partner institution — onboarding is free.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Partner With Us <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Partner With Us <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

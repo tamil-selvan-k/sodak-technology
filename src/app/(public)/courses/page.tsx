@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listCourses } from '@/modules/courses/courses.service'
 import { listStacks } from '@/modules/stacks/stacks.service'
 import StackIcon from '@/components/ui/StackIcon'
@@ -135,7 +136,7 @@ export default async function CoursesPage() {
             <h2>Want a Full Curriculum?</h2>
             <p>Download our program brochure or book a demo session for your institution.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Get a Brochure <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Get a Brochure <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

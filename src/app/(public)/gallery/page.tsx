@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listPhotos } from '@/modules/gallery/gallery.service'
 
 export const revalidate = 60
@@ -59,7 +60,7 @@ export default async function GalleryPage() {
             <h2>Want to See a Session in Action?</h2>
             <p>Book a campus visit — we&apos;ll show you exactly how a SODAK training day runs.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book a Visit <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Book a Visit <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

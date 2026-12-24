@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 
 export const metadata: Metadata = {
   title: 'Assessment Engine — SODAK Technology',
@@ -56,7 +57,7 @@ export default function AssessmentsPage() {
             <h2>Run Placement Mock Tests at Your Campus</h2>
             <p>Our assessment engine is available to all partner colleges — no per-student fee.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Set Up Assessments <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Set Up Assessments <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { getSettings } from '@/modules/settings/settings.service'
 import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 
@@ -163,7 +164,7 @@ export default async function AboutPage() {
             <h2>Partner With SODAK Technology</h2>
             <p>Bring world-class placement training to your campus — backed by industry-experienced trainers and proven results.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Start a Conversation <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Start a Conversation <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listStacks } from '@/modules/stacks/stacks.service'
 import StackIcon from '@/components/ui/StackIcon'
 
@@ -59,7 +60,7 @@ export default async function TrainingPage() {
             <h2>Need a Blend of Stacks?</h2>
             <p>We can combine topics from multiple stacks into a custom program for your institution.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Request Custom Program <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Request Custom Program <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { notFound } from 'next/navigation'
 import { getProgramBySlug } from '@/modules/programs/programs.service'
 import FaqAccordion from '@/components/ui/FaqAccordion'
@@ -111,8 +112,8 @@ export default async function ProgramDetailPage({ params }: Props) {
                     </div>
                   ))}
                 </div>
-                <Link href="/contact" className="btn btn-gold btn-full btn-lg arrow-link">Enquire Now <span className="arrow-icon">→</span></Link>
-                <Link href="/contact" className="btn btn-outline btn-full" style={{ marginTop: 10 }}>Request Brochure</Link>
+                <EnquiryAction role="TPO" className="btn btn-gold btn-full btn-lg arrow-link">Enquire Now <span className="arrow-icon">→</span></EnquiryAction>
+                <EnquiryAction role="TPO" className="btn btn-outline btn-full" style={{ marginTop: 10 }}>Request Brochure</EnquiryAction>
               </div>
             </div>
           </div>
@@ -126,7 +127,7 @@ export default async function ProgramDetailPage({ params }: Props) {
             <h2>Interested in This Program?</h2>
             <p>Contact us to check availability and get a customised schedule for your institution.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book a Consultation <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Book a Consultation <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>
