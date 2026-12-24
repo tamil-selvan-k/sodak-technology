@@ -167,6 +167,15 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {mentors.length > 0 && (
+        <section className="sodak-section sodak-mentors-section" aria-labelledby="sodak-mentor-heading">
+          <div className="sodak-container">
+            <div className="sodak-section-topline"><SectionHeading eyebrow="INDUSTRY MENTORS" title="Experience meets learning." description="Meet the professionals listed in SODAK's mentor network." /><Link href="/mentors" className="sodak-text-link">Meet all mentors <Arrow /></Link></div>
+          </div>
+          <MentorCarousel mentors={mentors} />
+        </section>
+      )}
+
       <section className="sodak-section sodak-programmes-section">
         <div className="sodak-container">
           <div className="sodak-section-topline"><SectionHeading eyebrow="TRAINING PROGRAMMES" title="Choose a path. Build real skills." description="Explore SODAK's existing technical tracks or discuss a programme shaped around your campus requirements." /><Link href="/programs" className="sodak-button sodak-button-outline">View all programmes <Arrow /></Link></div>
@@ -195,15 +204,6 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-        </section>
-      )}
-
-      {mentors.length > 0 && (
-        <section className="sodak-section sodak-mentors-section" aria-labelledby="sodak-mentor-heading">
-          <div className="sodak-container">
-            <div className="sodak-section-topline"><SectionHeading eyebrow="INDUSTRY MENTORS" title="Experience meets learning." description="Meet the professionals listed in SODAK's mentor network." /><Link href="/mentors" className="sodak-text-link">Meet all mentors <Arrow /></Link></div>
-          </div>
-          <MentorCarousel mentors={mentors} />
         </section>
       )}
 
