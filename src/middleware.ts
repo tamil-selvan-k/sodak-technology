@@ -1,93 +1,52 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { getToken } from 'next-auth/jwt'
+import NextAuth from 'next-auth'
+import { authConfig } from './auth.config'
 
-const SESSION_COOKIE_NAMES = [
-  'authjs.session-token',
-  '__Secure-authjs.session-token',
-  'next-auth.session-token',
-  '__Secure-next-auth.session-token',
-]
-
-function clearSessionCookies(response: NextResponse) {
-  for (const name of SESSION_COOKIE_NAMES) {
-    response.cookies.delete(name)
-  }
-  return response
-}
-
-function authUnavailableResponse() {
-  console.error('[middleware] Authentication is unavailable: AUTH_SECRET/NEXTAUTH_SECRET is not configured.')
-
-  // Keep protected routes closed, but return an actionable server response
-  // instead of allowing an uncaught Edge middleware exception to become a 500.
-  return NextResponse.json(
-    {
-      error: {
-        code: 'AUTH_CONFIGURATION_ERROR',
-        message: 'Authentication is temporarily unavailable. Please contact the site administrator.',
-      },
-    },
-    { status: 503 },
-  )
-}
+// Use Auth.js's middleware session reader instead of calling getToken()
+// independently. This keeps cookie naming, secure-cookie selection, JWE
+// decoding and session interpretation aligned with auth() in Server Components.
+const { auth } = NextAuth(authConfig)
 
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl
-
-  const isAdminLoginPage = pathname === '/admin/login'
-  const isAdminRoute = pathname.startsWith('/admin')
-  const isPublicWriteApiRoute = [
-    '/api/v1/forms/enquiry',
-    '/api/v1/forms/careers',
-    '/api/v1/forms/internship',
-    '/api/v1/forms/webinar',
-  ].includes(pathname)
-  const isWriteApiRoute = pathname.startsWith('/api/v1') && req.method !== 'GET' && !isPublicWriteApiRoute
-
-  if (!isAdminRoute && !isWriteApiRoute) return NextResponse.next()
-
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
-  if (!secret) return authUnavailableResponse()
 
-  // The login route is public, but it still needs the same configured secret
-  // because the page checks whether an existing session is already active.
-  if (isAdminLoginPage) return NextResponse.next()
+  // Auth.js requires a stable secret in production. Do not allow an uncaught
+  // missing-secret error to surface as Vercel MIDDLEWARE_INVOCATION_FAILED.
+  if (!secret) {
+    console.error('[middleware] AUTH_SECRET/NEXTAUTH_SECRET is not configured.')
+    return NextResponse.json(
+      {
+        error: {
+          code: 'AUTH_CONFIGURATION_ERROR',
+          message: 'Authentication is temporarily unavailable. Please contact the site administrator.',
+        },
+      },
+      { status: 503 },
+    )
+  }
 
-  let token
   try {
-    token = await getToken({ req, secret })
+    return await auth(req)
   } catch (error) {
-    const reason = error instanceof Error ? error.message : 'Unknown token decoding error'
-    console.error('[middleware] Failed to read the authentication token.', {
-      pathname,
-      reason,
+    console.error('[middleware] Auth.js session validation failed.', {
+      pathname: req.nextUrl.pathname,
+      reason: error instanceof Error ? error.message : 'Unknown authentication error',
     })
 
-    if (isAdminRoute) {
-      const loginUrl = new URL('/admin/login', req.url)
-      loginUrl.searchParams.set('error', 'SessionInvalid')
-      return clearSessionCookies(NextResponse.redirect(loginUrl))
-    }
-
+    // Fail closed. A transient auth failure must never grant access to admin
+    // pages or protected write APIs, and it must not bounce between login and
+    // admin pages indefinitely.
     return NextResponse.json(
-      { error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } },
-      { status: 401 },
+      {
+        error: {
+          code: 'AUTH_VALIDATION_UNAVAILABLE',
+          message: 'Authentication could not be validated. Please reload and try again.',
+        },
+      },
+      { status: 503 },
     )
   }
-
-  if (!token) {
-    if (isAdminRoute) {
-      return NextResponse.redirect(new URL('/admin/login', req.url))
-    }
-
-    return NextResponse.json(
-      { error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } },
-      { status: 401 },
-    )
-  }
-
-  return NextResponse.next()
 }
 
 export const config = {
