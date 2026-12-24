@@ -2365,3 +2365,70 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
   }
   .sodak-hero-visual .sodak-learning-row { padding: 7px 0; }
 }
+
+
+/* Refined directory cards: stronger hierarchy, image treatment and restrained interaction. */
+.sodak-content-card,
+.sodak-directory-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 18px;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.sodak-content-card:hover,
+.sodak-directory-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(59,130,246,.42);
+  box-shadow: 0 18px 42px rgba(15,38,75,.13);
+}
+.sodak-course-card,
+.sodak-training-card,
+.sodak-corporate-card,
+.sodak-mentor-card { padding: 26px; }
+.sodak-course-card > img {
+  display: block;
+  width: calc(100% + 52px) !important;
+  max-width: none;
+  height: 190px !important;
+  margin: -26px -26px 22px !important;
+  object-fit: cover;
+}
+.sodak-course-card h3,
+.sodak-training-card .t-card,
+.sodak-mentor-card .t-card { letter-spacing: -.02em; }
+.sodak-training-card { min-height: 230px; }
+.sodak-corporate-card { display: flex; flex-direction: column; min-height: 100%; }
+.sodak-corporate-card > a { margin-top: auto !important; }
+.sodak-directory-card { min-height: 132px !important; padding: 24px !important; background: linear-gradient(145deg,#142d50,#0e2340) !important; }
+.sodak-directory-card img,
+.sodak-directory-card > div:first-child { transition: transform .24s ease; }
+.sodak-directory-card:hover img,
+.sodak-directory-card:hover > div:first-child { transform: scale(1.06); }
+.sodak-mentor-photo {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid #eaf1ff;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#dbeafe,#eff6ff);
+  color: #1d4ed8;
+  font-family: var(--font-plus-jakarta),sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(37,99,235,.12);
+}
+.sodak-mentor-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sodak-mentor-card { border-radius: 18px; }
+.sodak-mentor-card:hover .sodak-mentor-photo { border-color: #93c5fd; }
+@media (max-width: 640px) {
+  .sodak-course-card,
+  .sodak-training-card,
+  .sodak-corporate-card,
+  .sodak-mentor-card { padding: 20px; }
+  .sodak-course-card > img { width: calc(100% + 40px) !important; margin: -20px -20px 18px !important; }
+  .sodak-mentor-photo { width: 64px; height: 64px; flex-basis: 64px; }
+}
