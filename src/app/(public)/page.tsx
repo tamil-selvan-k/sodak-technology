@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import CompanyLogos from '@/components/ui/CompanyLogos'
 import FaqAccordion from '@/components/ui/FaqAccordion'
@@ -7,7 +6,7 @@ import FlipPrinciples from '@/components/ui/FlipPrinciples'
 import LearningWorkbench from '@/components/ui/LearningWorkbench'
 import MentorCarousel from '@/components/ui/MentorCarousel'
 import SodakHeroCarousel, { type SodakHeroSlide } from '@/components/ui/SodakHeroCarousel'
-import SodakStoryCarousel, { type SodakStory } from '@/components/ui/SodakStoryCarousel'
+import SodakReviewMarquee, { type SodakReview } from '@/components/ui/SodakReviewMarquee'
 import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 import StackIcon from '@/components/ui/StackIcon'
 import StatCounter from '@/components/ui/StatCounter'
@@ -99,7 +98,7 @@ export default async function HomePage() {
 
   const trainerCount = positiveNumber(stats?.trainers)
   const studentsCount = positiveNumber(stats?.studentsTrained)
-  const storyItems: SodakStory[] = institutions.flatMap(institution =>
+  const storyItems: SodakReview[] = institutions.flatMap(institution =>
     (institution.engagements ?? [])
       .filter(engagement => typeof engagement.testimonialText === 'string' && engagement.testimonialText.trim().length > 0)
       .map((engagement, index) => ({
@@ -396,7 +395,12 @@ export default async function HomePage() {
               <Link href="/gallery" className="sodak-text-link">View the gallery <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="sodak-moments-carousel">
-              <SpotlightCarousel images={photos.slice(0, 8).map(photo => photo.url)} />
+              <SpotlightCarousel images={photos.slice(0, 8).map(photo => ({
+                src: photo.url,
+                alt: photo.altText || photo.title || 'SODAK campus learning moment',
+                title: photo.title || 'Campus learning',
+                caption: photo.caption || 'Published SODAK campus gallery',
+              }))} />
               <span className="sodak-moments-caption">SODAK · CAMPUS MOMENTS</span>
             </div>
           </div>
@@ -406,15 +410,17 @@ export default async function HomePage() {
 
 
       {storyItems.length > 0 && (
-        <section className="sodak-section sodak-testimonial-section" aria-labelledby="sodak-stories-title">
-          <div className="container sodak-testimonial-layout">
-            <div className="sodak-testimonial-intro">
-              <span className="sodak-eyebrow">Campus partnerships</span>
-              <h2 id="sodak-stories-title">What meaningful engagement looks like.</h2>
-              <p>Stories shared through published institution engagements.</p>
+        <section className="sodak-review-section" aria-labelledby="sodak-stories-title">
+          <div className="container">
+            <div className="sodak-review-heading">
+              <div>
+                <span className="sodak-eyebrow">Voices from our campus network</span>
+                <h2 id="sodak-stories-title">Feedback shaped by real learning partnerships.</h2>
+              </div>
+              <p>Published feedback from institutions that have worked with SODAK.</p>
             </div>
-            <SodakStoryCarousel stories={storyItems} />
           </div>
+          <SodakReviewMarquee reviews={storyItems} />
         </section>
       )}
 

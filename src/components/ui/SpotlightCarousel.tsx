@@ -1,164 +1,115 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-interface CoverflowCarouselProps {
-  images: string[]
+export interface SpotlightImage {
+  src: string
+  alt?: string
+  title?: string | null
+  caption?: string | null
+}
+
+type ImageInput = string | SpotlightImage
+
+interface SpotlightCarouselProps {
+  images: ImageInput[]
   interval?: number
 }
 
-export default function CoverflowCarousel({ images, interval = 3500 }: CoverflowCarouselProps) {
-  const valid = images.filter(Boolean)
+export default function SpotlightCarousel({ images, interval = 6200 }: SpotlightCarouselProps) {
+  const slides = useMemo(() => images.map((image, index) =>
+    typeof image === 'string'
+      ? { src: image, alt: `SODAK campus photograph ${index + 1}`, title: 'Campus moments', caption: 'Published SODAK gallery' }
+      : {
+          src: image.src,
+          alt: image.alt || `SODAK campus photograph ${index + 1}`,
+          title: image.title || 'Campus moments',
+          caption: image.caption || 'Published SODAK gallery',
+        },
+  ).filter(slide => slide.src.trim().length > 0).slice(0, 8), [images])
+
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [hovered, setHovered] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const current = slides[active]
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(media.matches)
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(preference.matches)
     update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
   }, [])
 
   useEffect(() => {
-    setActive(prev => Math.min(prev, Math.max(valid.length - 1, 0)))
-  }, [valid.length])
-  const [stageW, setStageW] = useState(0)
-  const stageRef = useRef<HTMLDivElement>(null)
-  const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const pauseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+    setActive(index => Math.min(index, Math.max(0, slides.length - 1)))
+  }, [slides.length])
+
+  const move = useCallback((direction: number) => {
+    if (!slides.length) return
+    setActive(index => (index + direction + slides.length) % slides.length)
+  }, [slides.length])
 
   useEffect(() => {
-    if (!stageRef.current) return
-    const ro = new ResizeObserver(() => setStageW(stageRef.current?.offsetWidth ?? 0))
-    ro.observe(stageRef.current)
-    setStageW(stageRef.current.offsetWidth)
-    return () => ro.disconnect()
-  }, [])
+    if (paused || reducedMotion || slides.length < 2) return
+    const timer = window.setInterval(() => move(1), interval)
+    return () => window.clearInterval(timer)
+  }, [paused, reducedMotion, slides.length, interval, move])
 
-  const advance = useCallback(() => {
-    setActive(prev => (prev + 1) % valid.length)
-  }, [valid.length])
-
-  const pauseAutoplay = useCallback(() => {
-    setPaused(true)
-    if (pauseTimeout.current) clearTimeout(pauseTimeout.current)
-    pauseTimeout.current = setTimeout(() => setPaused(false), 5000)
-  }, [])
-
-  useEffect(() => {
-    if (paused || hovered || reducedMotion || valid.length < 2) {
-      if (autoplayRef.current) { clearInterval(autoplayRef.current); autoplayRef.current = null }
-      return
-    }
-    autoplayRef.current = setInterval(advance, interval)
-    return () => { if (autoplayRef.current) clearInterval(autoplayRef.current) }
-  }, [paused, hovered, reducedMotion, advance, valid.length, interval])
-
-  useEffect(() => () => { if (pauseTimeout.current) clearTimeout(pauseTimeout.current) }, [])
-
-  const goTo = useCallback((idx: number) => {
-    pauseAutoplay()
-    setActive(idx)
-  }, [pauseAutoplay])
-
-  const getDiff = useCallback((i: number) => {
-    const total = valid.length
-    let d = (i - active + total) % total
-    if (d > total / 2) d -= total
-    return d
-  }, [active, valid.length])
-
-  const getSlideStyle = useCallback((diff: number): React.CSSProperties => {
-    const slideW = stageW * 0.68
-    const sideOffset = stageW * 0.29
-
-    if (diff === 0) {
-      return {
-        width: slideW || '68%',
-        transform: 'translateX(-50%) translateZ(0px) rotateY(0deg) scale(1)',
-        opacity: stageW ? 1 : 0,
-        zIndex: 3,
-        filter: 'brightness(1) saturate(1)',
-        boxShadow: '0 18px 50px rgba(0,0,0,0.42)',
-        cursor: 'default',
-        pointerEvents: 'none',
-      }
-    }
-    if (Math.abs(diff) === 1) {
-      const dir = diff > 0 ? 1 : -1
-      return {
-        width: slideW || '68%',
-        transform: `translateX(calc(-50% + ${dir * sideOffset}px)) translateZ(-180px) rotateY(${-dir * 42}deg) scale(0.85)`,
-        opacity: stageW ? 1 : 0,
-        zIndex: 2,
-        filter: 'brightness(0.48) saturate(0.55)',
-        cursor: 'pointer',
-      }
-    }
-    return { opacity: 0, zIndex: 0, pointerEvents: 'none' }
-  }, [stageW])
-
-  if (!valid.length) return null
+  if (!current) return null
 
   return (
     <div
       ref={rootRef}
-      className="coverflow-wrap"
+      className="sodak-photo-carousel"
       role="region"
       aria-roledescription="carousel"
-      aria-label="SODAK campus photographs"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setHovered(true)}
+      aria-label="Published SODAK campus photographs"
+      tabIndex={0}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
       onBlurCapture={event => {
-        if (!rootRef.current?.contains(event.relatedTarget as Node | null)) setHovered(false)
+        if (!rootRef.current?.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onKeyDown={event => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) }
+        if (event.key === 'ArrowRight') { event.preventDefault(); move(1) }
       }}
     >
-      <div ref={stageRef} className="coverflow-stage">
-        {valid.map((img, i) => {
-          const diff = getDiff(i)
-          return (
-            <div
-              key={i}
-              className="coverflow-slide"
-              style={getSlideStyle(diff)}
-              onClick={() => { if (diff !== 0) goTo(i) }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={img}
-                alt={diff === 0 ? `About SODAK — image ${i + 1}` : ''}
-                aria-hidden={diff !== 0}
-                loading={i === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
-          )
-        })}
+      <div className="sodak-photo-carousel-main" key={current.src}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={current.src} alt={current.alt} loading={active === 0 ? 'eager' : 'lazy'} />
+        <div className="sodak-photo-carousel-shade" aria-hidden="true" />
+        <div className="sodak-photo-carousel-caption">
+          <span>{String(active + 1).padStart(2, '0')} <i>/</i> {String(slides.length).padStart(2, '0')}</span>
+          <strong>{current.title}</strong>
+          {current.caption && <small>{current.caption}</small>}
+        </div>
+        {slides.length > 1 && (
+          <div className="sodak-photo-carousel-arrows">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous campus photograph">←</button>
+            <button type="button" onClick={() => move(1)} aria-label="Next campus photograph">→</button>
+          </div>
+        )}
       </div>
 
-      {valid.length > 1 && (
-        <div className="coverflow-bar">
-          <button
-            className="coverflow-arrow"
-            onClick={() => goTo((active - 1 + valid.length) % valid.length)}
-            aria-label="Previous image"
-          >
-            ‹
-          </button>
-          <span className="coverflow-counter">
-            {String(active + 1).padStart(2, '0')} / {String(valid.length).padStart(2, '0')}
-          </span>
-          <button
-            className="coverflow-arrow"
-            onClick={() => goTo((active + 1) % valid.length)}
-            aria-label="Next image"
-          >
-            ›
-          </button>
+      {slides.length > 1 && (
+        <div className="sodak-photo-carousel-thumbnails" role="group" aria-label="Choose a campus photograph">
+          {slides.map((slide, index) => (
+            <button
+              type="button"
+              key={slide.src}
+              className={index === active ? 'is-active' : ''}
+              onClick={() => setActive(index)}
+              aria-label={`Show photograph ${index + 1}: ${slide.title || slide.alt}`}
+              aria-pressed={index === active}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={slide.src} alt="" aria-hidden="true" loading="lazy" />
+            </button>
+          ))}
         </div>
       )}
     </div>

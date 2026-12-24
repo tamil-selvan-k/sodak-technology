@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import MentorCard from '@/components/ui/MentorCard'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
 
@@ -17,179 +18,206 @@ type MentorItem = {
 
 export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   const [index, setIndex] = useState(0)
-  const [visCount, setVisCount] = useState(3)
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(3)
+  const [offset, setOffset] = useState(0)
   const [hovered, setHovered] = useState(false)
+  const [manualPause, setManualPause] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const startX = useRef(0)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
-
-  useEffect(() => {
-    function update() {
-      if (window.innerWidth <= 560) setVisCount(1)
-      else if (window.innerWidth <= 850) setVisCount(2)
-      else setVisCount(3)
-    }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [])
-
-  const maxIndex = Math.max(0, mentors.length - visCount)
-  const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const pauseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const [paused, setPaused] = useState(false)
-
-  const goTo = useCallback((next: number) => {
-    setIndex(Math.max(0, Math.min(next, maxIndex)))
-  }, [maxIndex])
-
-  const advance = useCallback(() => {
-    setIndex(prev => prev >= maxIndex ? 0 : prev + 1)
-  }, [maxIndex])
-
-  const pauseAutoplay = useCallback(() => {
-    setPaused(true)
-    if (pauseTimeout.current) clearTimeout(pauseTimeout.current)
-    pauseTimeout.current = setTimeout(() => setPaused(false), 5000)
-  }, [])
+  const pointerStart = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
-    if (paused || hovered || reducedMotion || maxIndex === 0) {
-      if (autoplayRef.current) { clearInterval(autoplayRef.current); autoplayRef.current = null }
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotion = () => setReducedMotion(motionPreference.matches)
+    const updateVisibleCount = () => {
+      if (window.innerWidth <= 560) setVisibleCount(1)
+      else if (window.innerWidth <= 850) setVisibleCount(2)
+      else setVisibleCount(3)
+    }
+
+    updateMotion()
+    updateVisibleCount()
+    motionPreference.addEventListener('change', updateMotion)
+    window.addEventListener('resize', updateVisibleCount)
+
+    return () => {
+      motionPreference.removeEventListener('change', updateMotion)
+      window.removeEventListener('resize', updateVisibleCount)
+    }
+  }, [])
+
+  const maxIndex = Math.max(0, mentors.length - visibleCount)
+  const totalPositions = maxIndex + 1
+
+  useEffect(() => {
+    setIndex(current => Math.min(current, maxIndex))
+  }, [maxIndex])
+
+  const updateOffset = useCallback(() => {
+    const track = trackRef.current
+    const firstSlide = track?.children[0] as HTMLElement | undefined
+    if (!track || !firstSlide) {
+      setOffset(0)
       return
     }
-    autoplayRef.current = setInterval(advance, 5200)
-    return () => { if (autoplayRef.current) clearInterval(autoplayRef.current) }
-  }, [paused, hovered, reducedMotion, advance, maxIndex])
+
+    const styles = window.getComputedStyle(track)
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 20
+    const step = firstSlide.getBoundingClientRect().width + gap
+    setOffset(index * step)
+  }, [index, visibleCount, mentors.length])
 
   useEffect(() => {
-    return () => { if (pauseTimeout.current) clearTimeout(pauseTimeout.current) }
+    updateOffset()
+    const viewport = viewportRef.current
+    if (!viewport || typeof ResizeObserver === 'undefined') return
+
+    const observer = new ResizeObserver(updateOffset)
+    observer.observe(viewport)
+    return () => observer.disconnect()
+  }, [updateOffset])
+
+  useEffect(() => {
+    if (hovered || manualPause || reducedMotion || totalPositions < 2) return
+    const interval = window.setInterval(() => {
+      setIndex(current => current >= maxIndex ? 0 : current + 1)
+    }, 4800)
+    return () => window.clearInterval(interval)
+  }, [hovered, manualPause, reducedMotion, totalPositions, maxIndex])
+
+  useEffect(() => () => {
+    if (pauseTimeout.current) window.clearTimeout(pauseTimeout.current)
   }, [])
 
-  useEffect(() => {
-    setIndex(i => Math.min(i, maxIndex))
-  }, [maxIndex])
+  const pauseAfterInteraction = useCallback(() => {
+    setManualPause(true)
+    if (pauseTimeout.current) window.clearTimeout(pauseTimeout.current)
+    pauseTimeout.current = window.setTimeout(() => setManualPause(false), 4500)
+  }, [])
 
-  useEffect(() => {
-    if (!trackRef.current) return
-    const card = trackRef.current.children[0] as HTMLElement
-    if (!card) return
-    const gap = parseFloat(getComputedStyle(trackRef.current).gap) || 20
-    const step = card.getBoundingClientRect().width + gap
-    trackRef.current.style.transform = `translate3d(${-index * step}px, 0, 0)`
-  }, [index, visCount])
+  const goTo = useCallback((nextIndex: number) => {
+    pauseAfterInteraction()
+    setIndex(Math.max(0, Math.min(nextIndex, maxIndex)))
+  }, [maxIndex, pauseAfterInteraction])
 
-  function onPointerDown(e: React.PointerEvent) { startX.current = e.clientX }
-  function onPointerUp(e: React.PointerEvent) {
-    const delta = e.clientX - startX.current
-    if (Math.abs(delta) > 45) { pauseAutoplay(); goTo(index + (delta < 0 ? 1 : -1)) }
+  const next = useCallback(() => {
+    pauseAfterInteraction()
+    setIndex(current => current >= maxIndex ? 0 : current + 1)
+  }, [maxIndex, pauseAfterInteraction])
+
+  const previous = useCallback(() => {
+    pauseAfterInteraction()
+    setIndex(current => current <= 0 ? maxIndex : current - 1)
+  }, [maxIndex, pauseAfterInteraction])
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerStart.current = { x: event.clientX, y: event.clientY }
   }
 
-  const pad = (n: number) => String(n + 1).padStart(2, '0')
-  const cardBasis = visCount === 1 ? '84%' : visCount === 2 ? 'calc((100% - 20px) / 2)' : 'calc((100% - 40px) / 3)'
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerStart.current) return
+    const deltaX = event.clientX - pointerStart.current.x
+    const deltaY = event.clientY - pointerStart.current.y
+    pointerStart.current = null
+    if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+      if (deltaX < 0) next()
+      else previous()
+    }
+  }
+
+  const pad = (value: number) => String(value + 1).padStart(2, '0')
+  const cardBasis = visibleCount === 1
+    ? '84%'
+    : visibleCount === 2
+      ? 'calc((100% - 20px) / 2)'
+      : 'calc((100% - 40px) / 3)'
+
+  if (!mentors.length) return null
 
   return (
-    <ScrollReveal delay={0.2}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: '0 clamp(18px,4vw,48px)' }}>
-        {/* Counter row */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <span style={{ color: '#8294ad', fontSize: 11, letterSpacing: '0.11em', fontWeight: 800 }}>
-            FEATURED PROFESSIONALS
-          </span>
-          <span style={{ color: '#d5e3ff', fontSize: 12 }}>
-            {pad(index)} / {pad(maxIndex)}
-          </span>
+    <ScrollReveal delay={0.12}>
+      <div
+        className="sodak-mentor-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured SODAK mentors"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setHovered(true)}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHovered(false)
+        }}
+        onKeyDown={event => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault()
+            previous()
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault()
+            next()
+          }
+        }}
+      >
+        <div className="sodak-mentor-carousel-topline">
+          <span>MEET THE PEOPLE BEHIND THE WORK</span>
+          <span className="sodak-mentor-counter" aria-live="off">{pad(index)} <i>/</i> {pad(maxIndex)}</span>
         </div>
 
-        {/* Viewport */}
         <div
           ref={viewportRef}
-          style={{ overflow: 'hidden', padding: '10px 0', margin: '-10px 0' }}
-          tabIndex={0}
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Featured mentors carousel"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocusCapture={() => setHovered(true)}
-          onBlurCapture={event => {
-            if (!viewportRef.current?.contains(event.relatedTarget as Node | null)) setHovered(false)
-          }}
+          className="sodak-mentor-carousel-viewport"
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
-          onKeyDown={e => {
-            if (e.key === 'ArrowLeft') { e.preventDefault(); pauseAutoplay(); goTo(index - 1) }
-            if (e.key === 'ArrowRight') { e.preventDefault(); pauseAutoplay(); goTo(index + 1) }
-          }}
+          onPointerCancel={() => { pointerStart.current = null }}
         >
           <div
             ref={trackRef}
-            style={{ display: 'flex', gap: 20, transition: reducedMotion ? 'none' : 'transform 0.68s cubic-bezier(0.22,1,0.36,1)', willChange: 'transform' }}
+            className="sodak-mentor-carousel-track"
+            style={{ transform: `translate3d(-${offset}px, 0, 0)`, transitionDuration: reducedMotion ? '0ms' : undefined }}
+            aria-live="off"
           >
-            {mentors.map(m => (
-              <div key={m.id} style={{ flex: `0 0 ${cardBasis}`, minWidth: 0 }}>
-                <MentorCard mentor={m} />
-              </div>
-            ))}
+            {mentors.map((mentor, mentorIndex) => {
+              const isVisible = mentorIndex >= index && mentorIndex < index + visibleCount
+              return (
+                <div
+                  key={mentor.id}
+                  className="sodak-mentor-carousel-slide"
+                  style={{ flexBasis: cardBasis }}
+                  aria-hidden={!isVisible}
+                >
+                  <MentorCard mentor={mentor} focusable={isVisible} />
+                </div>
+              )
+            })}
           </div>
         </div>
 
-        {/* Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18, marginTop: 22 }}>
-          <div style={{ display: 'flex', gap: 9 }}>
-            <button
-              onClick={() => { pauseAutoplay(); goTo(index - 1) }}
-              disabled={index === 0}
-              aria-label="Previous mentors"
-              style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', borderRadius: '50%', border: '1px solid #dce6f2', color: '#5276a5', background: '#ffffff', cursor: index === 0 ? 'not-allowed' : 'pointer', opacity: index === 0 ? 0.35 : 1, transition: 'background 0.2s' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              onClick={() => { pauseAutoplay(); goTo(index + 1) }}
-              disabled={index === maxIndex}
-              aria-label="Next mentors"
-              style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', borderRadius: '50%', border: '1px solid rgba(220,234,255,0.65)', color: 'white', background: 'rgba(255,255,255,0.10)', cursor: index === maxIndex ? 'not-allowed' : 'pointer', opacity: index === maxIndex ? 0.35 : 1, transition: 'background 0.2s' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
+        {totalPositions > 1 && (
+          <div className="sodak-mentor-carousel-controls">
+            <div className="sodak-mentor-carousel-arrows">
+              <button type="button" onClick={previous} aria-label="Previous mentors">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button type="button" onClick={next} aria-label="Next mentors">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div className="sodak-mentor-carousel-dots" role="group" aria-label="Choose mentor slide">
+              {Array.from({ length: totalPositions }, (_, dotIndex) => (
+                <button
+                  type="button"
+                  key={dotIndex}
+                  className={dotIndex === index ? 'is-active' : ''}
+                  onClick={() => goTo(dotIndex)}
+                  aria-label={`Show mentor slide ${dotIndex + 1}`}
+                  aria-current={dotIndex === index ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <Link href="/mentors" className="sodak-mentor-carousel-all">View all mentors <span aria-hidden="true">↗</span></Link>
           </div>
-
-          {/* Dots */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 7 }} aria-label="Choose carousel page">
-            {Array.from({ length: maxIndex + 1 }, (_, i) => (
-              <button
-                key={i}
-                onClick={() => { pauseAutoplay(); goTo(i) }}
-                aria-label={`Show mentor set ${i + 1}`}
-                aria-current={i === index ? 'true' : undefined}
-                style={{
-                  padding: 0,
-                  border: 0,
-                  borderRadius: 99,
-                  cursor: 'pointer',
-                  transition: 'width 0.25s, background 0.25s',
-                  width: i === index ? 23 : 7,
-                  height: 7,
-                  background: i === index ? '#5f8fc9' : 'rgba(116,145,181,0.28)',
-                }}
-              />
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </ScrollReveal>
   )

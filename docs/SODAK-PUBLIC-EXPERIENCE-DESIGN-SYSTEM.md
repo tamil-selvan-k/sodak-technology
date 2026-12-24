@@ -18,7 +18,7 @@ The public experience therefore follows a sequence:
 5. Show evidence only when it exists in published CMS data.
 6. Make the next step available in context through the shared enquiry panel.
 
-The reference inspiration is Intellea's pacing and variety: course discovery, staged learning journeys, reversibly explored cards, a codebox/product demonstration, visual proof, a focused enquiry panel and a structured footer. SODAK translates those ideas into its own campus-first visual language; it does not reproduce the reference site's styling, layout or sales language.
+The reference inspiration is Intellea's homepage choreography: photo-led hero, two-lane company-logo marquee, featured learning paths, four-stage methodology, reversible cards, editorial codebox demonstration, staged pathway, product-tour imagery, mentor discovery, campus-photo proof and moving feedback cards. SODAK uses the same interaction roles and pacing with its own medium-blue identity and published CMS content.
 
 ## Visual tokens
 
@@ -26,8 +26,8 @@ Public styles are scoped under `.sodak-site` in `src/app/globals.css`. Keep new 
 
 | Token family | Purpose |
 |---|---|
-| Mist / sky / open white | The primary public surfaces; alternate gently to create pace without heavy colour blocks |
-| Ink and muted slate | Readable headings and body copy, without near-black blue panels |
+| White and neutral mist | Primary surfaces and whitespace, punctuated by confident medium-blue sections |
+| Medium blue and slate | Brand accents, section anchors and readable copy hierarchy without navy-heavy panels |
 | Blue 700–500 | Actions, links, selected states and interactive accents |
 | Blue 300–050 | Soft surfaces, focus support, tags and calm section backgrounds |
 | Ink / muted / line | Body hierarchy, secondary copy and boundaries |
@@ -45,11 +45,11 @@ Use contrast and surface shifts for hierarchy before adding more borders, gradie
 | `EnquiryAction` | Opens the shared enquiry panel | Use for contextual enquiry CTAs; set an appropriate contact role |
 | `FloatButtons` | Direct call and WhatsApp access | Keep these actions compact; the floating robot/contact guide is intentionally hidden for now |
 | `SodakHeroCarousel` | CMS-backed hero photography | Manual controls, pause on focus/hover, reduced-motion support |
-| `SpotlightCarousel` | Existing image/coverflow carousel | Reused for gallery and institution imagery; pauses on interaction |
+| `SpotlightCarousel` | Published campus-photo carousel | Main photo, thumbnails, keyboard navigation, hover/focus pause and reduced-motion support |
 | `FlipPrinciples` | Four reversible explanation cards | Back content must add useful information; only the active face is exposed to assistive technology |
 | `LearningWorkbench` | Demonstrates Learn / Practise / Review | Always label as illustrative; never imply it is a real logged-in student dashboard |
-| `SodakStoryCarousel` | Published institution testimonial snippets | Render only when published testimonial text exists |
-| `MentorCarousel` | Existing mentor discovery interaction | Pause on focus/hover; support reduced motion |
+| `SodakReviewMarquee` | Published institution feedback | Loops published engagement quotes; duplicated cards are hidden from assistive technology; pauses on hover/focus and respects reduced motion |
+| `MentorCarousel` | Photo-led mentor discovery slider | Responsive 3/2/1 cards, circular navigation, swipe, keyboard controls, resize-aware offsets and reduced-motion support |
 | `ScrollReveal` | Progressive section entrance | One-time reveal; disables movement for reduced-motion preference |
 | `PageTransition` | Route transition | Short opacity/position transition; respects reduced motion |
 | `ScrollToTop` | Scroll progress and return-to-top control | Appears after the visitor has moved down the page |
@@ -111,7 +111,16 @@ When adding or modifying public UX:
 
 - Display typography uses Manrope; interface and body copy use DM Sans.
 - The page uses one shared container width, a consistent section rhythm and coordinated card gaps, padding, radius and shadow values.
-- The dominant palette is open white, mist and soft sky blue. Medium blue is reserved for primary actions and links; deep navy is not used as a default section background.
-- Mentor discovery appears directly after the hero proof and industry-perspective strip, keeping people visible near the start of the journey.
-- Carousel motion is slower and decelerated. Scroll reveals use a shorter travel distance and respect reduced-motion preferences.
-- The floating robot/contact guide is hidden. The direct phone and WhatsApp actions remain available.
+- The dominant palette is white, neutral mist and confident medium blue. Medium blue anchors the hero, mentor section and actions; dark navy is not the default background and pale blue is not the dominant surface.
+- Mentor discovery appears as the fourth homepage section, directly after the hero, proof strip and industry-logo marquee.
+- Photo carousels and the mentor slider use measured, decelerated movement; the feedback marquee pauses on hover/focus and all motion respects reduced-motion preferences.
+- The floating robot/contact guide remains unmounted. Direct phone and WhatsApp actions remain available.
+
+
+## Reference-choreography update
+
+- The homepage keeps the reference's section order and interaction variety: split hero, two-lane partner marquee, early mentor carousel, featured pathways, learning methodology, reversible principles, workbench, campus journey, platform/photo tour, and a feedback marquee.
+- Mentor cards are photo-led and use only published mentor records.
+- Campus-photo slides come only from published SODAK gallery items. The UI does not infer an offer letter, placement outcome or student success story from a photograph.
+- Feedback cards come only from non-empty published institution engagement testimonials. They do not display star ratings because the SODAK engagement schema does not store a review rating.
+- The floating robot remains unmounted. The shared enquiry panel and direct phone/WhatsApp actions remain available.
