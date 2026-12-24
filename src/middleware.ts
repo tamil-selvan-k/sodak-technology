@@ -15,6 +15,24 @@ const runAuthMiddleware = auth as unknown as (
 ) => Promise<Response>
 
 export async function middleware(req: NextRequest, event: NextFetchEvent) {
+  const { pathname } = req.nextUrl
+  const isAdminRoute = pathname.startsWith('/admin')
+  const isPublicWriteApiRoute = new Set([
+    '/api/v1/forms/enquiry',
+    '/api/v1/forms/careers',
+    '/api/v1/forms/internship',
+    '/api/v1/forms/webinar',
+  ]).has(pathname)
+  const isProtectedApiWrite =
+    pathname.startsWith('/api/v1') &&
+    req.method !== 'GET' &&
+    req.method !== 'HEAD' &&
+    !isPublicWriteApiRoute
+
+  // Preserve public GET endpoints and public enquiry forms without invoking
+  // Auth.js at all. Only admin routes and protected API writes need a session.
+  if (!isAdminRoute && !isProtectedApiWrite) return NextResponse.next()
+
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
 
   // Auth.js requires a stable production secret. Check before invoking its
