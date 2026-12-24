@@ -1,136 +1,77 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { listTrainers } from '@/modules/trainers/trainers.service'
 import FaqAccordion from '@/components/ui/FaqAccordion'
 
 export const revalidate = 60
-export const metadata: Metadata = { title: 'Mentors — SODAK Technology', description: 'Book a 1-on-1 session with an industry mentor.' }
 
-const HOW_IT_WORKS = [
-  { step: '01', title: 'Browse Mentors', desc: 'Explore profiles of working engineers from top MNCs across various tech domains.' },
-  { step: '02', title: 'Pick a Session Type', desc: 'Choose from career guidance, technical mock interview, code review, or resume review.' },
-  { step: '03', title: 'Book & Connect', desc: 'Submit a session request — our team will confirm the slot within 24 hours.' },
-]
+export const metadata: Metadata = {
+  title: 'Industry Mentors | SODAK Technology',
+  description: 'Meet SODAK Technology industry mentors and explore practical guidance, technical sessions and career support.',
+}
 
 const FAQ_ITEMS = [
-  { question: 'How long is a typical mentoring session?', answer: 'Sessions are 45–60 minutes over video call. Some mentors also offer async feedback on resumes and code.' },
-  { question: 'Is there a fee for mentoring?', answer: 'Introductory sessions are complimentary for students enrolled in any SODAK program. Standalone sessions are available at a nominal fee.' },
-  { question: 'Can I book multiple sessions with the same mentor?', answer: 'Yes — you can book recurring sessions if the mentor has availability. Long-term mentoring relationships are encouraged.' },
-  { question: 'What topics can I discuss?', answer: 'Career path guidance, technical interview preparation, system design concepts, cloud architecture, or domain-specific deep dives.' },
+  {
+    question: 'What can I discuss with a mentor?',
+    answer: 'Topics can include technical concepts, project decisions, interview preparation, career direction and domain-specific questions, depending on the mentor’s expertise and available session types.',
+  },
+  {
+    question: 'How do I request a session?',
+    answer: 'Open a mentor profile to review their background and areas of expertise, then use the contact path to request a session. The team can help confirm the next steps.',
+  },
+  {
+    question: 'Are mentor sessions available to every visitor?',
+    answer: 'Availability and eligibility can vary by programme and mentor. Share your context with the SODAK team so they can guide you accurately.',
+  },
 ]
 
 export default async function MentorsPage() {
-  const { data: mentors } = await listTrainers({ isMentor: true }).catch(() => ({ data: [] }))
+  const { data: mentors } = await listTrainers({ isMentor: true, perPage: 60 }).catch(() => ({ data: [] }))
 
   return (
     <>
-      {/* Page hero */}
       <div className="page-hero">
         <div className="container">
           <div className="breadcrumb" style={{ marginBottom: 18 }}>
             <Link href="/"><span>Home</span></Link>
-            <span style={{ color: 'rgba(255,255,255,0.3)' }}>/</span>
+            <span aria-hidden="true">/</span>
             <span className="active">Mentors</span>
           </div>
-          <h1 className="t-page c-white" style={{ marginBottom: 12 }}>1-on-1 Industry Mentors</h1>
-          <p className="t-lg c-muted" style={{ maxWidth: 560 }}>
-            Connect directly with working engineers from TCS, Infosys, Zoho, and more — for career guidance, mock interviews, and technical deep dives.
+          <span className="sodak-eyebrow sodak-eyebrow-light">People behind the learning</span>
+          <h1 className="t-page c-white" style={{ marginTop: 12, marginBottom: 14 }}>Guidance from people who know the work.</h1>
+          <p className="t-lg c-muted" style={{ maxWidth: 650 }}>
+            Explore mentor profiles, understand their areas of expertise and find the right conversation for your learning or career goals.
           </p>
         </div>
       </div>
 
-      {/* How it works */}
-      <section className="s-light">
+      <section className="sodak-section sodak-section-soft">
         <div className="container">
-          <div className="section-header text-center">
-            <p className="section-eyebrow">The Process</p>
-            <h2 className="t-h1 c-heading">How Mentoring Works</h2>
-          </div>
-         <div
-  style={{
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 280px))',
-    justifyContent: 'center',
-    gap: 20,
-    marginTop: 40,
-    width: '100%',
-  }}
->
-  {HOW_IT_WORKS.map(s => (
-    <div
-      key={s.step}
-      className="card card-dark"
-      style={{
-        textAlign: 'center',
-        padding: '32px 24px',
-        width: '100%',
-        boxSizing: 'border-box',
-      }}
-    >
-      <div
-        style={{
-          fontSize: 36,
-          fontWeight: 800,
-          color: '#93c5fd',
-          marginBottom: 14,
-          fontFamily: 'var(--font-instrument-sans)',
-        }}
-      >
-        {s.step}
-      </div>
-
-      <p className="t-card c-white" style={{ marginBottom: 8 }}>
-        {s.title}
-      </p>
-
-      <p className="t-sm c-muted">
-        {s.desc}
-      </p>
-    </div>
-  ))}
-</div>
-        </div>
-      </section>
-
-      {/* Mentor cards */}
-      <section className="s-light">
-        <div className="container">
-          <div className="section-header text-center">
-            <p className="section-eyebrow">Our Mentors</p>
-            <h2 className="t-h1 c-heading">Meet the Experts</h2>
-          </div>
-
           {mentors.length === 0 ? (
-            <div className="text-center" style={{ padding: '60px 0' }}>
-              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}><svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M12 14c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg></div>
-              <h2 className="t-h2 c-heading" style={{ marginBottom: 10 }}>Mentor profiles coming soon</h2>
-              <p className="t-body c-body">Our mentor roster is being finalised. Reach out to express interest in early access.</p>
-              <Link href="/contact" className="btn btn-ghost arrow-link" style={{ marginTop: 20 }}>Get Early Access <span className="arrow-icon">→</span></Link>
+            <div className="sodak-empty-state">
+              <h2>Mentor profiles are being prepared.</h2>
+              <p>Reach out to the SODAK team and share the kind of guidance you are looking for.</p>
+              <Link href="/contact" className="sodak-button sodak-button-primary">Contact the team <span aria-hidden="true">↗</span></Link>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20, marginTop: 40 }}>
-              {mentors.map(m => (
-                <Link key={m.id} href={`/mentors/${m.slug}`} style={{ textDecoration: 'none' }}>
-                  <div className="card card-light" style={{ height: '100%' }}>
-                    <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 14 }}>
-                      <div className="avatar avatar-lg" style={{ background: '#eff6ff', color: '#2563eb', fontSize: 24 }}>
-                        {m.name.charAt(0)}
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <p className="t-card c-heading">{m.name}</p>
-                        <p className="t-sm c-body">{m.designation}</p>
-                        {m.currentCompany && <p className="t-micro" style={{ color: '#2563eb', fontWeight: 600, marginTop: 3 }}>{m.currentCompany}</p>}
-                      </div>
-                      {m.availabilityStatus === 'available' && (
-                        <span className="badge badge-green">Open</span>
-                      )}
+            <div className="sodak-mentor-directory">
+              {mentors.map(mentor => (
+                <Link href={'/mentors/' + encodeURIComponent(mentor.slug)} key={mentor.id} className="sodak-mentor-directory-card">
+                  <div className="sodak-mentor-directory-photo">
+                    {mentor.photoUrl ? (
+                      <Image src={mentor.photoUrl} alt={mentor.name} width={420} height={300} sizes="(max-width: 640px) 100vw, 33vw" />
+                    ) : <span aria-hidden="true">{mentor.name.charAt(0)}</span>}
+                  </div>
+                  <div className="sodak-mentor-directory-body">
+                    <h2>{mentor.name}</h2>
+                    <p>{mentor.designation || 'Industry mentor'}</p>
+                    {mentor.currentCompany && <span className="sodak-mentor-company">{mentor.currentCompany}</span>}
+                    {mentor.mentorBio && <p className="sodak-mentor-bio">{mentor.mentorBio}</p>}
+                    <div className="sodak-mentor-directory-tags">
+                      {((mentor.expertiseTags ?? []) as string[]).slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}
                     </div>
-                    {m.mentorBio && <p className="t-sm c-body" style={{ marginBottom: 12 }}>{m.mentorBio}</p>}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                      {(m.expertiseTags as string[] ?? []).slice(0, 3).map(tag => (
-                        <span key={tag} className="badge badge-light">{tag}</span>
-                      ))}
-                    </div>
+                    <span className="sodak-mentor-directory-action">View mentor profile <span aria-hidden="true">↗</span></span>
                   </div>
                 </Link>
               ))}
@@ -139,27 +80,26 @@ export default async function MentorsPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="s-light">
-        <div className="container" style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="section-header text-center">
-            <p className="section-eyebrow">FAQ</p>
-            <h2 className="t-h2 c-heading">Questions About Mentoring</h2>
+      <section className="sodak-section">
+        <div className="container" style={{ maxWidth: 850 }}>
+          <div className="sodak-section-heading sodak-section-heading-center">
+            <span className="sodak-eyebrow">Mentor support</span>
+            <h2>Good guidance makes difficult things easier to work through.</h2>
           </div>
-          <FaqAccordion items={FAQ_ITEMS} />
+          <FaqAccordion items={FAQ_ITEMS} light />
         </div>
       </section>
 
-      {/* CTA */}
-      <div className="cta-gold">
-        <div className="container">
+      <section className="sodak-final-cta">
+        <div className="container sodak-final-cta-inner">
           <div>
-            <h2>Not Sure Which Mentor to Choose?</h2>
-            <p>Tell us your goals — we&apos;ll match you with the right mentor from our network.</p>
+            <span className="sodak-eyebrow sodak-eyebrow-light">Find the right guidance</span>
+            <h2>Tell us what you’re working towards.</h2>
+            <p>We’ll help you understand the available mentor and programme options.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Find My Mentor <span className="arrow-icon">→</span></Link>
+          <Link href="/contact" className="sodak-button sodak-button-white">Talk to SODAK <span aria-hidden="true">↗</span></Link>
         </div>
-      </div>
+      </section>
     </>
   )
 }
