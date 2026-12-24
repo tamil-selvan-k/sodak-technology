@@ -2408,3 +2408,47 @@ section.s-lg { padding: 88px 0; }
   .public-site *::before,
   .public-site *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+.public-site .sodak-learning-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  align-items: center;
+  gap: clamp(34px,6vw,84px);
+}
+.public-site .sodak-learning-story-copy h2 {
+  margin: 14px 0 16px;
+  color: #142b57;
+  font: 800 clamp(1.9rem,3.3vw,2.65rem)/1.12 var(--font-plus-jakarta),sans-serif;
+  letter-spacing: -.045em;
+}
+.public-site .sodak-learning-story-copy p {
+  margin: 0 0 20px;
+  color: #657692;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.public-site .sodak-learning-story-media {
+  padding: 13px;
+  border: 1px solid #dce7f8;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(16,47,102,.08);
+}
+.public-site .sodak-learning-story-media .coverflow-stage {
+  aspect-ratio: 5 / 4;
+}
+.public-site .sodak-learning-story-media .coverflow-slide { border-radius: 17px; }
+.public-site .sodak-learning-story-media .coverflow-arrow {
+  color: #1c56bd;
+  border-color: #c7daf8;
+  background: #f6f9ff;
+}
+.public-site .sodak-learning-story-media .coverflow-counter { color: #647a9c; }
+@media (max-width: 900px) {
+  .public-site .sodak-learning-story-grid { grid-template-columns: 1fr; gap: 26px; }
+  .public-site .sodak-learning-story-copy { max-width: 680px; }
+}
+@media (max-width: 640px) {
+  .public-site .sodak-learning-story-media { padding: 8px; border-radius: 18px; }
+}
