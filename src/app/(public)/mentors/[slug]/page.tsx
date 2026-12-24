@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MentorProfilePage({ params }: Props) {
-  const mentor = await getTrainerBySlug(params.slug).catch(() => null)
+  const mentor = await getTrainerBySlug(params.slug.trim())
   if (!mentor || !mentor.isMentor) notFound()
 
   // Load the HTML sanitizer only when this profile actually contains HTML.
