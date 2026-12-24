@@ -309,7 +309,7 @@ export default async function HomePage() {
                       <Image src={institution.logoUrl} alt="" width={54} height={54} sizes="54px" />
                     ) : <span aria-hidden="true">⌂</span>}
                   </span>
-                  <span className="sodak-institution-copy"><strong>{institution.name}</strong><small>{[institution.city, institution.state].filter(Boolean).join(', ') || 'Institution profile'}</small></span>
+                  <span className="sodak-institution-copy"><strong>{institution.name}</strong><small>Campus partnership</small></span>
                   <span className="sodak-institution-arrow" aria-hidden="true">↗</span>
                 </Link>
               ))}
