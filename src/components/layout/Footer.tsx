@@ -65,8 +65,9 @@ export default function Footer() {
 
           <div className="sodak-footer-contact">
             <h3>Get in touch</h3>
-            <p>Chennai, Tamil Nadu</p>
+            <p>Chennai, Tamil Nadu 600 001</p>
             <a href="tel:+918939366259">+91 89393 66259</a>
+            <a href="tel:+916381474648">+91 63814 74648</a>
             <a href="mailto:sodakedutech@gmail.com">sodakedutech@gmail.com</a>
             <a href="https://wa.me/918939366259" target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a>
           </div>
