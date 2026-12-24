@@ -16,7 +16,7 @@ function clearSessionCookies(response: NextResponse) {
   return response
 }
 
-function authUnavailableResponse(req: NextRequest, isAdminRoute: boolean) {
+function authUnavailableResponse() {
   console.error('[middleware] Authentication is unavailable: AUTH_SECRET/NEXTAUTH_SECRET is not configured.')
 
   // Keep protected routes closed, but return an actionable server response
@@ -48,7 +48,7 @@ export async function middleware(req: NextRequest) {
   if (!isAdminRoute && !isWriteApiRoute) return NextResponse.next()
 
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
-  if (!secret) return authUnavailableResponse(req, isAdminRoute)
+  if (!secret) return authUnavailableResponse()
 
   // The login route is public, but it still needs the same configured secret
   // because the page checks whether an existing session is already active.
