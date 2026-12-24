@@ -1,9 +1,6 @@
-import { SodakGuide } from '@/components/layout/PublicExperience'
-
 export default function FloatButtons() {
   return (
     <div className="sodak-quick-actions" aria-label="Quick contact actions">
-      <SodakGuide />
       <a
         href="https://wa.me/916381474648?text=Hi%20SODAK%20Team%2C%20I%20want%20to%20enquire%20about%20campus%20training."
         target="_blank"

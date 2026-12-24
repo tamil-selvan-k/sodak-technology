@@ -205,6 +205,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {mentors.length > 0 && (
+        <section className="sodak-mentor-section" aria-labelledby="sodak-mentors-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
+              <div>
+                <span className="sodak-eyebrow sodak-eyebrow-light">People behind the learning</span>
+                <h2 id="sodak-mentors-title">Guidance from people who know the work.</h2>
+              </div>
+              <Link href="/mentors" className="sodak-light-link">Meet all mentors <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+          <MentorCarousel mentors={mentors} />
+        </section>
+      )}
+
       <section className="sodak-section sodak-section-soft" id="sodak-ecosystem" aria-labelledby="sodak-ecosystem-title">
         <div className="container">
           <div className="sodak-section-heading sodak-section-heading-split">
@@ -388,20 +403,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {mentors.length > 0 && (
-        <section className="sodak-mentor-section" aria-labelledby="sodak-mentors-title">
-          <div className="container">
-            <div className="sodak-section-heading sodak-section-heading-split">
-              <div>
-                <span className="sodak-eyebrow sodak-eyebrow-light">People behind the learning</span>
-                <h2 id="sodak-mentors-title">Guidance from people who know the work.</h2>
-              </div>
-              <Link href="/mentors" className="sodak-light-link">Meet all mentors <span aria-hidden="true">↗</span></Link>
-            </div>
-          </div>
-          <MentorCarousel mentors={mentors} />
-        </section>
-      )}
+
 
       {storyItems.length > 0 && (
         <section className="sodak-section sodak-testimonial-section" aria-labelledby="sodak-stories-title">

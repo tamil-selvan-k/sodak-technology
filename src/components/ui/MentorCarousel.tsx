@@ -67,7 +67,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
       if (autoplayRef.current) { clearInterval(autoplayRef.current); autoplayRef.current = null }
       return
     }
-    autoplayRef.current = setInterval(advance, 3000)
+    autoplayRef.current = setInterval(advance, 5200)
     return () => { if (autoplayRef.current) clearInterval(autoplayRef.current) }
   }, [paused, hovered, reducedMotion, advance, maxIndex])
 
@@ -83,7 +83,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
     if (!trackRef.current) return
     const card = trackRef.current.children[0] as HTMLElement
     if (!card) return
-    const gap = parseFloat(getComputedStyle(trackRef.current).gap) || 18
+    const gap = parseFloat(getComputedStyle(trackRef.current).gap) || 20
     const step = card.getBoundingClientRect().width + gap
     trackRef.current.style.transform = `translate3d(${-index * step}px, 0, 0)`
   }, [index, visCount])
@@ -95,14 +95,14 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   }
 
   const pad = (n: number) => String(n + 1).padStart(2, '0')
-  const cardBasis = visCount === 1 ? '84%' : visCount === 2 ? 'calc((100% - 18px) / 2)' : 'calc((100% - 36px) / 3)'
+  const cardBasis = visCount === 1 ? '84%' : visCount === 2 ? 'calc((100% - 20px) / 2)' : 'calc((100% - 40px) / 3)'
 
   return (
     <ScrollReveal delay={0.2}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: '0 clamp(18px,5vw,64px)' }}>
+      <div style={{ maxWidth: 1180, margin: '0 auto', padding: '0 clamp(18px,4vw,48px)' }}>
         {/* Counter row */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <span style={{ color: '#d5e3ff', fontSize: 11, letterSpacing: '0.13em', fontWeight: 800 }}>
+          <span style={{ color: '#8294ad', fontSize: 11, letterSpacing: '0.11em', fontWeight: 800 }}>
             FEATURED PROFESSIONALS
           </span>
           <span style={{ color: '#d5e3ff', fontSize: 12 }}>
@@ -133,7 +133,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
         >
           <div
             ref={trackRef}
-            style={{ display: 'flex', gap: 18, transition: reducedMotion ? 'none' : 'transform 0.48s cubic-bezier(0.2,0.75,0.25,1)', willChange: 'transform' }}
+            style={{ display: 'flex', gap: 20, transition: reducedMotion ? 'none' : 'transform 0.68s cubic-bezier(0.22,1,0.36,1)', willChange: 'transform' }}
           >
             {mentors.map(m => (
               <div key={m.id} style={{ flex: `0 0 ${cardBasis}`, minWidth: 0 }}>
@@ -150,7 +150,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
               onClick={() => { pauseAutoplay(); goTo(index - 1) }}
               disabled={index === 0}
               aria-label="Previous mentors"
-              style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', borderRadius: '50%', border: '1px solid rgba(220,234,255,0.65)', color: 'white', background: 'rgba(255,255,255,0.10)', cursor: index === 0 ? 'not-allowed' : 'pointer', opacity: index === 0 ? 0.35 : 1, transition: 'background 0.2s' }}
+              style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', borderRadius: '50%', border: '1px solid #dce6f2', color: '#5276a5', background: '#ffffff', cursor: index === 0 ? 'not-allowed' : 'pointer', opacity: index === 0 ? 0.35 : 1, transition: 'background 0.2s' }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 18-6-6 6-6" />
@@ -184,7 +184,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
                   transition: 'width 0.25s, background 0.25s',
                   width: i === index ? 23 : 7,
                   height: 7,
-                  background: i === index ? 'white' : 'rgba(220,234,255,0.45)',
+                  background: i === index ? '#5f8fc9' : 'rgba(116,145,181,0.28)',
                 }}
               />
             ))}

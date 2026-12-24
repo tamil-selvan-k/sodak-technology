@@ -19,7 +19,7 @@ export default function MentorCard({ mentor: m }: { mentor: Mentor }) {
   const showPhoto = !!m.photoUrl && !imgError
 
   return (
-    <article className="group bg-white border border-[#e0ebff] rounded-[22px] shadow-[0_10px_28px_rgba(5,25,80,0.12)] overflow-hidden flex flex-col transition-[transform,box-shadow] duration-[250ms] ease-out hover:-translate-y-[5px] hover:shadow-[0_18px_38px_rgba(5,25,80,0.20)]">
+    <article className="mentor-card group bg-white border border-[#e0ebff] rounded-[22px] shadow-[0_10px_28px_rgba(5,25,80,0.12)] overflow-hidden flex flex-col transition-[transform,box-shadow] duration-[250ms] ease-out hover:-translate-y-[5px] hover:shadow-[0_18px_38px_rgba(5,25,80,0.20)]">
       {/* Photo banner */}
       <div className="relative aspect-[16/10] bg-gradient-to-br from-[#dce8ff] to-[#b9ccf0] overflow-hidden">
         {showPhoto ? (
