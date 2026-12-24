@@ -40,7 +40,7 @@ export default async function InstitutionsPage() {
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
               {institutions.map((inst: { id: string; slug: string; name: string; city?: string | null; state?: string | null; institutionType?: string | null; logoUrl?: string | null; logoPermission?: boolean }) => (
-                <Link key={inst.id} href={`/institutions/${inst.slug}`} style={{ textDecoration: 'none' }}>
+                <div key={inst.id} className="sodak-institution-card">
                   <div className="card card-dark sodak-directory-card" style={{ padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16, height: '100%', minHeight: 100 }}>
                     {inst.logoPermission && inst.logoUrl ? (
                       <Image src={inst.logoUrl} alt={inst.name} width={48} height={48}
@@ -60,7 +60,7 @@ export default async function InstitutionsPage() {
                     )}
                     </div>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}
