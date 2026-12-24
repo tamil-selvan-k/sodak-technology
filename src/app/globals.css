@@ -2538,3 +2538,14 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
   }
   .sodak-hero-visual .sodak-learning-row { padding: 6px 0; }
 }
+
+
+/* Keep every Why SODAK row centered, including an incomplete final row. */
+.sodak-why-grid > .card {
+  flex: 1 1 240px;
+  width: 100%;
+  max-width: 260px;
+}
+@media (max-width: 560px) {
+  .sodak-why-grid > .card { flex-basis: min(100%, 320px); }
+}
