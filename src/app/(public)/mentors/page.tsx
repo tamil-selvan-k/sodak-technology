@@ -111,10 +111,15 @@ export default async function MentorsPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20, marginTop: 40 }}>
               {mentors.map(m => (
                 <Link key={m.id} href={`/mentors/${m.slug}`} style={{ textDecoration: 'none' }}>
-                  <div className="card card-light" style={{ height: '100%' }}>
+                  <div className="card card-light sodak-content-card sodak-mentor-card" style={{ height: '100%' }}>
                     <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 14 }}>
-                      <div className="avatar avatar-lg" style={{ background: '#eff6ff', color: '#2563eb', fontSize: 24 }}>
-                        {m.name.charAt(0)}
+                      <div className="sodak-mentor-photo">
+                        {m.photoUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={m.photoUrl} alt={`${m.name} profile`} loading="lazy" />
+                        ) : (
+                          <span aria-hidden="true">{m.name.charAt(0)}</span>
+                        )}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p className="t-card c-heading">{m.name}</p>
