@@ -2432,3 +2432,109 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
   .sodak-course-card > img { width: calc(100% + 40px) !important; margin: -20px -20px 18px !important; }
   .sodak-mentor-photo { width: 64px; height: 64px; flex-basis: 64px; }
 }
+
+
+/* Hero photo treatment: retain both floating cards while keeping the photograph dominant. */
+.sodak-hero-visual {
+  position: relative;
+  min-height: 468px;
+  min-width: 0;
+  display: block;
+}
+.sodak-hero-visual .sodak-hero-photo {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 100%;
+  height: 420px;
+  aspect-ratio: auto;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+}
+.sodak-hero-visual .sodak-visual-wash {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 420px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(7,25,48,.02), rgba(7,25,48,.12));
+}
+.sodak-hero-visual .sodak-visual-note {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: -28px;
+  max-width: calc(100% - 24px);
+}
+.sodak-hero-visual .sodak-learning-card {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 4px;
+  width: min(340px, 58%);
+  padding: 13px 16px 12px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 14px;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 18px 42px rgba(0,0,0,.2);
+}
+.sodak-hero-visual .sodak-learning-top {
+  padding-bottom: 10px;
+  font-size: 8px;
+}
+.sodak-hero-visual .sodak-learning-row {
+  gap: 8px;
+  padding: 8px 0;
+}
+.sodak-hero-visual .sodak-learning-row strong { font-size: 10px; }
+.sodak-hero-visual .sodak-learning-row small { margin-top: 2px; font-size: 9px; }
+.sodak-hero-visual .sodak-learning-check { font-size: 11px; }
+.sodak-hero-visual .sodak-learning-link {
+  padding-top: 9px;
+  font-size: 10px;
+}
+@media (max-width: 1100px) and (min-width: 861px) {
+  .sodak-hero-visual { min-height: 430px; }
+  .sodak-hero-visual .sodak-hero-photo,
+  .sodak-hero-visual .sodak-visual-wash { height: 390px; }
+  .sodak-hero-visual .sodak-learning-card { width: min(320px, 62%); }
+  .sodak-hero-visual .sodak-visual-note { left: -16px; }
+}
+@media (max-width: 860px) {
+  .sodak-hero-visual {
+    width: min(100%,680px);
+    min-height: 430px;
+    margin: 8px auto 0;
+  }
+  .sodak-hero-visual .sodak-hero-photo,
+  .sodak-hero-visual .sodak-visual-wash { height: 350px; }
+  .sodak-hero-visual .sodak-visual-note { top: 18px; left: 12px; }
+  .sodak-hero-visual .sodak-learning-card {
+    right: 12px;
+    bottom: 0;
+    width: min(340px, 66%);
+  }
+}
+@media (max-width: 600px) {
+  .sodak-hero-visual { min-height: 380px; }
+  .sodak-hero-visual .sodak-hero-photo,
+  .sodak-hero-visual .sodak-visual-wash { height: 300px; }
+  .sodak-hero-visual .sodak-visual-note {
+    top: 12px;
+    left: 10px;
+    gap: 8px;
+    padding: 9px 10px;
+  }
+  .sodak-hero-visual .sodak-note-icon { width: 29px; height: 29px; }
+  .sodak-hero-visual .sodak-visual-note strong { font-size: 10px; }
+  .sodak-hero-visual .sodak-visual-note div span { font-size: 8px; }
+  .sodak-hero-visual .sodak-learning-card {
+    right: 8px;
+    bottom: 0;
+    width: min(310px, 76%);
+    padding: 11px 12px 10px;
+  }
+  .sodak-hero-visual .sodak-learning-row { padding: 6px 0; }
+}
