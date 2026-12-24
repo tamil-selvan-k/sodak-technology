@@ -9,7 +9,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     <>
       <ScrollToTop />
       <Navbar />
-      <main style={{ paddingTop: 64 }}>
+      <main className="sodak-public-main">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />

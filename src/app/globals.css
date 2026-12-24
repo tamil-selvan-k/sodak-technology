@@ -2644,3 +2644,10 @@ section.s-lg { padding: 88px 0; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Fixed header offset for the public shell */
+.sodak-public-main { padding-top: 72px; }
+@media (max-width: 620px) {
+  .sodak-public-main { padding-top: 66px; }
+}
