@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import DOMPurify from 'isomorphic-dompurify'
 import { getTrainerBySlug } from '@/modules/trainers/trainers.service'
 
 export const dynamic = 'force-dynamic'
@@ -18,6 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MentorProfilePage({ params }: Props) {
   const mentor = await getTrainerBySlug(params.slug).catch(() => null)
   if (!mentor || !mentor.isMentor) notFound()
+
+  // Load the HTML sanitizer only when this profile actually contains HTML.
+  // Most published mentor records have no bioHtml, so their route should not
+  // depend on jsdom/isomorphic-dompurify at module initialization time.
+  const sanitizedBioHtml = mentor.bioHtml
+    ? (await import('isomorphic-dompurify')).default.sanitize(mentor.bioHtml)
+    : null
 
   return (
     <>
@@ -63,7 +69,7 @@ export default async function MentorProfilePage({ params }: Props) {
                 </div>
               )}
               {mentor.bioHtml && (
-                <div className="t-body c-muted" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(mentor.bioHtml) }} style={{ lineHeight: 1.8 }} />
+                <div className="t-body c-muted" dangerouslySetInnerHTML={{ __html: sanitizedBioHtml ?? '' }} style={{ lineHeight: 1.8 }} />
               )}
             </div>
 
