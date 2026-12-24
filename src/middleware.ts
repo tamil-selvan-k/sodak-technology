@@ -7,7 +7,12 @@ import { authConfig } from './auth.config'
 // This keeps cookie naming, secure-cookie selection, JWE decoding and session
 // interpretation aligned with auth() in Server Components.
 const { auth } = NextAuth(authConfig)
-const authMiddleware = auth((_req, _event: NextFetchEvent) => NextResponse.next())
+// Invoke auth with the raw NextRequest. Wrapping it in a custom handler would
+// bypass Auth.js's `authorized` result and accidentally allow every request.
+const runAuthMiddleware = auth as unknown as (
+  req: NextRequest,
+  event: NextFetchEvent,
+) => Promise<Response>
 
 export async function middleware(req: NextRequest, event: NextFetchEvent) {
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
@@ -28,7 +33,7 @@ export async function middleware(req: NextRequest, event: NextFetchEvent) {
   }
 
   try {
-    return await authMiddleware(req, event)
+    return await runAuthMiddleware(req, event)
   } catch (error) {
     console.error('[middleware] Auth.js session validation failed.', {
       pathname: req.nextUrl.pathname,
