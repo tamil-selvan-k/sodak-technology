@@ -7,11 +7,6 @@ import { useEffect, useRef, useState } from 'react'
 
 const NAV_GROUPS = [
   {
-    label: 'About',
-    href: '/about',
-    links: [{ label: 'Our story', href: '/about' }],
-  },
-  {
     label: 'Learning',
     href: '/programs',
     links: [
@@ -50,7 +45,7 @@ const NAV_GROUPS = [
   },
 ]
 
-const DIRECT_LINKS = [{ label: 'Contact', href: '/contact' }]
+const DIRECT_LINKS = [{ label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' }]
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + '/')
@@ -105,7 +100,7 @@ export default function Navbar() {
           {NAV_GROUPS.map((group) => (
             <div className="sodak-nav-group" key={group.href}>
               <button
-                className={'sodak-nav-trigger' + (isActive(pathname, group.href) ? ' is-active' : '')}
+                className={'sodak-nav-trigger' + (group.links.some((link) => isActive(pathname, link.href)) ? ' is-active' : '')}
                 type="button"
                 aria-expanded={openGroup === group.label}
                 aria-haspopup="true"
