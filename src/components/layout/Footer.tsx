@@ -42,6 +42,12 @@ export default function Footer() {
             <p>Campus placement training, technical programmes and digital learning tools.</p>
             <div className="sodak-footer-socials">
               <a href="https://www.linkedin.com/company/sodak-edutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on LinkedIn">in</a>
+              <a href="mailto:sodakedutech@gmail.com" aria-label="Email SODAK">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+              </a>
               {/* <a href="https://twitter.com/sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on X">𝕏</a> */}
               {/* <a href="https://youtube.com/@sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on YouTube">▶</a> */}
             </div>
