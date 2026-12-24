@@ -84,7 +84,7 @@ export default async function ProgramsPage() {
             <p className="section-eyebrow">Why SODAK</p>
             <h2 className="t-h1 c-heading">What Makes Us Different</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 20, marginTop: 40 }}>
+          <div className="sodak-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 260px))', justifyContent: 'center', gap: 20, marginTop: 40 }}>
             {[
               { icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3H3v18h18V3H5zm8 14H7v-2h6v2zm0-4H7v-2h6v2zm0-4H7V7h6v2zm4 8h-2V7h2v10z"/></svg>, title:'On-Campus Delivery', desc:'We come to your college — no student travel, no logistics.' },
               { icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M12 14c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>, title:'Industry Trainers',  desc:'All trainers are currently employed at top MNCs.' },
