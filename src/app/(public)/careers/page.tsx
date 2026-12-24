@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listJobs } from '@/modules/careers/careers.service'
 import PublicPagination from '@/components/ui/PublicPagination'
 
@@ -71,7 +72,7 @@ export default async function CareersPage({ searchParams }: Props) {
                 <p className="t-body c-body" style={{ marginBottom: 20 }}>
                   We hire on a rolling basis. Express your interest and we&apos;ll reach out when a match opens up.
                 </p>
-                <Link href="/contact" className="btn btn-ghost arrow-link">Express Interest <span className="arrow-icon">→</span></Link>
+                <EnquiryAction role="Other" className="btn btn-ghost arrow-link">Express Interest <span className="arrow-icon">→</span></EnquiryAction>
               </div>
             </div>
           ) : (
@@ -105,7 +106,7 @@ export default async function CareersPage({ searchParams }: Props) {
             <h2>Don&apos;t See Your Role?</h2>
             <p>We&apos;re always looking for passionate trainers and technologists. Reach out.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Get in Touch <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="Other" className="btn-cta arrow-link">Get in Touch <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

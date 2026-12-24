@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listPrograms } from '@/modules/programs/programs.service'
 
 export const revalidate = 60
@@ -85,7 +86,7 @@ export default async function ProgramsPage() {
                     {program ? (
                       <Link href={`/programs/${program.slug}`} className="btn btn-gold arrow-link">Details <span className="arrow-icon">→</span></Link>
                     ) : (
-                      <Link href="/contact" className="btn btn-outline-white arrow-link">Enquire <span className="arrow-icon">→</span></Link>
+                      <EnquiryAction role="TPO" className="btn btn-outline-white arrow-link">Enquire <span className="arrow-icon">→</span></EnquiryAction>
                     )}
                   </div>
                 </div>
@@ -126,7 +127,7 @@ export default async function ProgramsPage() {
             <h2>Customise a Program for Your Campus</h2>
             <p>Tell us your timeline and student count — we&apos;ll design a program that fits.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Get a Custom Quote <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Get a Custom Quote <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

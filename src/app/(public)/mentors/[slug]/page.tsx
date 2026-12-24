@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { notFound } from 'next/navigation'
 import DOMPurify from 'isomorphic-dompurify'
 import { getTrainerBySlug } from '@/modules/trainers/trainers.service'
@@ -77,7 +78,7 @@ export default async function MentorProfilePage({ params }: Props) {
                     ))}
                   </div>
                 )}
-                <Link href="/contact" className="btn btn-gold btn-full btn-lg arrow-link">Request a Session <span className="arrow-icon">→</span></Link>
+                <EnquiryAction role="Other" className="btn btn-gold btn-full btn-lg arrow-link">Request a Session <span className="arrow-icon">→</span></EnquiryAction>
                 <p className="t-micro c-muted text-center" style={{ marginTop: 10 }}>Sessions confirmed within 24 hours</p>
               </div>
             </div>
@@ -91,7 +92,7 @@ export default async function MentorProfilePage({ params }: Props) {
             <h2>Ready to Connect with {mentor.name}?</h2>
             <p>Book your 1-on-1 session — career guidance, mock interview, or code review.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book Now <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="Other" className="btn-cta arrow-link">Book Now <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

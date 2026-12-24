@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { listWebinars } from '@/modules/webinars/webinars.service'
 import type { WebinarWithPresenter } from '@/modules/webinars/webinars.types'
 
@@ -56,7 +57,7 @@ export default async function WebinarsPage() {
                           </p>
                         )}
                         {w.presenter && <p className="t-micro c-muted" style={{ marginTop: 4 }}>Hosted by {w.presenter.name}</p>}
-                        <Link href="/contact" className="btn btn-gold btn-full arrow-link" style={{ marginTop: 16 }}>Register Free <span className="arrow-icon">→</span></Link>
+                        <EnquiryAction role="Other" className="btn btn-gold btn-full arrow-link" style={{ marginTop: 16 }}>Register Free <span className="arrow-icon">→</span></EnquiryAction>
                       </div>
                     ))}
                   </div>
@@ -89,7 +90,7 @@ export default async function WebinarsPage() {
             <h2>Want Us to Host a Webinar for Your Students?</h2>
             <p>We can run exclusive live sessions for your college — free of charge.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Request a Webinar <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="Other" className="btn-cta arrow-link">Request a Webinar <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

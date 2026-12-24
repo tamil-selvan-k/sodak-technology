@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 import { notFound } from 'next/navigation'
 import DOMPurify from 'isomorphic-dompurify'
 import { getPostBySlug } from '@/modules/blog/blog.service'
@@ -97,7 +98,7 @@ export default async function InsightPostPage({ params }: Props) {
             <h2>Found This Useful?</h2>
             <p>Share it with a student preparing for placements, or book a session with our trainers.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book a Session <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="Other" className="btn-cta arrow-link">Book a Session <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>

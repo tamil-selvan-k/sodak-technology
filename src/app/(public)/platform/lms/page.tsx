@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 
 export const metadata: Metadata = {
   title: 'SODAK LMS — Learning Management System',
@@ -53,7 +54,7 @@ export default function LMSPage() {
               <p className="t-body c-muted" style={{ marginBottom: 24 }}>
                 SODAK LMS is being built alongside our campus programs. Register interest for early access.
               </p>
-              <Link href="/contact" className="btn btn-gold btn-lg arrow-link">Register Interest <span className="arrow-icon">→</span></Link>
+              <EnquiryAction role="TPO" className="btn btn-gold btn-lg arrow-link">Register Interest <span className="arrow-icon">→</span></EnquiryAction>
             </div>
           </div>
         </div>

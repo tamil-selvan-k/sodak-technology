@@ -11,6 +11,17 @@ export default function CoverflowCarousel({ images, interval = 3500 }: Coverflow
   const valid = images.filter(Boolean)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     setActive(prev => Math.min(prev, Math.max(valid.length - 1, 0)))
@@ -39,13 +50,13 @@ export default function CoverflowCarousel({ images, interval = 3500 }: Coverflow
   }, [])
 
   useEffect(() => {
-    if (paused || valid.length < 2) {
+    if (paused || hovered || reducedMotion || valid.length < 2) {
       if (autoplayRef.current) { clearInterval(autoplayRef.current); autoplayRef.current = null }
       return
     }
     autoplayRef.current = setInterval(advance, interval)
     return () => { if (autoplayRef.current) clearInterval(autoplayRef.current) }
-  }, [paused, advance, valid.length, interval])
+  }, [paused, hovered, reducedMotion, advance, valid.length, interval])
 
   useEffect(() => () => { if (pauseTimeout.current) clearTimeout(pauseTimeout.current) }, [])
 
@@ -94,7 +105,19 @@ export default function CoverflowCarousel({ images, interval = 3500 }: Coverflow
   if (!valid.length) return null
 
   return (
-    <div className="coverflow-wrap">
+    <div
+      ref={rootRef}
+      className="coverflow-wrap"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="SODAK campus photographs"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setHovered(true)}
+      onBlurCapture={event => {
+        if (!rootRef.current?.contains(event.relatedTarget as Node | null)) setHovered(false)
+      }}
+    >
       <div ref={stageRef} className="coverflow-stage">
         {valid.map((img, i) => {
           const diff = getDiff(i)

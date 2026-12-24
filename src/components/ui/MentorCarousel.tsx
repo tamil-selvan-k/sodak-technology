@@ -18,8 +18,19 @@ type MentorItem = {
 export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   const [index, setIndex] = useState(0)
   const [visCount, setVisCount] = useState(3)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const startX = useRef(0)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     function update() {
@@ -52,13 +63,13 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   }, [])
 
   useEffect(() => {
-    if (paused || maxIndex === 0) {
+    if (paused || hovered || reducedMotion || maxIndex === 0) {
       if (autoplayRef.current) { clearInterval(autoplayRef.current); autoplayRef.current = null }
       return
     }
     autoplayRef.current = setInterval(advance, 3000)
     return () => { if (autoplayRef.current) clearInterval(autoplayRef.current) }
-  }, [paused, advance, maxIndex])
+  }, [paused, hovered, reducedMotion, advance, maxIndex])
 
   useEffect(() => {
     return () => { if (pauseTimeout.current) clearTimeout(pauseTimeout.current) }
@@ -101,9 +112,18 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
 
         {/* Viewport */}
         <div
+          ref={viewportRef}
           style={{ overflow: 'hidden', padding: '10px 0', margin: '-10px 0' }}
           tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
           aria-label="Featured mentors carousel"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocusCapture={() => setHovered(true)}
+          onBlurCapture={event => {
+            if (!viewportRef.current?.contains(event.relatedTarget as Node | null)) setHovered(false)
+          }}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onKeyDown={e => {
@@ -113,7 +133,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
         >
           <div
             ref={trackRef}
-            style={{ display: 'flex', gap: 18, transition: 'transform 0.48s cubic-bezier(0.2,0.75,0.25,1)', willChange: 'transform' }}
+            style={{ display: 'flex', gap: 18, transition: reducedMotion ? 'none' : 'transform 0.48s cubic-bezier(0.2,0.75,0.25,1)', willChange: 'transform' }}
           >
             {mentors.map(m => (
               <div key={m.id} style={{ flex: `0 0 ${cardBasis}`, minWidth: 0 }}>

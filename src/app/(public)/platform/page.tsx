@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EnquiryAction } from '@/components/layout/PublicExperience'
 
 export const metadata: Metadata = {
   title: 'Platform — SODAK Technology',
@@ -71,7 +72,7 @@ export default function PlatformPage() {
             <h2>Want Platform Access for Your Campus?</h2>
             <p>All platform tools are included with any SODAK campus training program.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book a Demo <span className="arrow-icon">→</span></Link>
+          <EnquiryAction role="TPO" className="btn-cta arrow-link">Book a Demo <span className="arrow-icon">→</span></EnquiryAction>
         </div>
       </div>
     </>
