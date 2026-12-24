@@ -2549,3 +2549,58 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
 @media (max-width: 560px) {
   .sodak-why-grid > .card { flex-basis: min(100%, 320px); }
 }
+
+
+/* Mobile hero: move the small feature badge above the photo and keep the
+   learning preview as a compact overlay, without changing desktop styling. */
+@media (max-width: 600px) {
+  .sodak-hero-visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px;
+    min-height: 0;
+  }
+  .sodak-hero-visual .sodak-visual-note {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0;
+  }
+  .sodak-hero-visual .sodak-hero-photo {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+  .sodak-hero-visual .sodak-visual-wash { display: none; }
+  .sodak-hero-visual .sodak-learning-card {
+    right: 8px;
+    bottom: 8px;
+    width: min(240px, 68%);
+    padding: 9px 11px 8px;
+    border-radius: 11px;
+  }
+  .sodak-hero-visual .sodak-learning-top {
+    padding-bottom: 6px;
+    font-size: 7px;
+  }
+  .sodak-hero-visual .sodak-learning-row {
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .sodak-hero-visual .sodak-learning-row strong { font-size: 9px; }
+  .sodak-hero-visual .sodak-learning-row small { display: none; }
+  .sodak-hero-visual .sodak-learning-check { font-size: 9px; }
+  .sodak-hero-visual .sodak-learning-link {
+    padding-top: 6px;
+    font-size: 9px;
+  }
+}
