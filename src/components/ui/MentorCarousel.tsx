@@ -18,7 +18,7 @@ type MentorItem = {
 
 export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   const [index, setIndex] = useState(0)
-  const [visibleCount, setVisibleCount] = useState(3)
+  const [visibleCount, setVisibleCount] = useState(2)
   const [offset, setOffset] = useState(0)
   const [hovered, setHovered] = useState(false)
   const [manualPause, setManualPause] = useState(false)
@@ -32,9 +32,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const updateMotion = () => setReducedMotion(motionPreference.matches)
     const updateVisibleCount = () => {
-      if (window.innerWidth <= 560) setVisibleCount(1)
-      else if (window.innerWidth <= 850) setVisibleCount(2)
-      else setVisibleCount(3)
+      setVisibleCount(window.innerWidth > 1120 ? 2 : 1)
     }
 
     updateMotion()
@@ -128,11 +126,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   }
 
   const pad = (value: number) => String(value + 1).padStart(2, '0')
-  const cardBasis = visibleCount === 1
-    ? '84%'
-    : visibleCount === 2
-      ? 'calc((100% - 20px) / 2)'
-      : 'calc((100% - 40px) / 3)'
+  const cardBasis = visibleCount === 1 ? '94%' : 'calc((100% - 24px) / 2)'
 
   if (!mentors.length) return null
 
@@ -161,7 +155,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
       >
         <div className="sodak-mentor-carousel-topline">
           <span>MEET THE PEOPLE BEHIND THE WORK</span>
-          <span className="sodak-mentor-counter" aria-live="off">{pad(index)} <i>/</i> {pad(maxIndex)}</span>
+          <span className="sodak-mentor-counter" aria-live="off">{pad(index)} <i>/</i> {pad(totalPositions - 1)}</span>
         </div>
 
         <div

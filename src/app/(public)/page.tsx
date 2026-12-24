@@ -6,6 +6,7 @@ import FlipPrinciples from '@/components/ui/FlipPrinciples'
 import LearningWorkbench from '@/components/ui/LearningWorkbench'
 import MentorCarousel from '@/components/ui/MentorCarousel'
 import SodakHeroCarousel, { type SodakHeroSlide } from '@/components/ui/SodakHeroCarousel'
+import SodakPlatformTour from '@/components/ui/SodakPlatformTour'
 import SodakReviewMarquee, { type SodakReview } from '@/components/ui/SodakReviewMarquee'
 import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 import StackIcon from '@/components/ui/StackIcon'
@@ -204,51 +205,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {mentors.length > 0 && (
-        <section className="sodak-mentor-section" aria-labelledby="sodak-mentors-title">
-          <div className="container">
-            <div className="sodak-section-heading sodak-section-heading-split">
-              <div>
-                <span className="sodak-eyebrow sodak-eyebrow-light">People behind the learning</span>
-                <h2 id="sodak-mentors-title">Guidance from people who know the work.</h2>
-              </div>
-              <Link href="/mentors" className="sodak-light-link">Meet all mentors <span aria-hidden="true">↗</span></Link>
-            </div>
-          </div>
-          <MentorCarousel mentors={mentors} />
-        </section>
-      )}
-
-      <section className="sodak-section sodak-section-soft" id="sodak-ecosystem" aria-labelledby="sodak-ecosystem-title">
-        <div className="container">
-          <div className="sodak-section-heading sodak-section-heading-split">
-            <div>
-              <span className="sodak-eyebrow">One connected ecosystem</span>
-              <h2 id="sodak-ecosystem-title">The right experience for every part of the campus journey.</h2>
-            </div>
-            <p>Whether you are planning a programme or choosing what to learn next, start with the path that matches your goal.</p>
-          </div>
-          <div className="sodak-audience-grid">
-            <article className="sodak-audience-card sodak-audience-institutions">
-              <div className="sodak-audience-index">01 <span>INSTITUTIONS</span></div>
-              <span className="sodak-audience-icon" aria-hidden="true">⌂</span>
-              <h3>Bring practical, structured training into your campus.</h3>
-              <p>Plan around your cohort, learning goals and academic calendar—with a clear path from first conversation to programme delivery.</p>
-              <EnquiryAction className="sodak-text-link" role="TPO">Discuss a campus programme <span aria-hidden="true">↗</span></EnquiryAction>
-            </article>
-            <article className="sodak-audience-card sodak-audience-learners">
-              <div className="sodak-audience-index">02 <span>STUDENTS & LEARNERS</span></div>
-              <span className="sodak-audience-icon" aria-hidden="true">⌘</span>
-              <h3>Turn technical knowledge into skills you can demonstrate.</h3>
-              <p>Explore technology tracks, learn with experienced trainers, connect with mentors and practise with the SODAK learning ecosystem.</p>
-              <Link href="/courses" className="sodak-text-link">Explore learning options <span aria-hidden="true">↗</span></Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
       {programs.length > 0 && (
-        <section className="sodak-section" aria-labelledby="sodak-programmes-title">
+        <section className="sodak-section" id="sodak-ecosystem" aria-labelledby="sodak-programmes-title">
           <div className="container">
             <div className="sodak-section-heading sodak-section-heading-split">
               <div>
@@ -306,6 +264,32 @@ export default async function HomePage() {
         </section>
       )}
 
+      
+      <section className="sodak-methodology-section" aria-labelledby="sodak-methodology-title">
+        <div className="container">
+          <div className="sodak-section-heading sodak-section-heading-center">
+            <span className="sodak-eyebrow">The SODAK learning methodology</span>
+            <h2 id="sodak-methodology-title">From understanding the concept to using it with confidence.</h2>
+            <p>Every learning stage connects clear instruction with practical application and useful feedback.</p>
+          </div>
+          <div className="sodak-methodology-grid">
+            {[
+              { number: '01', title: 'Clear concept learning', detail: 'Build a sound foundation through structured, trainer-led explanations.' },
+              { number: '02', title: 'Hands-on practice', detail: 'Apply each idea through guided exercises, coding tasks and technical work.' },
+              { number: '03', title: 'Project-based learning', detail: 'Connect concepts through practical projects and real-world problem solving.' },
+              { number: '04', title: 'Review and improve', detail: 'Use feedback and assessments to identify strengths and the next learning step.' },
+            ].map((step, index) => (
+              <ScrollReveal className="sodak-methodology-step" key={step.number} delay={index * 0.06}>
+                <span className="sodak-methodology-number">{step.number}</span>
+                <span className="sodak-methodology-line" aria-hidden="true" />
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="sodak-section" aria-labelledby="sodak-approach-title">
         <div className="container">
           <div className="sodak-section-heading sodak-section-heading-split">
@@ -341,15 +325,14 @@ export default async function HomePage() {
         <div className="container">
           <div className="sodak-section-heading sodak-section-heading-center">
             <span className="sodak-eyebrow">A structured path</span>
-            <h2 id="sodak-journey-title">From the first campus conversation to a more prepared cohort.</h2>
-            <p>A clear sequence helps institutions understand what happens at every stage.</p>
+            <h2 id="sodak-journey-title">A clear path from learning the fundamentals to building with confidence.</h2>
+            <p>Each stage turns understanding into practical ability and visible progress.</p>
           </div>
           <div className="sodak-journey-steps">
             {[
-              { number: '01', title: 'Understand the cohort', detail: 'Align on student goals, academic calendar and target skills.' },
-              { number: '02', title: 'Shape the programme', detail: 'Select relevant tracks, learning outcomes and delivery format.' },
-              { number: '03', title: 'Learn through practice', detail: 'Bring instruction, applied work and mentor guidance together.' },
-              { number: '04', title: 'Review progress', detail: 'Use learning checkpoints and feedback to identify next steps.' },
+              { number: '01', title: 'Learn', detail: 'Build a strong technical foundation through structured, expert-led instruction.' },
+              { number: '02', title: 'Apply', detail: 'Strengthen understanding through guided labs, technical exercises and problem solving.' },
+              { number: '03', title: 'Build', detail: 'Put skills into practice through projects that connect concepts with real applications.' },
             ].map((step, index) => (
               <ScrollReveal className="sodak-journey-step" key={step.number} delay={index * 0.07}>
                 <div className="sodak-journey-node">{step.number}</div>
@@ -362,28 +345,25 @@ export default async function HomePage() {
       </section>
 
       <section className="sodak-platform-section" aria-labelledby="sodak-platform-title">
-        <div className="container sodak-platform-layout">
-          <div className="sodak-platform-copy">
-            <span className="sodak-eyebrow sodak-eyebrow-light">The SODAK ecosystem</span>
-            <h2 id="sodak-platform-title">The learning journey continues beyond the classroom.</h2>
-            <p>Our learning tools are designed to complement campus training through structured content, practical challenges and assessments.</p>
-            <Link href="/platform" className="sodak-button sodak-button-white">Explore the platform <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="sodak-platform-tools">
-            {[
-              { number: '01', title: 'SODAK LMS', description: 'Structured learning paths, video lessons and progress tracking.', href: '/platform/lms', state: 'In development' },
-              { number: '02', title: 'SODAK CTF', description: 'Capture-the-Flag challenges for practical cybersecurity learning.', href: '/platform/ctf', state: 'Private beta' },
-              { number: '03', title: 'Assessment Engine', description: 'A structured assessment experience for campus readiness.', href: '/platform/assessments', state: 'Explore details' },
-            ].map(tool => (
-              <Link href={tool.href} className="sodak-platform-tool" key={tool.number}>
-                <span className="sodak-platform-tool-number">{tool.number}</span>
-                <span className="sodak-platform-tool-copy"><strong>{tool.title}</strong><small>{tool.description}</small><em>{tool.state} · Explore <b aria-hidden="true">↗</b></em></span>
-                <span className="sodak-platform-tool-arrow" aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </div>
+        <div className="container">
+          <SodakPlatformTour />
         </div>
       </section>
+
+      {mentors.length > 0 && (
+        <section className="sodak-mentor-section" aria-labelledby="sodak-mentors-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
+              <div>
+                <span className="sodak-eyebrow sodak-eyebrow-light">People behind the learning</span>
+                <h2 id="sodak-mentors-title">Guidance from people who know the work.</h2>
+              </div>
+              <Link href="/mentors" className="sodak-light-link">Meet all mentors <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+          <MentorCarousel mentors={mentors} />
+        </section>
+      )}
 
       {photos.length > 2 && (
         <section className="sodak-section" aria-labelledby="sodak-moments-title">
@@ -454,6 +434,34 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <section className="sodak-section sodak-section-soft" id="sodak-audiences" aria-labelledby="sodak-ecosystem-title">
+        <div className="container">
+          <div className="sodak-section-heading sodak-section-heading-split">
+            <div>
+              <span className="sodak-eyebrow">One connected ecosystem</span>
+              <h2 id="sodak-ecosystem-title">The right experience for every part of the campus journey.</h2>
+            </div>
+            <p>Whether you are planning a programme or choosing what to learn next, start with the path that matches your goal.</p>
+          </div>
+          <div className="sodak-audience-grid">
+            <article className="sodak-audience-card sodak-audience-institutions">
+              <div className="sodak-audience-index">01 <span>INSTITUTIONS</span></div>
+              <span className="sodak-audience-icon" aria-hidden="true">⌂</span>
+              <h3>Bring practical, structured training into your campus.</h3>
+              <p>Plan around your cohort, learning goals and academic calendar—with a clear path from first conversation to programme delivery.</p>
+              <EnquiryAction className="sodak-text-link" role="TPO">Discuss a campus programme <span aria-hidden="true">↗</span></EnquiryAction>
+            </article>
+            <article className="sodak-audience-card sodak-audience-learners">
+              <div className="sodak-audience-index">02 <span>STUDENTS & LEARNERS</span></div>
+              <span className="sodak-audience-icon" aria-hidden="true">⌘</span>
+              <h3>Turn technical knowledge into skills you can demonstrate.</h3>
+              <p>Explore technology tracks, learn with experienced trainers, connect with mentors and practise with the SODAK learning ecosystem.</p>
+              <Link href="/courses" className="sodak-text-link">Explore learning options <span aria-hidden="true">↗</span></Link>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="sodak-section sodak-faq-section" aria-labelledby="sodak-faq-title">
         <div className="container sodak-faq-layout">

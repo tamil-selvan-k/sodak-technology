@@ -27,7 +27,7 @@ Public styles are scoped under `.sodak-site` in `src/app/globals.css`. Keep new 
 | Token family | Purpose |
 |---|---|
 | White and neutral mist | Primary surfaces and whitespace, punctuated by confident medium-blue sections |
-| Medium blue and slate | Brand accents, section anchors and readable copy hierarchy without navy-heavy panels |
+| Exact SODAK blue palette | #1e40af, #2563eb, #3b82f6, #eff6ff and #172554 anchor sections, actions and readable contrast |
 | Blue 700–500 | Actions, links, selected states and interactive accents |
 | Blue 300–050 | Soft surfaces, focus support, tags and calm section backgrounds |
 | Ink / muted / line | Body hierarchy, secondary copy and boundaries |
@@ -49,7 +49,7 @@ Use contrast and surface shifts for hierarchy before adding more borders, gradie
 | `FlipPrinciples` | Four reversible explanation cards | Back content must add useful information; only the active face is exposed to assistive technology |
 | `LearningWorkbench` | Demonstrates Learn / Practise / Review | Always label as illustrative; never imply it is a real logged-in student dashboard |
 | `SodakReviewMarquee` | Published institution feedback | Loops published engagement quotes; duplicated cards are hidden from assistive technology; pauses on hover/focus and respects reduced motion |
-| `MentorCarousel` | Photo-led mentor discovery slider | Responsive 3/2/1 cards, circular navigation, swipe, keyboard controls, resize-aware offsets and reduced-motion support |
+| `MentorCarousel` | Photo-led mentor discovery slider | Two wide cards on desktop and one expansive card at smaller widths, circular navigation, swipe, keyboard controls, resize-aware offsets and reduced-motion support |
 | `ScrollReveal` | Progressive section entrance | One-time reveal; disables movement for reduced-motion preference |
 | `PageTransition` | Route transition | Short opacity/position transition; respects reduced motion |
 | `ScrollToTop` | Scroll progress and return-to-top control | Appears after the visitor has moved down the page |
@@ -112,14 +112,14 @@ When adding or modifying public UX:
 - Display typography uses Manrope; interface and body copy use DM Sans.
 - The page uses one shared container width, a consistent section rhythm and coordinated card gaps, padding, radius and shadow values.
 - The dominant palette is white, neutral mist and confident medium blue. Medium blue anchors the hero, mentor section and actions; dark navy is not the default background and pale blue is not the dominant surface.
-- Mentor discovery appears as the fourth homepage section, directly after the hero, proof strip and industry-logo marquee.
+- Mentor discovery follows the interactive platform tour, with two large cards on wide desktop screens and one expansive card at smaller widths.
 - Photo carousels and the mentor slider use measured, decelerated movement; the feedback marquee pauses on hover/focus and all motion respects reduced-motion preferences.
 - The floating robot/contact guide remains unmounted. Direct phone and WhatsApp actions remain available.
 
 
 ## Reference-choreography update
 
-- The homepage keeps the reference's section order and interaction variety: split hero, two-lane partner marquee, early mentor carousel, featured pathways, learning methodology, reversible principles, workbench, campus journey, platform/photo tour, and a feedback marquee.
+- The homepage follows the reference's section choreography: split hero, proof strip, two-lane company marquee, featured programmes, four-step methodology, reversible principles, learning workbench, three-stage pathway, interactive platform tour, mentor carousel, campus photos and a published-feedback marquee.
 - Mentor cards are photo-led and use only published mentor records.
 - Campus-photo slides come only from published SODAK gallery items. The UI does not infer an offer letter, placement outcome or student success story from a photograph.
 - Feedback cards come only from non-empty published institution engagement testimonials. They do not display star ratings because the SODAK engagement schema does not store a review rating.
