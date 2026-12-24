@@ -64,7 +64,7 @@ export default function MentorCard({ mentor: m }: { mentor: Mentor }) {
 
         <div className="mt-auto pt-3 border-t border-[#edf1f8] flex items-center justify-between gap-2">
           <span className="text-[11px] text-[#8390a5]">Industry professional</span>
-          <Link href={`/mentors/${m.slug}`} className="group/link inline-flex items-center gap-1 text-[12px] font-[800] text-[#2454c6] whitespace-nowrap transition-colors duration-200 hover:text-[#173da8]">
+          <Link href={`/mentors/${encodeURIComponent(m.slug.trim())}`} className="group/link inline-flex items-center gap-1 text-[12px] font-[800] text-[#2454c6] whitespace-nowrap transition-colors duration-200 hover:text-[#173da8]">
             View profile
             <span className="inline-block transition-transform duration-200 group-hover/link:translate-x-1">→</span>
           </Link>
