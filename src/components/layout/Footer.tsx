@@ -41,9 +41,9 @@ export default function Footer() {
             </Link>
             <p>Campus placement training, technical programmes and digital learning tools.</p>
             <div className="sodak-footer-socials">
-              <a href="https://linkedin.com/company/sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on LinkedIn">in</a>
-              <a href="https://twitter.com/sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on X">𝕏</a>
-              <a href="https://youtube.com/@sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on YouTube">▶</a>
+              <a href="https://www.linkedin.com/company/sodak-edutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on LinkedIn">in</a>
+              {/* <a href="https://twitter.com/sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on X">𝕏</a> */}
+              {/* <a href="https://youtube.com/@sodakedutech" target="_blank" rel="noopener noreferrer" aria-label="SODAK on YouTube">▶</a> */}
             </div>
           </div>
           {COLUMNS.map(column => <div className="sodak-footer-column" key={column.title}><h3>{column.title}</h3><ul>{column.links.map(link => <li key={link.href + link.label}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>)}
