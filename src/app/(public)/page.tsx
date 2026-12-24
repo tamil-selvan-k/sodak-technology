@@ -108,10 +108,6 @@ export default async function HomePage() {
           <div className="sodak-hero-visual">
             <div className="sodak-hero-photo" style={{ backgroundImage: `url("${heroImage}")` }} aria-hidden="true" />
             <div className="sodak-visual-wash" />
-            <div className="sodak-visual-note">
-              <span className="sodak-note-icon">✳</span>
-              <div><strong>Learn by doing</strong><span>Programmes · Practice · Assessment</span></div>
-            </div>
             <div className="sodak-learning-card">
               <div className="sodak-learning-top"><span>THE LEARNING EXPERIENCE</span><span className="sodak-learning-dot" aria-hidden="true" /></div>
               <div className="sodak-learning-row"><span className="sodak-learning-number">01</span><div><strong>Industry-led sessions</strong><small>Learn with working professionals</small></div><span className="sodak-learning-check">✓</span></div>
