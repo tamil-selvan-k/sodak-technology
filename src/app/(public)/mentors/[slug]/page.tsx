@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation'
 import DOMPurify from 'isomorphic-dompurify'
 import { getTrainerBySlug } from '@/modules/trainers/trainers.service'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
 
 interface Props { params: { slug: string } }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const mentor = await getTrainerBySlug(params.slug).catch(() => null)
+  const mentor = await getTrainerBySlug(params.slug.trim())
   if (!mentor) return {}
   return { title: `${mentor.name} — Mentor`, description: mentor.mentorBio ?? mentor.bioHtml?.replace(/<[^>]+>/g, '').slice(0, 160) ?? '' }
 }
