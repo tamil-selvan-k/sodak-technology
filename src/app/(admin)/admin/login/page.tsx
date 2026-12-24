@@ -4,6 +4,6 @@ import LoginForm from './_components/LoginForm'
 
 export default async function AdminLoginPage() {
   const session = await auth()
-  if (session) redirect('/admin')
+  if (session?.user) redirect('/admin')
   return <LoginForm />
 }
