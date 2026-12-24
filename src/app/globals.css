@@ -2584,23 +2584,27 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
   .sodak-hero-visual .sodak-learning-card {
     right: 8px;
     bottom: 8px;
-    width: min(240px, 68%);
-    padding: 9px 11px 8px;
-    border-radius: 11px;
+    width: min(228px, 68%);
+    padding: 7px 9px 6px;
+    border-radius: 10px;
   }
   .sodak-hero-visual .sodak-learning-top {
-    padding-bottom: 6px;
-    font-size: 7px;
+    padding-bottom: 4px;
+    font-size: 6px;
+    line-height: 1.1;
   }
   .sodak-hero-visual .sodak-learning-row {
-    gap: 6px;
-    padding: 4px 0;
+    gap: 5px;
+    padding: 2px 0;
+    line-height: 1.15;
   }
-  .sodak-hero-visual .sodak-learning-row strong { font-size: 9px; }
+  .sodak-hero-visual .sodak-learning-number { font-size: 7px; }
+  .sodak-hero-visual .sodak-learning-row strong { font-size: 8px; line-height: 1.15; }
   .sodak-hero-visual .sodak-learning-row small { display: none; }
-  .sodak-hero-visual .sodak-learning-check { font-size: 9px; }
+  .sodak-hero-visual .sodak-learning-check { display: none; }
   .sodak-hero-visual .sodak-learning-link {
-    padding-top: 6px;
-    font-size: 9px;
+    padding-top: 4px;
+    font-size: 8px;
+    line-height: 1.15;
   }
 }
