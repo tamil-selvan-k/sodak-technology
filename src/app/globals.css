@@ -2319,3 +2319,49 @@ a:hover .sodak-arrow { transform: translate(2px, -2px); }
 .sodak-planner-note { margin: 10px 0 0; color: #94a3b8; font-size: 9px; line-height: 1.55; }
 @media (max-width: 900px) { .sodak-campus-planner { grid-template-columns: 1fr; gap: 26px; } }
 @media (max-width: 620px) { .sodak-campus-planner { width: calc(100% - 36px); padding: 62px 0; } .sodak-campus-planner-panel { grid-template-columns: 1fr; padding: 13px; } .sodak-planner-summary { padding: 14px; } .sodak-planner-points { grid-template-columns: 1fr; } }
+
+
+/* Keep the campus photograph unobstructed; learning details sit below it. */
+.sodak-hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  min-width: 0;
+}
+.sodak-hero-visual .sodak-hero-photo {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background-position: center;
+}
+.sodak-hero-visual .sodak-visual-wash { display: none; }
+.sodak-hero-visual .sodak-learning-card {
+  position: static;
+  width: 100%;
+  padding: 16px 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0,0,0,.12);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.sodak-hero-visual .sodak-learning-top,
+.sodak-hero-visual .sodak-learning-link { grid-column: 1 / -1; }
+.sodak-hero-visual .sodak-learning-row {
+  align-items: flex-start;
+  padding: 8px 0;
+  gap: 7px;
+}
+.sodak-hero-visual .sodak-learning-check { display: none; }
+.sodak-hero-visual .sodak-learning-link { padding-top: 4px; }
+@media (max-width: 620px) {
+  .sodak-hero-visual .sodak-learning-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 2px;
+  }
+  .sodak-hero-visual .sodak-learning-row { padding: 7px 0; }
+}
