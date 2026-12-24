@@ -6,14 +6,14 @@ import ScrollToTop from '@/components/ui/ScrollToTop'
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="public-site">
       <ScrollToTop />
       <Navbar />
-      <main style={{ paddingTop: 64 }}>
+      <main className="sodak-public-main">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
       <FloatButtons />
-    </>
+    </div>
   )
 }

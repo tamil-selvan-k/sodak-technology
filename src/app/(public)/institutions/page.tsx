@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { listInstitutions } from '@/modules/institutions/institutions.service'
+import CampusPlanner from './_components/CampusPlanner'
 
 export const revalidate = 60
 export const metadata: Metadata = {
@@ -65,6 +66,8 @@ export default async function InstitutionsPage() {
           )}
         </div>
       </section>
+
+      <CampusPlanner />
 
       <div className="cta-gold">
         <div className="container">

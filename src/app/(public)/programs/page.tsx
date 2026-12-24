@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { listPrograms } from '@/modules/programs/programs.service'
+import ProgramExplorer from './ProgramExplorer'
 
 export const revalidate = 60
 
@@ -46,52 +47,33 @@ export default async function ProgramsPage() {
         </div>
       </div>
 
-      {/* Tracks */}
+      {/* Programme discovery */}
       <section className="s-light">
         <div className="container">
           <div className="section-header text-center">
             <p className="section-eyebrow">Training Tracks</p>
-            <h2 className="t-h1 c-heading">Choose Your Path</h2>
-            <p>Each track is designed around what MNCs actually test during campus drives.</p>
+            <h2 className="t-h1 c-heading">Find the right programme</h2>
+            <p>Explore the existing programme areas, compare the available details and follow the path that fits your requirements.</p>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            {TRACKS.map((track) => {
+          <ProgramExplorer programmes={[
+            ...TRACKS.map(track => {
               const program = programs.find(p => p.trackCode === track.code)
-              return (
-                <div key={track.code} className="card card-dark" style={{ display: 'flex', alignItems: 'flex-start', gap: 24, padding: '28px 32px' }}>
-                  <div style={{ width: 56, height: 56, borderRadius: '50%', background: track.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#fff' }}>
-                    {track.icon}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
-                      <h3 className="t-h3 c-white">{program?.title ?? track.label}</h3>
-                    </div>
-                    {program?.summary && <p className="t-body c-muted" style={{ marginBottom: 12 }}>{program.summary}</p>}
-                    <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
-                      <span className="t-sm c-muted" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>{program?.duration ?? track.duration}</span>
-                      <span className="t-sm c-muted" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>{program?.deliveryMode?.replace('_', '-') ?? track.mode}</span>
-                      {program?.targetAudience && <span className="t-sm c-muted" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>{program.targetAudience}</span>}
-                    </div>
-                    {program?.outcomes && (program.outcomes as string[]).length > 0 && (
-                      <div style={{ marginTop: 14 }}>
-                        {(program.outcomes as string[]).slice(0, 2).map((o: string) => (
-                          <p key={o} className="t-sm c-muted" style={{ marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>{o}</p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div style={{ flexShrink: 0 }}>
-                    {program ? (
-                      <Link href={`/programs/${program.slug}`} className="btn btn-gold arrow-link">Details <span className="arrow-icon">→</span></Link>
-                    ) : (
-                      <Link href="/contact" className="btn btn-outline-white arrow-link">Enquire <span className="arrow-icon">→</span></Link>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+              const category = track.code === 'A' || track.code === 'B' ? 'Development' : track.code === 'C' ? 'Data & AI' : track.code === 'D' ? 'Cloud' : track.code === 'E' ? 'Security' : 'Custom'
+              return {
+                code: track.code,
+                name: track.label,
+                category,
+                duration: program?.duration ?? (track.code === '✦' ? '' : track.duration),
+                mode: program?.deliveryMode?.replace('_', '-') ?? (track.code === '✦' ? '' : track.mode),
+                slug: program?.slug,
+                title: program?.title,
+                summary: program?.summary,
+                audience: program?.targetAudience,
+                outcomes: program?.outcomes ?? [],
+                custom: track.code === '✦',
+              }
+            }),
+          ]} />
         </div>
       </section>
 
