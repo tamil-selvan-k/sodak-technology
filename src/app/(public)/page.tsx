@@ -1,25 +1,23 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-
+import CompanyLogos from '@/components/ui/CompanyLogos'
+import FaqAccordion from '@/components/ui/FaqAccordion'
+import StackIcon from '@/components/ui/StackIcon'
+import { listInstitutionNames } from '@/modules/institutions/institutions.service'
 import { listMentors } from '@/modules/mentors/mentors.service'
+import { listPrograms } from '@/modules/programs/programs.service'
 import { listStacks } from '@/modules/stacks/stacks.service'
 import { getSettings } from '@/modules/settings/settings.service'
-import StackIcon from '@/components/ui/StackIcon'
-import MentorCarousel from '@/components/ui/MentorCarousel'
-import HeroReveal from '@/components/ui/HeroReveal'
-import StackCycler from '@/components/ui/StackCycler'
-import type { StackCyclerItem } from '@/components/ui/StackCycler'
-import { ScrollReveal, StaggerContainer } from '@/components/ui/ScrollReveal'
-import CompanyLogos from '@/components/ui/CompanyLogos'
-import StatCounter from '@/components/ui/StatCounter'
-import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Campus Placement Training in Chennai | SODAK Technology',
-  description: 'SODAK Technology delivers hands-on campus placement training for engineering colleges across Tamil Nadu — with certified trainers from TCS, Infosys, Wipro and more.',
+  title: 'Campus Placement Training & Industry Mentors | SODAK Technology',
+  description: 'Prepare students for the hiring process with campus-first training, working-industry mentors, hands-on practice and structured assessments from SODAK Technology.',
   openGraph: {
-    title: 'Campus Placement Training in Chennai | SODAK Technology',
-    description: 'Hands-on placement training delivered inside your campus by working engineers from top MNCs.',
+    title: 'Campus Placement Training | SODAK Technology',
+    description: 'Campus-first technology training designed around real hiring expectations.',
     url: 'https://sodakedutech.in',
     siteName: 'SODAK Technology',
     locale: 'en_IN',
@@ -27,367 +25,353 @@ export const metadata: Metadata = {
   },
 }
 
-const HERO_STACKS: StackCyclerItem[] = [
-  { label: 'Full Stack Web Development', icon: 'web', from: '#60a5fa', to: '#818cf8' },
-  { label: 'Java & Backend Engineering', icon: 'java', from: '#fbbf24', to: '#f97316' },
-  { label: 'Python & Machine Learning', icon: 'python', from: '#34d399', to: '#06b6d4' },
-  { label: 'DevOps & Cloud Computing', icon: 'cloud', from: '#38bdf8', to: '#6366f1' },
-  { label: 'Cybersecurity Training', icon: 'security', from: '#ef4444', to: '#f97316' },
-  { label: 'Campus Placement Prep', icon: 'placement', from: '#a78bfa', to: '#ec4899' },
+const COMPANY_LOGOS = [
+  { name: 'Zoho', logo: '/images/companies/zoho.svg', fallback: '/images/companies/zoho.svg' },
+  { name: 'TCS', logo: '/images/companies/tcs.svg', fallback: '/images/companies/tcs.svg' },
+  { name: 'Deloitte', logo: '/images/companies/deloitte.svg', fallback: '/images/companies/deloitte.svg' },
+  { name: 'Accenture', logo: '/images/companies/accenture.svg', fallback: '/images/companies/accenture.svg' },
+  { name: 'Cognizant', logo: '/images/companies/cognizant.svg', fallback: '/images/companies/cognizant.svg' },
+  { name: 'PayPal', logo: '/images/companies/paypal.svg', fallback: '/images/companies/paypal.svg' },
+  { name: 'Amazon', logo: '/images/companies/amazon.svg', fallback: '/images/companies/amazon.svg' },
+  { name: 'Northern Arc', logo: '/images/companies/northern-arc.svg', fallback: '/images/companies/northern-arc.svg' },
 ]
 
-
-const REVIEWS = [
-  { name: 'Harini S.', college: 'Anna University', text: 'Placed at TCS within 2 months of the training. The mock interviews were incredibly realistic.', stars: 5 },
-  { name: 'Karthik R.', college: 'SRM Institute', text: 'The Java bootcamp was intense — exactly what you need to crack product company interviews.', stars: 5 },
-  { name: 'Meena P.', college: 'VIT Chennai', text: 'SODAK trainers have real industry exposure. Not just theory — real project experience.', stars: 5 },
-  { name: 'Arun T.', college: 'PSG Tech', text: 'The cybersecurity track prepared me for CEH. Got placed at Wipro Cyber Security division.', stars: 5 },
-  { name: 'Divya L.', college: 'Sathyabama University', text: 'Cloud fundamentals taught here were way ahead of what we covered in college.', stars: 5 },
-  { name: 'Rahul G.', college: 'KCG College', text: 'Excellent trainers. The hands-on labs made all the difference during the placement drive.', stars: 5 },
+const DELIVERY_STEPS = [
+  { number: '01', title: 'Understand the campus', description: 'Align the programme with the cohort, academic calendar and roles students are targeting.' },
+  { number: '02', title: 'Learn with practitioners', description: 'Work through concepts with trainers who bring current industry experience into the classroom.' },
+  { number: '03', title: 'Build through practice', description: 'Apply ideas through guided labs, coding exercises and practical assignments.' },
+  { number: '04', title: 'Review readiness', description: 'Use assessments and feedback to identify strengths and the next areas to improve.' },
 ]
 
+const PLATFORM_TOOLS = [
+  { number: '01', title: 'SODAK LMS', description: 'Structured learning paths, lesson material and progress tracking.', href: '/platform/lms', label: 'Explore LMS' },
+  { number: '02', title: 'SODAK CTF', description: 'Hands-on cybersecurity challenges that turn concepts into practice.', href: '/platform/ctf', label: 'Explore CTF' },
+  { number: '03', title: 'Assessment Engine', description: 'A structured environment for aptitude and coding practice.', href: '/platform/assessments', label: 'Explore assessments' },
+]
 
-export const revalidate = 60
+const FAQ_ITEMS = [
+  {
+    question: 'Who does SODAK work with?',
+    answer: 'SODAK works with colleges and student cohorts on placement preparation, technology training, practical learning programmes and related learning support.',
+  },
+  {
+    question: 'Can a programme be adapted to our campus calendar?',
+    answer: 'Yes. Share your cohort, target skills and preferred timeline through the enquiry form. The team can discuss a programme structure and delivery plan with your institution.',
+  },
+  {
+    question: 'Where can students explore individual learning options?',
+    answer: 'Students can browse the courses and training stacks, explore mentor profiles, and use the platform pages to understand the available learning tools.',
+  },
+  {
+    question: 'Can we request a campus discussion or demo?',
+    answer: 'Yes. Use the campus programme enquiry path and include your institution, cohort size and areas of interest so the team has useful context before reaching out.',
+  },
+]
+
+function getPositiveNumber(value: unknown): number | null {
+  const parsed = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+}
 
 export default async function HomePage() {
-  const [mentorsResult, stacksResult, settings] = await Promise.all([
-    listMentors({ isPublished: true, perPage: 12 }).catch(() => ({ data: [], pagination: { total: 0, page: 1, perPage: 12, pages: 0 } })),
+  const [mentorsResult, stacksResult, programsResult, institutionsResult, settings] = await Promise.all([
+    listMentors({ isPublished: true, perPage: 4 }).catch(() => ({ data: [], pagination: { total: 0, page: 1, perPage: 4, pages: 0 } })),
     listStacks().catch(() => []),
+    listPrograms({ perPage: 4 }).catch(() => ({ data: [], pagination: { total: 0, page: 1, perPage: 4, pages: 0 } })),
+    listInstitutionNames({ showOnHome: true, perPage: 4 }).catch(() => ({ data: [], pagination: { total: 0, page: 1, perPage: 4, pages: 0 } })),
     getSettings().catch(() => null),
   ])
 
   const mentors = mentorsResult.data ?? []
-  const stacks   = Array.isArray(stacksResult) ? stacksResult : []
+  const stacks = Array.isArray(stacksResult) ? stacksResult : []
+  const programs = programsResult.data ?? []
+  const institutions = institutionsResult.data ?? []
+  const stats = (settings?.stats ?? null) as Record<string, unknown> | null
 
-  const rawAboutImages = (settings as (typeof settings & { aboutImages?: unknown }) | null)?.aboutImages
-  const aboutCarouselImages: string[] = (
-    Array.isArray(rawAboutImages) ? rawAboutImages : []
-  ).filter((u): u is string => typeof u === 'string' && u.length > 0)
-  if (!aboutCarouselImages.length && settings?.aboutImageUrl) {
-    aboutCarouselImages.push(settings.aboutImageUrl)
-  }
-  const ABOUT_FALLBACK = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800'
-  if (!aboutCarouselImages.length) aboutCarouselImages.push(ABOUT_FALLBACK)
+  const visibleStats = [
+    getPositiveNumber(stats?.trainers) ? { value: getPositiveNumber(stats?.trainers)!.toLocaleString('en-IN') + '+', label: 'Industry trainers' } : null,
+    getPositiveNumber(stats?.studentsTrained) ? { value: getPositiveNumber(stats?.studentsTrained)!.toLocaleString('en-IN') + '+', label: 'Students trained' } : null,
+    mentorsResult.pagination.total > 0 ? { value: mentorsResult.pagination.total.toLocaleString('en-IN'), label: 'Published mentors' } : null,
+  ].filter((item): item is { value: string; label: string } => item !== null)
+
+  const heroHeadline = settings?.heroHeadline?.trim() || 'Build career-ready skills, right on campus.'
+  const heroSubhead = settings?.heroSubhead?.trim() || 'Practical technology programmes, industry-informed trainers and structured placement preparation—designed around the needs of your students.'
 
   return (
     <>
-      {/* ── Hero ── */}
-      <section className="home-hero">
-        <div className="hero-center">
-          <HeroReveal delay={0}>
-            <h1 className="hero-headline">
-              {settings?.heroHeadline ?? 'Launch Your Tech Career'}
-            </h1>
-          </HeroReveal>
-          <HeroReveal delay={0.15}>
-            <p className="hero-subtitle">
-              {settings?.heroSubhead ?? 'Expert-led campus placement training for engineering students across Tamil Nadu'}
-            </p>
-          </HeroReveal>
-          <HeroReveal delay={0.25}>
-            <StackCycler items={HERO_STACKS} />
-          </HeroReveal>
-          <HeroReveal delay={0.35}>
-            <div className="hero-ctas">
-              <Link href="/programs" className="btn hero-btn-primary btn-lg">Explore Programs</Link>
-              <Link href="/contact" className="btn hero-btn-secondary btn-lg">Book a Visit</Link>
+      <section className="sodak-hero" aria-labelledby="sodak-hero-title">
+        <div className="container sodak-hero-grid">
+          <div className="sodak-hero-copy">
+            <p className="sodak-kicker"><span className="sodak-kicker-dot" /> CAMPUS TRAINING · INDUSTRY-LED LEARNING</p>
+            <h1 id="sodak-hero-title">{heroHeadline}</h1>
+            <p className="sodak-hero-description">{heroSubhead}</p>
+            <div className="sodak-hero-actions">
+              <Link href="/contact?role=TPO" className="sodak-button sodak-button-primary">
+                Plan a campus programme <span aria-hidden="true">↗</span>
+              </Link>
+              <Link href="/programs" className="sodak-button sodak-button-secondary">
+                Explore programmes <span aria-hidden="true">→</span>
+              </Link>
             </div>
-          </HeroReveal>
-          <HeroReveal delay={0.45}>
-            <div className="hero-trust">
-              <span>Free demo class</span>
-              <span>No registration fee</span>
+            <div className="sodak-hero-assurances" aria-label="Programme approach">
+              <span><i aria-hidden="true">✓</i> Campus-first delivery</span>
+              <span><i aria-hidden="true">✓</i> Practitioner-led sessions</span>
+              <span><i aria-hidden="true">✓</i> Practice over slides</span>
             </div>
-          </HeroReveal>
+          </div>
+
+          <div className="sodak-hero-visual">
+            <div className="sodak-hero-photo" role="img" aria-label="A collaborative technology learning environment" />
+            <div className="sodak-hero-visual-shade" />
+            <div className="sodak-hero-note sodak-hero-note-top">
+              <span className="sodak-note-icon" aria-hidden="true">↗</span>
+              <span><strong>Designed around the campus</strong><small>Learning that fits the cohort</small></span>
+            </div>
+            <div className="sodak-hero-program-card">
+              <div className="sodak-hero-card-heading">
+                <span>THE SODAK APPROACH</span>
+                <span className="sodak-live-dot" aria-hidden="true" />
+              </div>
+              <div className="sodak-hero-card-row"><span className="sodak-card-step">01</span><span><strong>Learn</strong><small>Industry-led instruction</small></span><b>✓</b></div>
+              <div className="sodak-hero-card-row"><span className="sodak-card-step">02</span><span><strong>Build</strong><small>Guided hands-on practice</small></span><b>✓</b></div>
+              <div className="sodak-hero-card-row"><span className="sodak-card-step">03</span><span><strong>Prepare</strong><small>Feedback and readiness review</small></span><b>✓</b></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── Companies Marquee ── */}
-      <section className="companies-section" style={{ padding: '60px 0 40px', background: '#f8fafc' }}>
-        <div className="container text-center" style={{ marginBottom: 32 }}>
-          <p className="section-eyebrow">Our Mentors</p>
-          <h2 className="t-h2 c-heading" style={{ marginBottom: 0 }}>Top Companies Our Mentors Working In</h2>
-        </div>
-        <CompanyLogos companies={[
-          { name: 'Zoho', logo: '/images/companies/zoho.svg', fallback: '/images/companies/zoho.svg' },
-          { name: 'TCS', logo: '/images/companies/tcs.svg', fallback: '/images/companies/tcs.svg' },
-          { name: 'Deloitte', logo: '/images/companies/deloitte.svg', fallback: '/images/companies/deloitte.svg' },
-          { name: 'Accenture', logo: '/images/companies/accenture.svg', fallback: '/images/companies/accenture.svg' },
-          { name: 'Cognizant', logo: '/images/companies/cognizant.svg', fallback: '/images/companies/cognizant.svg' },
-          { name: 'PayPal', logo: '/images/companies/paypal.svg', fallback: '/images/companies/paypal.svg' },
-          { name: 'Amazon', logo: '/images/companies/amazon.svg', fallback: '/images/companies/amazon.svg' },
-          { name: 'Northern Arc', logo: '/images/companies/northern-arc.svg', fallback: '/images/companies/northern-arc.svg' },
-        ]} />
-      </section>
+      {visibleStats.length > 0 && (
+        <section className="sodak-proof-band" aria-label="SODAK at a glance">
+          <div className="container sodak-proof-grid">
+            <div className="sodak-proof-intro">
+              <span className="sodak-eyebrow">A campus-first partner</span>
+              <strong>Built around practical learning.</strong>
+            </div>
+            {visibleStats.map(stat => (
+              <div className="sodak-proof-stat" key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* ── Who We Are ── */}
-      <section className="who-section">
+      <section className="sodak-section sodak-section-compact sodak-logo-section">
         <div className="container">
-          <ScrollReveal>
-            <div className="who-grid">
-              {/* Left column — text */}
+          <div className="sodak-logo-heading">
+            <span className="sodak-eyebrow">Industry perspective</span>
+            <p>Companies represented across our trainer network</p>
+          </div>
+          <CompanyLogos companies={COMPANY_LOGOS} />
+        </div>
+      </section>
+
+      <section className="sodak-section sodak-section-soft" aria-labelledby="sodak-audience-title">
+        <div className="container">
+          <div className="sodak-section-heading sodak-section-heading-split">
+            <div>
+              <span className="sodak-eyebrow">One learning ecosystem</span>
+              <h2 id="sodak-audience-title">The right support for every stage of the campus journey.</h2>
+            </div>
+            <p>From planning a campus-wide programme to finding the next skill to learn, SODAK brings the people, practice and tools together.</p>
+          </div>
+          <div className="sodak-audience-grid">
+            <article className="sodak-audience-card sodak-audience-institutions">
+              <div className="sodak-audience-icon" aria-hidden="true">⌂</div>
+              <span className="sodak-card-eyebrow">FOR COLLEGES & INSTITUTIONS</span>
+              <h3>Make placement preparation part of the campus experience.</h3>
+              <p>Plan structured training around your students, academic calendar and target roles—with a clear path from first discussion to delivery.</p>
+              <Link href="/contact?role=TPO" className="sodak-text-link">Discuss a campus programme <span aria-hidden="true">↗</span></Link>
+            </article>
+            <article className="sodak-audience-card sodak-audience-learners">
+              <div className="sodak-audience-icon" aria-hidden="true">⌘</div>
+              <span className="sodak-card-eyebrow">FOR STUDENTS & LEARNERS</span>
+              <h3>Move from knowing the concepts to applying them.</h3>
+              <p>Explore technology tracks, learn with experienced trainers, connect with mentors and practise with learning tools.</p>
+              <Link href="/courses" className="sodak-text-link">Explore learning options <span aria-hidden="true">↗</span></Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="sodak-section" aria-labelledby="sodak-method-title">
+        <div className="container">
+          <div className="sodak-section-heading sodak-section-heading-center">
+            <span className="sodak-eyebrow">How we work</span>
+            <h2 id="sodak-method-title">A learning journey with a clear direction.</h2>
+            <p>Every stage should lead to something students can understand, practise, build or improve.</p>
+          </div>
+          <div className="sodak-process-grid">
+            {DELIVERY_STEPS.map((step, index) => (
+              <article className="sodak-process-card" key={step.number}>
+                <div className="sodak-process-top"><span>{step.number}</span>{index < DELIVERY_STEPS.length - 1 && <i aria-hidden="true" />}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {programs.length > 0 && (
+        <section className="sodak-section sodak-section-bluewash" aria-labelledby="sodak-programs-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
               <div>
-                <p style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase' as const,
-                  color: '#2563EB',
-                  marginBottom: 12,
-                }}>
-                  Who We Are
-                </p>
-                <h2 style={{
-                  fontFamily: 'var(--font-plus-jakarta), sans-serif',
-                  fontSize: 'clamp(1.4rem, 2.8vw, 2.2rem)',
-                  fontWeight: 700,
-                  lineHeight: 1.18,
-                  color: '#172554',
-                  margin: '0 0 18px',
-                }}>
-                  From a Campus Coaching Unit to Chennai&apos;s Most Trusted Placement Partner
-                </h2>
-                <p style={{
-                  fontFamily: 'var(--font-inter), sans-serif',
-                  fontSize: 15,
-                  lineHeight: 1.75,
-                  color: '#334155',
-                  margin: '0 0 4px',
-                }}>
-                  Founded in 2024 by engineers who had been through the campus placement grind, SODAK Technology trains with working engineers as trainers — every one of them currently employed at the companies your students aspire to join.
-                </p>
-
-                {/* Stats */}
-                {(() => {
-                  const stats = settings?.stats as Record<string, unknown> | null
-                  const rawTrainers = Number(stats?.trainers)
-                  const trainers = Number.isFinite(rawTrainers) ? rawTrainers : 30
-                  const rawStudents = Number(stats?.studentsTrained)
-                  const studentsTrained = Number.isFinite(rawStudents) ? rawStudents : 3000
-                  return (
-                <div className="who-stats-row">
-                  {[
-                    { value: trainers, suffix: '+', label: 'No. of Trainers' },
-                    { value: studentsTrained, suffix: '+', label: 'Students Trained' },
-                  ].map(s => (
-                    <div key={s.label} className="who-stat">
-                      <div className="who-stat-value">
-                        <StatCounter value={s.value} suffix={s.suffix} />
-                      </div>
-                      <div className="who-stat-label">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-                  )
-                })()}
-
-                {/* CTA */}
-                <Link href="/about" className="btn btn-ghost arrow-link" style={{ marginTop: 4 }}>
-                  Learn More About Us <span className="arrow-icon">→</span>
+                <span className="sodak-eyebrow">Programme pathways</span>
+                <h2 id="sodak-programs-title">Explore learning built around real technology work.</h2>
+              </div>
+              <Link href="/programs" className="sodak-text-link">View all programmes <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="sodak-program-grid">
+              {programs.slice(0, 4).map((program, index) => (
+                <Link href={'/programs/' + encodeURIComponent(program.slug)} className="sodak-program-card" key={program.id}>
+                  <div className="sodak-program-card-top"><span>0{index + 1}</span><span aria-hidden="true">↗</span></div>
+                  <h3>{program.title}</h3>
+                  {program.summary && <p>{program.summary}</p>}
+                  <div className="sodak-program-meta">
+                    {program.duration && <span>{program.duration}</span>}
+                    {program.deliveryMode && <span>{program.deliveryMode.replace(/_/g, ' ')}</span>}
+                  </div>
+                  <span className="sodak-program-link">Programme details <span aria-hidden="true">→</span></span>
                 </Link>
-              </div>
-
-              {/* Right column — spotlight carousel */}
-              <SpotlightCarousel images={aboutCarouselImages} />
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── Institution Marquee (hidden) ── */}
-
-      {/* ── Mentors Carousel ── */}
-      {mentors.length > 0 && (
-        <section className="mentor-marquee-section" id="mentors" aria-labelledby="mentor-heading">
-          <div className="container">
-            <ScrollReveal>
-              <div className="section-header text-center">
-                <p className="section-eyebrow">Our industry mentors</p>
-                <h2 className="t-h2 c-heading" id="mentor-heading">Learn from Industry Leaders</h2>
-                <p>Working professionals who bring real-world experience into every learning session.</p>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          <MentorCarousel mentors={mentors} />
-
-          <ScrollReveal delay={0.35}>
-            <div className="container text-center" style={{ marginTop: 32 }}>
-              <Link href="/mentors" className="btn btn-outline-white arrow-link">Explore all mentors <span className="arrow-icon">→</span></Link>
-            </div>
-          </ScrollReveal>
-        </section>
-      )}
-
-      {/* ── Technology Stacks ── */}
-      {stacks.length > 0 && (
-        <section className="s-alt">
-          <div className="container">
-            <div className="section-header text-center">
-              <p className="section-eyebrow">What We Teach</p>
-              <h2 className="t-h2 c-heading">Industry-Relevant Technology Stacks</h2>
-              <p className="dark" style={{ margin: '10px auto 0', maxWidth: 600 }}>
-                From full stack web to cybersecurity — our programs are built around what companies actually hire for.
-              </p>
-            </div>
-            <StaggerContainer style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 20, marginTop: 36 }}>
-              {stacks.slice(0, 6).map(stack => (
-                <ScrollReveal key={stack.id}>
-                  <Link href={`/training/${stack.slug}`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                    <div className="teach-card">
-                      <div className="teach-icon" style={{ color: stack.colorToken ?? '#2563eb' }}>
-                        <StackIcon slug={stack.slug} size={26} />
-                      </div>
-                      <p className="teach-title">{stack.name}</p>
-                      <p className="teach-desc">{stack.summary}</p>
-                      <div className="teach-tags">
-                        {(stack.technologies ?? []).slice(0, 4).map((tech: { name: string; logoUrl: string | null; displayOrder: number }) => (
-                          <span key={tech.name} className="badge">{tech.name}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
-                </ScrollReveal>
               ))}
-            </StaggerContainer>
-            <div className="text-center" style={{ marginTop: 36 }}>
-              <Link href="/training" className="btn btn-ghost arrow-link">View All Stacks <span className="arrow-icon">→</span></Link>
             </div>
           </div>
         </section>
       )}
 
-      {/* ── Partner Institutions (hidden) ── */}
-
-      {/* ── Programs ── */}
-      <section className="s-light">
-        <div className="container">
-          <div className="section-header text-center">
-            <p className="section-eyebrow">Our Programs</p>
-            <h2 className="t-h2 c-heading">Placement Training Tracks</h2>
-            <p className="dark" style={{ margin: '10px auto 0', maxWidth: 560 }}>
-              Five structured tracks and a custom option — designed to fit any campus placement requirement.
-            </p>
-          </div>
-          <StaggerContainer style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20, marginTop: 40 }}>
-            {[
-              { label:'Full Stack Web', icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>, color:'#3b82f6', href:'/programs' },
-              { label:'Java & Backend', icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>, color:'#f97316', href:'/programs' },
-              { label:'Python & ML',    icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>, color:'#eab308', href:'/programs' },
-              { label:'DevOps & Cloud', icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>, color:'#6366f1', href:'/programs' },
-              { label:'Cybersecurity',  icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>, color:'#ef4444', href:'/programs' },
-              { label:'Custom Program', icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>, color:'#22c55e', href:'/contact'  },
-            ].map(p => (
-              <ScrollReveal key={p.label}>
-                <Link href={p.href} style={{ textDecoration: 'none' }}>
-                  <div className="card card-light" style={{ textAlign: 'center', padding: '32px 20px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}>
-                      <div className="icon-box" style={{ margin: '0 auto' }}>{p.icon}</div>
-                    </div>
-                    <p className="t-card c-heading">{p.label}</p>
-                  </div>
+      {stacks.length > 0 && (
+        <section className="sodak-section" aria-labelledby="sodak-stacks-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
+              <div>
+                <span className="sodak-eyebrow">Technology pathways</span>
+                <h2 id="sodak-stacks-title">Skills that connect learning to practical work.</h2>
+              </div>
+              <Link href="/training" className="sodak-text-link">Browse all training stacks <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="sodak-stack-grid">
+              {stacks.slice(0, 6).map(stack => (
+                <Link href={'/training/' + encodeURIComponent(stack.slug)} className="sodak-stack-card" key={stack.id}>
+                  <span className="sodak-stack-icon" style={{ color: stack.colorToken ?? '#2563eb' }}>
+                    <StackIcon slug={stack.slug} size={28} />
+                  </span>
+                  <span className="sodak-stack-copy">
+                    <strong>{stack.name}</strong>
+                    <small>{stack.summary}</small>
+                    <span className="sodak-stack-tags">{(stack.technologies ?? []).slice(0, 3).map((tech: { name: string }) => tech.name).join(' · ')}</span>
+                  </span>
+                  <span className="sodak-stack-arrow" aria-hidden="true">↗</span>
                 </Link>
-              </ScrollReveal>
-            ))}
-          </StaggerContainer>
-          <div className="text-center" style={{ marginTop: 36 }}>
-            <Link href="/programs" className="btn btn-ghost arrow-link">View Full Curriculum <span className="arrow-icon">→</span></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonial ── */}
-      <section className="s-dark">
-        <div className="container text-center" style={{ maxWidth: 780, margin: '0 auto' }}>
-          <p className="section-eyebrow text-center">Student Success</p>
-          <blockquote className="t-lg c-heading" style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.5, margin: '20px 0 28px', fontStyle: 'italic' }}>
-            &ldquo;SODAK Technology&apos;s placement training changed my life. Three months after the bootcamp I got placed at Infosys — the mock interviews here were harder than the real thing!&rdquo;
-          </blockquote>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center' }}>
-            <div className="avatar avatar-md" style={{ background: '#eff6ff', color: '#2563eb', fontSize: 18 }}>S</div>
-            <div style={{ textAlign: 'left' }}>
-              <p className="t-sm c-heading fw-600">Sivapriya N.</p>
-              <p className="t-micro c-muted">Placed at Infosys · SRM Institute of Technology</p>
+              ))}
             </div>
           </div>
+        </section>
+      )}
+
+      <section className="sodak-platform-section" aria-labelledby="sodak-platform-title">
+        <div className="container sodak-platform-layout">
+          <div className="sodak-platform-copy">
+            <span className="sodak-eyebrow sodak-eyebrow-light">The SODAK ecosystem</span>
+            <h2 id="sodak-platform-title">Learning should continue beyond the classroom.</h2>
+            <p>Purpose-built learning tools support structured study, hands-on practice and progress review alongside training.</p>
+            <Link href="/platform" className="sodak-button sodak-button-white">Discover the platform <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="sodak-platform-tools">
+            {PLATFORM_TOOLS.map(tool => (
+              <Link href={tool.href} className="sodak-platform-tool" key={tool.number}>
+                <span className="sodak-platform-tool-number">{tool.number}</span>
+                <span className="sodak-platform-tool-copy"><strong>{tool.title}</strong><small>{tool.description}</small><em>{tool.label} ↗</em></span>
+                <span className="sodak-platform-tool-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── Platform ── */}
-      <section className="s-alt">
-        <div className="container">
-          <div className="section-header text-center">
-            <p className="section-eyebrow">The Platform</p>
-            <h2 className="t-h2 c-heading">Tools Built for Campus Placement</h2>
-            <p className="dark" style={{ margin: '10px auto 0', maxWidth: 560 }}>
-              Our proprietary tools are designed to assess, practice, and certify students for industry roles.
-            </p>
+      {institutions.length > 0 && (
+        <section className="sodak-section" aria-labelledby="sodak-institutions-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
+              <div>
+                <span className="sodak-eyebrow">Our campus network</span>
+                <h2 id="sodak-institutions-title">Learning partnerships, built institution by institution.</h2>
+              </div>
+              <Link href="/institutions" className="sodak-text-link">View institutions <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="sodak-institution-grid">
+              {institutions.map(institution => (
+                <Link href={'/institutions/' + encodeURIComponent(institution.slug)} className="sodak-institution-card" key={institution.id}>
+                  <span className="sodak-institution-mark">
+                    {institution.logoPermission && institution.logoUrl ? (
+                      <Image src={institution.logoUrl} alt="" width={54} height={54} sizes="54px" />
+                    ) : <span aria-hidden="true">⌂</span>}
+                  </span>
+                  <span className="sodak-institution-copy"><strong>{institution.name}</strong><small>{[institution.city, institution.state].filter(Boolean).join(', ') || 'Institution profile'}</small></span>
+                  <span className="sodak-institution-arrow" aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <StaggerContainer className="platform-grid">
-            {[
-              { icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>, title:'SODAK LMS', desc:'Structured learning paths with video lessons, quizzes, and progress tracking.', href:'/platform/lms' },
-              { icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>, title:'SODAK CTF', desc:'Capture-the-Flag competitions to build practical cybersecurity skills.', href:'/platform/ctf' },
-              { icon: <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>, title:'Assessment Engine', desc:'AI-proctored aptitude and coding tests mirroring company formats.', href:'/platform/assessments' },
-            ].map(p => (
-              <ScrollReveal key={p.title} className="h-full">
-                <Link href={p.href} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                  <div className="card card-light" style={{ height: '100%', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
-                    <div style={{ display: 'flex', marginBottom: 14 }}>
-                      <div className="icon-box">{p.icon}</div>
-                    </div>
-                    <p className="t-h3 c-heading" style={{ marginBottom: 8 }}>{p.title}</p>
-                    <div style={{ flex: 1 }}><p className="t-sm c-body">{p.desc}</p></div>
-                    <p className="t-sm arrow-link" style={{ color: '#2563eb', fontWeight: 600, marginTop: 14 }}>Learn more <span className="arrow-icon">→</span></p>
+        </section>
+      )}
+
+      {mentors.length > 0 && (
+        <section className="sodak-section sodak-section-soft" aria-labelledby="sodak-mentors-title">
+          <div className="container">
+            <div className="sodak-section-heading sodak-section-heading-split">
+              <div>
+                <span className="sodak-eyebrow">People behind the learning</span>
+                <h2 id="sodak-mentors-title">Learn with people who know the work.</h2>
+              </div>
+              <Link href="/mentors" className="sodak-text-link">Meet all mentors <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="sodak-mentor-grid">
+              {mentors.slice(0, 4).map(mentor => (
+                <Link href={'/mentors/' + encodeURIComponent(mentor.slug)} className="sodak-mentor-card" key={mentor.id}>
+                  <div className="sodak-mentor-image">
+                    {mentor.photoUrl ? (
+                      <Image src={mentor.photoUrl} alt={mentor.name} width={320} height={240} sizes="(max-width: 700px) 100vw, 25vw" />
+                    ) : <span aria-hidden="true">{mentor.name.charAt(0)}</span>}
+                  </div>
+                  <div className="sodak-mentor-details">
+                    <strong>{mentor.name}</strong>
+                    <span>{mentor.designation || 'Industry mentor'}</span>
+                    {mentor.currentCompany && <small>{mentor.currentCompany}</small>}
+                    <div className="sodak-mentor-tags">{((mentor.expertiseTags ?? []) as string[]).slice(0, 3).map(tag => <i key={tag}>{tag}</i>)}</div>
+                    <span className="sodak-mentor-link">View profile <span aria-hidden="true">↗</span></span>
                   </div>
                 </Link>
-              </ScrollReveal>
-            ))}
-          </StaggerContainer>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="sodak-section sodak-faq-section" aria-labelledby="sodak-faq-title">
+        <div className="container sodak-faq-layout">
+          <div className="sodak-faq-intro">
+            <span className="sodak-eyebrow">A few useful answers</span>
+            <h2 id="sodak-faq-title">Good decisions start with clear information.</h2>
+            <p>For campus-specific requirements, the SODAK team can help map the right next step.</p>
+            <Link href="/contact" className="sodak-text-link">Ask a question <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="sodak-faq-content"><FaqAccordion items={FAQ_ITEMS} light /></div>
         </div>
       </section>
 
-      {/* ── Reviews Marquee ── */}
-      <section className="s-light" style={{ overflow: 'hidden', padding: '48px 0' }}>
-        <div className="container text-center" style={{ paddingBottom: 0 }}>
-          <p className="section-eyebrow">Student Reviews</p>
-          <h2 className="t-h2 c-heading" style={{ marginBottom: 32 }}>What Students Say</h2>
-        </div>
-        <div className="marquee-wrap">
-          <div className="marquee-track mt-2">
-            {[...REVIEWS, ...REVIEWS].map((r, i) => (
-              <div key={i} className="review-card">
-                <div className="review-stars">{'★'.repeat(r.stars)}</div>
-                <p className="t-sm c-muted" style={{ margin: '10px 0 12px' }}>&ldquo;{r.text}&rdquo;</p>
-                <p className="t-sm c-heading fw-600">{r.name}</p>
-                <p className="t-micro c-muted">{r.college}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="marquee-wrap">
-          <div className="marquee-track-reverse mt-5">
-            {[...REVIEWS.slice().reverse(), ...REVIEWS.slice().reverse()].map((r, i) => (
-              <div key={i} className="review-card">
-                <div className="review-stars">{'★'.repeat(r.stars)}</div>
-                <p className="t-sm c-muted" style={{ margin: '10px 0 12px' }}>&ldquo;{r.text}&rdquo;</p>
-                <p className="t-sm c-heading fw-600">{r.name}</p>
-                <p className="t-micro c-muted">{r.college}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <div className="cta-gold">
-        <div className="container">
+      <section className="sodak-final-cta">
+        <div className="container sodak-final-cta-inner">
           <div>
-            <h2>Ready to Transform Your Campus Placements?</h2>
-            <p>Book a free demo session — we come to your campus. No commitments.</p>
+            <span className="sodak-eyebrow sodak-eyebrow-light">Start a conversation</span>
+            <h2>Let’s make the next campus learning programme count.</h2>
+            <p>Share your institution’s goals and we’ll take the discussion from there.</p>
           </div>
-          <Link href="/contact" className="btn-cta arrow-link">Book a Free Demo <span className="arrow-icon">→</span></Link>
+          <Link href="/contact?role=TPO" className="sodak-button sodak-button-white">Plan a campus programme <span aria-hidden="true">↗</span></Link>
         </div>
-      </div>
+      </section>
     </>
   )
 }
