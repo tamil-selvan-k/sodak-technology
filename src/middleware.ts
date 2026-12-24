@@ -7,7 +7,7 @@ import { authConfig } from './auth.config'
 // This keeps cookie naming, secure-cookie selection, JWE decoding and session
 // interpretation aligned with auth() in Server Components.
 const { auth } = NextAuth(authConfig)
-const authMiddleware = auth(() => NextResponse.next())
+const authMiddleware = auth((_req, _event: NextFetchEvent) => NextResponse.next())
 
 export async function middleware(req: NextRequest, event: NextFetchEvent) {
   const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
