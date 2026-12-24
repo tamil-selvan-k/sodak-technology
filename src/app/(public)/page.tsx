@@ -4,6 +4,7 @@ import Link from 'next/link'
 import CompanyLogos from '@/components/ui/CompanyLogos'
 import FaqAccordion from '@/components/ui/FaqAccordion'
 import StackIcon from '@/components/ui/StackIcon'
+import SpotlightCarousel from '@/components/ui/SpotlightCarousel'
 import { listInstitutionNames } from '@/modules/institutions/institutions.service'
 import { listMentors } from '@/modules/mentors/mentors.service'
 import { listPrograms } from '@/modules/programs/programs.service'
@@ -93,6 +94,14 @@ export default async function HomePage() {
     getPositiveNumber(stats?.studentsTrained) ? { value: getPositiveNumber(stats?.studentsTrained)!.toLocaleString('en-IN') + '+', label: 'Students trained' } : null,
     mentorsResult.pagination.total > 0 ? { value: mentorsResult.pagination.total.toLocaleString('en-IN'), label: 'Published mentors' } : null,
   ].filter((item): item is { value: string; label: string } => item !== null)
+
+  const rawLearningImages = (settings as (typeof settings & { aboutImages?: unknown }) | null)?.aboutImages
+  const learningImages: string[] = (
+    Array.isArray(rawLearningImages) ? rawLearningImages : []
+  ).filter((url): url is string => typeof url === 'string' && url.trim().length > 0)
+  if (!learningImages.length && settings?.aboutImageUrl?.trim()) {
+    learningImages.push(settings.aboutImageUrl.trim())
+  }
 
   const heroHeadline = settings?.heroHeadline?.trim() || 'Build career-ready skills, right on campus.'
   const heroSubhead = settings?.heroSubhead?.trim() || 'Practical technology programmes, industry-informed trainers and structured placement preparation—designed around the needs of your students.'
@@ -213,6 +222,25 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {learningImages.length > 0 && (
+        <section className="sodak-section sodak-section-soft sodak-learning-story" aria-labelledby="sodak-learning-story-title">
+          <div className="container sodak-learning-story-grid">
+            <div className="sodak-learning-story-copy">
+              <span className="sodak-eyebrow">Learning in action</span>
+              <h2 id="sodak-learning-story-title">The classroom is only the beginning.</h2>
+              <p>
+                SODAK’s campus programmes are designed to move students from guided learning into practical work.
+                Explore the learning moments and environments shared by the SODAK team.
+              </p>
+              <Link href="/gallery" className="sodak-text-link">Explore the gallery <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="sodak-learning-story-media">
+              <SpotlightCarousel images={learningImages} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {programs.length > 0 && (
         <section className="sodak-section sodak-section-bluewash" aria-labelledby="sodak-programs-title">
