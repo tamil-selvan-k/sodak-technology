@@ -63,6 +63,8 @@ export default function Navbar() {
     function handlePointerDown(event: PointerEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setOpenMenu(null)
+        setMobileOpen(false)
+        setMobileGroup(null)
       }
     }
     function handleKeyDown(event: KeyboardEvent) {
@@ -72,11 +74,20 @@ export default function Navbar() {
         setMobileGroup(null)
       }
     }
+    function handleResize() {
+      if (window.innerWidth > 900) {
+        setMobileOpen(false)
+        setMobileGroup(null)
+      }
+      setOpenMenu(null)
+    }
     document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize)
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown)
       document.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 
