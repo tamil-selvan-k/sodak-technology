@@ -3,6 +3,7 @@
   "buildCommand": "prisma generate && next build",
   "installCommand": "pnpm install --frozen-lockfile",
   "git": {
-    "deploymentEnabled": false
-  }
+    "deploymentEnabled": true
+  },
+  "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"feat/sodak-blue-saas-redesign\" ]; then exit 1; else exit 0; fi"
 } 

@@ -16,11 +16,14 @@ export default function EnquiryForm() {
   const [loading, setLoading] = useState(false)
   const [status, setStatus]   = useState<'idle' | 'success' | 'error'>('idle')
   const [errMsg, setErrMsg]   = useState('')
+  const [message, setMessage] = useState('')
   const utmRef = useRef<Record<string, string>>({})
 
   // Capture UTM params + referrer once on mount
   useEffect(() => {
     const p = new URLSearchParams(window.location.search)
+    const prefilledMessage = p.get('message')
+    if (prefilledMessage) setMessage(prefilledMessage)
     utmRef.current = {
       utm_source:   p.get('utm_source')   ?? '',
       utm_medium:   p.get('utm_medium')   ?? '',
@@ -31,6 +34,7 @@ export default function EnquiryForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!e.currentTarget.reportValidity()) return
     setLoading(true)
     setErrMsg('')
 
@@ -67,7 +71,7 @@ export default function EnquiryForm() {
 
   if (status === 'success') {
     return (
-      <div className="form-card text-center" style={{ padding: '60px 36px' }}>
+      <div className="form-card text-center" role="status" aria-live="polite" style={{ padding: '60px 36px' }}>
         <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
         <h3 className="t-h3 c-heading" style={{ marginBottom: 8 }}>Message sent!</h3>
         <p className="t-sm c-body">We&apos;ll get back to you within 24 hours on working days. Check your inbox for a confirmation.</p>
@@ -151,12 +155,14 @@ export default function EnquiryForm() {
           id="enq-message" name="message" rows={5} required
           className="form-input"
           style={{ resize: 'vertical', minHeight: 120 }}
+          value={message}
+          onChange={event => setMessage(event.target.value)}
           placeholder="Tell us what you need — program, batch size, timeline, or anything else…"
         />
       </div>
 
       {errMsg && (
-        <p style={{ color: '#ef4444', fontSize: 13, marginTop: 4 }}>{errMsg}</p>
+        <p role="alert" aria-live="polite" style={{ color: '#ef4444', fontSize: 13, marginTop: 4 }}>{errMsg}</p>
       )}
 
       <button

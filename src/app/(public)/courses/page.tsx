@@ -50,7 +50,7 @@ export default async function CoursesPage() {
               {courses.map(course => {
                 const lvl = course.level ? LEVEL_COLOR[course.level] : null
                 return (
-                  <div key={course.id} className="card card-light" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div key={course.id} className="card card-light sodak-content-card sodak-course-card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                     {course.coverImageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={course.coverImageUrl} alt={course.title} loading="lazy" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: '10px 10px 0 0', marginBottom: 16 }} />
@@ -101,7 +101,7 @@ export default async function CoursesPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 20 }}>
               {stacks.map(stack => (
                 <Link key={stack.id} href={`/training/${stack.slug}`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                  <div className="card card-dark" style={{ height: '100%', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
+                  <div className="card card-dark sodak-content-card sodak-stack-directory-card" style={{ height: '100%', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' }}>
                     <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 14 }}>
                       <span style={{ lineHeight: 1, color: stack.colorToken ?? '#93c5fd' }}><StackIcon slug={stack.slug} size={32} /></span>
                       <p className="t-card c-white">{stack.name}</p>

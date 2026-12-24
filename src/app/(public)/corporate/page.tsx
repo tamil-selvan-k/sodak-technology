@@ -46,7 +46,7 @@ export default function CorporatePage() {
                 features: ['Pre-drive student bootcamp', 'Mock interview panels', 'Drive coordination support'],
               },
             ].map(p => (
-              <div key={p.title} className="card card-dark">
+              <div key={p.title} className="card card-dark sodak-content-card sodak-corporate-card">
                 <div style={{ marginBottom: 14 }}>{p.icon}</div>
                 <h2 className="t-h3 c-white" style={{ marginBottom: 10 }}>{p.title}</h2>
                 <p className="t-body c-muted" style={{ marginBottom: 16 }}>{p.desc}</p>

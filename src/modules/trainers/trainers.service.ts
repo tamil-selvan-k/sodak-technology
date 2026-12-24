@@ -38,7 +38,7 @@ export async function listTrainers(filters: TrainerFilters = {}): Promise<{ data
 
 export async function getTrainerBySlug(slug: string): Promise<TrainerRecord | null> {
   return db.trainer.findFirst({
-    where: { slug, isPublished: true, deletedAt: null },
+    where: { slug: slug.trim(), isMentor: true, isPublished: true, deletedAt: null },
     include: WITH_STACKS,
   })
 }
