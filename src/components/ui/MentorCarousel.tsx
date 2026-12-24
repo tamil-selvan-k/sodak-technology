@@ -25,7 +25,7 @@ export default function MentorCarousel({ mentors }: { mentors: MentorItem[] }) {
   const [reducedMotion, setReducedMotion] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const pauseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pauseTimeout = useRef<number | null>(null)
   const pointerStart = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
