@@ -43,22 +43,12 @@ export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const [showAnnouncement, setShowAnnouncement] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  // Check sessionStorage on mount — show bar unless previously dismissed
   useEffect(() => {
-    const dismissed = sessionStorage.getItem('announcement-dismissed') === '1'
-    setShowAnnouncement(!dismissed)
-    document.documentElement.style.setProperty('--nav-offset', dismissed ? '84px' : '128px')
-  }, [])
-
-  const dismissAnnouncement = () => {
-    sessionStorage.setItem('announcement-dismissed', '1')
-    setShowAnnouncement(false)
     document.documentElement.style.setProperty('--nav-offset', '84px')
-  }
+  }, [])
 
   // Clear any pending close timeout
   const clearCloseTimeout = () => {
@@ -142,15 +132,9 @@ export default function Navbar() {
 
   return (
     <>
-      {showAnnouncement && (
-        <div className="announcement-bar">
-          <span>🚀 <strong>New batches enrolling now</strong> — Limited seats available.{' '}<a href="/contact">Book your free demo →</a></span>
-          <button className="announcement-dismiss" onClick={dismissAnnouncement} aria-label="Dismiss announcement">×</button>
-        </div>
-      )}
     <nav ref={navRef} style={{
       position: 'fixed',
-      top: showAnnouncement ? 52 : 12,
+      top: 12,
       left: 16,
       right: 16,
       zIndex: 100,
