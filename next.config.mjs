@@ -35,10 +35,11 @@ const nextConfig = {
       ...(process.env.AWS_CLOUDFRONT_DOMAIN
         ? [{ protocol: 'https', hostname: process.env.AWS_CLOUDFRONT_DOMAIN }]
         : []),
-      // Scoped to this app's S3 bucket only
+      // Scoped to this app's S3 bucket
+      { protocol: 'https', hostname: 'sodaktech-media-588738574145-ap-south-1-an.s3.ap-south-1.amazonaws.com' },
       ...(process.env.AWS_S3_BUCKET && process.env.AWS_REGION
         ? [{ protocol: 'https', hostname: `${process.env.AWS_S3_BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com` }]
-        : [{ protocol: 'https', hostname: '*.s3.ap-south-1.amazonaws.com' }]),
+        : []),
       { protocol: 'https', hostname: 'logo.clearbit.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
