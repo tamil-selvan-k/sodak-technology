@@ -123,7 +123,9 @@ export default async function HomePage() {
               </p>
             </HeroReveal>
             <HeroReveal delay={0.26}>
-              <StackCycler items={HERO_STACKS} />
+              <div className="hero-stack-wrap">
+                <StackCycler items={HERO_STACKS} />
+              </div>
             </HeroReveal>
             <HeroReveal delay={0.34}>
               <div className="hero-ctas" style={{ marginTop: 16 }}>
@@ -133,13 +135,13 @@ export default async function HomePage() {
             </HeroReveal>
             <HeroReveal delay={0.42}>
               <div className="hero-stat-chips">
-                <span className="hero-stat-chip">
+                <span className="hero-stat-chip hero-stat-chip--sm">
                   <strong><StatCounter value={trainers} suffix="+" /></strong> Industry Trainers
                 </span>
-                <span className="hero-stat-chip">
+                <span className="hero-stat-chip hero-stat-chip--sm">
                   <strong><StatCounter value={studentsTrained} suffix="+" /></strong> Students Trained
                 </span>
-                <span className="hero-stat-chip">
+                <span className="hero-stat-chip hero-stat-chip--sm">
                   <strong>Top MNCs</strong> as Hiring Partners
                 </span>
               </div>
