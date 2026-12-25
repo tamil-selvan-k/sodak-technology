@@ -151,19 +151,17 @@ export default function Navbar() {
     }}>
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 0, textDecoration: 'none' }}>
           <Image
             src="/images/logo.png"
-            alt="SODAK Technology logo"
-            width={36}
-            height={36}
+            alt="S"
+            width={34}
+            height={34}
             priority
-            style={{ objectFit: 'contain', background: 'transparent', mixBlendMode: 'multiply' }}
+            style={{ objectFit: 'contain', mixBlendMode: 'multiply', marginRight: -6 }}
           />
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-            <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 20, color: '#172554', letterSpacing: '-0.01em' }}>SODAK</span>
-            <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 18, color: '#2563eb' }}>Technology</span>
-          </div>
+          <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 24, color: '#172554', letterSpacing: '-0.01em', position: 'relative', top: 1 }}>ODAK</span>
+          <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 22, color: '#2563eb', marginLeft: 6, position: 'relative', top: 1 }}>Technology</span>
         </Link>
 
         {/* Desktop nav */}

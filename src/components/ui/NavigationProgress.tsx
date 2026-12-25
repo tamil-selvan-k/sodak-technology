@@ -8,6 +8,11 @@ export default function NavigationProgress() {
   const [visible, setVisible] = useState(false)
   const tickRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const isNavigatingRef = useRef(false)
+  const pathnameRef = useRef(pathname)
+
+  useEffect(() => {
+    pathnameRef.current = pathname
+  }, [pathname])
 
   // Intercept internal link clicks to start the bar
   useEffect(() => {
@@ -22,6 +27,8 @@ export default function NavigationProgress() {
         href.startsWith('mailto:') ||
         href.startsWith('tel:')
       ) return
+      // Same-page link — pathname won't change, bar would stall
+      if (href === pathnameRef.current) return
 
       isNavigatingRef.current = true
       setVisible(true)
