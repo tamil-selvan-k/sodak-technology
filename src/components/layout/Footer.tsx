@@ -57,12 +57,12 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#1e40af', borderTop: '1px solid rgba(255,255,255,0.12)', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+    <footer style={{ background: '#0f172a', borderTop: '1px solid rgba(255,255,255,0.08)', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
       <div className="container" style={{ paddingTop: 56, position: 'relative', zIndex: 1 }}>
         {/* Top strip */}
         <div style={{
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-          gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,255,255,0.12)',
+          gap: 32, paddingBottom: 40, borderBottom: '1px solid rgba(255,255,255,0.08)',
           flexWrap: 'wrap',
         }} className="footer-top-strip">
           <div style={{ maxWidth: 320 }}>
@@ -78,17 +78,17 @@ export default function Footer() {
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
                 <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 22, color: '#ffffff' }}>SODAK</span>
-                <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 20, color: '#bfdbfe' }}>Technology</span>
+                <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 700, fontSize: 20, color: '#9ca3af' }}>Technology</span>
               </div>
             </div>
-            <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 14, color: '#bfdbfe', lineHeight: 1.75, margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 14, color: '#9ca3af', lineHeight: 1.75, margin: 0 }}>
               Campus training by engineers who cleared the interviews your students are preparing for.
               Placement-first. Practice-led. Industry-backed.
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }} className="footer-cta-group">
             <div style={{ textAlign: 'right' }} className="footer-cta-text">
-              <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: '#bfdbfe', marginBottom: 4 }}>Ready to upskill your campus?</p>
+              <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: '#9ca3af', marginBottom: 4 }}>Ready to upskill your campus?</p>
               <p style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: '#ffffff', fontWeight: 600 }}>+91 89393 66259 · +91 63814 74648 · sodakedutech@gmail.com</p>
             </div>
             <Link href="/contact" className="arrow-link" style={{
@@ -112,7 +112,7 @@ export default function Footer() {
               <p style={{
                 fontFamily: 'var(--font-inter), sans-serif',
                 fontSize: 11, fontWeight: 700,
-                color: '#bfdbfe', textTransform: 'uppercase',
+                color: '#9ca3af', textTransform: 'uppercase',
                 letterSpacing: '0.1em', marginBottom: 16,
               }}>{col.title}</p>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -130,17 +130,17 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.12)',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
           padding: '20px 0', display: 'flex',
           alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
         }}>
-          <span style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.75)' }}>
+          <span style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>
             &copy; 2026 SODAK Technology Pvt. Ltd. All rights reserved.
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <Link href="/privacy" style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.75)', textDecoration: 'none', transition: 'color 0.15s' }}>Privacy Policy</Link>
-            <Link href="/terms"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.75)', textDecoration: 'none', transition: 'color 0.15s' }}>Terms of Service</Link>
-            <Link href="/admin"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: '#93c5fd', fontWeight: 600, textDecoration: 'none', transition: 'color 0.15s' }}>Admin ↗</Link>
+            <Link href="/privacy" style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.5)', textDecoration: 'none', transition: 'color 0.15s' }}>Privacy Policy</Link>
+            <Link href="/terms"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: 'rgba(255,255,255,0.5)', textDecoration: 'none', transition: 'color 0.15s' }}>Terms of Service</Link>
+            <Link href="/admin"   style={{ fontFamily: 'var(--font-inter), sans-serif', fontSize: 13, color: '#9ca3af', fontWeight: 600, textDecoration: 'none', transition: 'color 0.15s' }}>Admin ↗</Link>
           </div>
         </div>
       </div>

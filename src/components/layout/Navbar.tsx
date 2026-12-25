@@ -43,8 +43,22 @@ export default function Navbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [showAnnouncement, setShowAnnouncement] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  // Check sessionStorage on mount — show bar unless previously dismissed
+  useEffect(() => {
+    const dismissed = sessionStorage.getItem('announcement-dismissed') === '1'
+    setShowAnnouncement(!dismissed)
+    document.documentElement.style.setProperty('--nav-offset', dismissed ? '84px' : '128px')
+  }, [])
+
+  const dismissAnnouncement = () => {
+    sessionStorage.setItem('announcement-dismissed', '1')
+    setShowAnnouncement(false)
+    document.documentElement.style.setProperty('--nav-offset', '84px')
+  }
 
   // Clear any pending close timeout
   const clearCloseTimeout = () => {
@@ -127,13 +141,29 @@ export default function Navbar() {
   }, [])
 
   return (
+    <>
+      {showAnnouncement && (
+        <div className="announcement-bar">
+          <span>🚀 <strong>New batches enrolling now</strong> — Limited seats available.{' '}<a href="/contact">Book your free demo →</a></span>
+          <button className="announcement-dismiss" onClick={dismissAnnouncement} aria-label="Dismiss announcement">×</button>
+        </div>
+      )}
     <nav ref={navRef} style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      background: '#ffffff',
-      borderBottom: '1px solid #dbeafe',
-      height: 64,
+      position: 'fixed',
+      top: showAnnouncement ? 52 : 12,
+      left: 16,
+      right: 16,
+      zIndex: 100,
+      background: 'linear-gradient(90deg, #ffffff 0%, #ffffff 38%, rgba(239,246,255,0.95) 75%, rgba(191,219,254,0.85) 100%)',
+      backdropFilter: 'blur(24px)',
+      WebkitBackdropFilter: 'blur(24px)',
+      borderRadius: 32,
+      border: '1px solid rgba(37,99,235,0.12)',
+      boxShadow: '0 8px 32px rgba(37,99,235,0.1), 0 2px 8px rgba(0,0,0,0.06)',
+      height: 60,
       display: 'flex',
       alignItems: 'center',
+      transition: 'top 0.3s ease, box-shadow 0.3s ease',
     }}>
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         {/* Logo */}
@@ -144,7 +174,7 @@ export default function Navbar() {
             width={36}
             height={36}
             priority
-            style={{ objectFit: 'contain' }}
+            style={{ objectFit: 'contain', background: 'transparent', mixBlendMode: 'multiply' }}
           />
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
             <span style={{ fontFamily: 'var(--font-plus-jakarta), sans-serif', fontWeight: 800, fontSize: 20, color: '#172554', letterSpacing: '-0.01em' }}>SODAK</span>
@@ -172,14 +202,15 @@ export default function Navbar() {
                     aria-expanded={isDropdownOpen}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 4,
-                      padding: '6px 12px', borderRadius: '2rem',
+                      padding: '6px 12px 4px',
                       fontFamily: 'var(--font-inter), sans-serif',
                       fontSize: 14, fontWeight: isActive ? 600 : 500,
-                      color: isActive ? '#2563eb' : '#334155',
-                      background: isActive || isDropdownOpen ? '#eff6ff' : 'transparent',
+                      color: isActive || isDropdownOpen ? '#2563eb' : '#334155',
+                      background: 'transparent',
                       textDecoration: 'none',
-                      transition: 'all 0.15s',
+                      transition: 'color 0.15s',
                       border: 'none',
+                      borderBottom: isActive ? '2px solid #2563eb' : '2px solid transparent',
                       cursor: 'pointer',
                     }}
                   >
@@ -191,13 +222,14 @@ export default function Navbar() {
                     href={item.href}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 4,
-                      padding: '6px 12px', borderRadius: '2rem',
+                      padding: '6px 12px 4px',
                       fontFamily: 'var(--font-inter), sans-serif',
                       fontSize: 14, fontWeight: isActive ? 600 : 500,
                       color: isActive ? '#2563eb' : '#334155',
-                      background: isActive ? '#eff6ff' : 'transparent',
+                      background: 'transparent',
                       textDecoration: 'none',
-                      transition: 'all 0.15s',
+                      transition: 'color 0.15s',
+                      borderBottom: isActive ? '2px solid #2563eb' : '2px solid transparent',
                     }}
                   >
                     {item.label}
@@ -209,11 +241,14 @@ export default function Navbar() {
                     onMouseLeave={handleDropdownLeave}
                     style={{
                       position: 'absolute', top: '100%', left: 0,
-                      background: '#ffffff', border: '1px solid #dbeafe',
+                      background: 'rgba(255,255,255,0.96)',
+                      backdropFilter: 'blur(12px)',
+                      WebkitBackdropFilter: 'blur(12px)',
+                      border: '1px solid rgba(37,99,235,0.12)',
                       borderRadius: 12, minWidth: 200,
                       padding: '8px 0', zIndex: 200,
-                      marginTop: 2,
-                      boxShadow: '0 8px 24px rgba(37,99,235,0.10)',
+                      marginTop: 4,
+                      boxShadow: '0 16px 48px rgba(37,99,235,0.14)',
                       display: 'flex',
                       flexDirection: 'column',
                       animation: 'dropdownIn 0.15s ease forwards',
@@ -248,12 +283,12 @@ export default function Navbar() {
             background: '#2563eb', color: '#ffffff',
             fontFamily: 'var(--font-inter), sans-serif',
             fontSize: 13, fontWeight: 600, textDecoration: 'none',
-            transition: 'all 0.15s',
-            boxShadow: '0 2px 8px rgba(37,99,235,0.25)',
+            boxShadow: '0 4px 20px rgba(37,99,235,0.4)',
+            transition: 'all 0.2s cubic-bezier(0.4,0,0.2,1)',
           }}
           className="arrow-link"
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#1d4ed8'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#2563eb'; }}>
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#1d4ed8'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(37,99,235,0.6)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#2563eb'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(37,99,235,0.4)'; (e.currentTarget as HTMLElement).style.transform = ''; }}>
             Book a Program <span className="arrow-icon">→</span>
           </Link>
         </div>
@@ -284,10 +319,14 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="nav-mobile-menu" style={{
-          position: 'absolute', top: 64, left: 0, right: 0,
-          background: '#ffffff', borderBottom: '1px solid #dbeafe',
+          position: 'absolute', top: 68, left: 0, right: 0,
+          background: 'rgba(255,255,255,0.97)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+          borderRadius: 24,
+          border: '1px solid rgba(37,99,235,0.1)',
           padding: '16px 24px', flexDirection: 'column', gap: 4, zIndex: 200,
-          boxShadow: '0 10px 25px rgba(37,99,235,0.08)',
+          boxShadow: '0 16px 40px rgba(37,99,235,0.12)',
           animation: 'mobileMenuIn 0.2s ease',
         }}>
           {NAV_ITEMS.map(item => {
@@ -314,5 +353,6 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+    </>
   )
 }

@@ -36,8 +36,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans:     ['var(--font-open-sans)', 'system-ui', 'sans-serif'],
-        heading:  ['var(--font-instrument-sans)', 'var(--font-open-sans)', 'system-ui', 'sans-serif'],
+        sans:     ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        heading:  ['var(--font-plus-jakarta)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         sm: '6px',
